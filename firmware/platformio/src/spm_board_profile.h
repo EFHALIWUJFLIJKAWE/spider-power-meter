@@ -2,9 +2,9 @@
 #define SPM_PLATFORMIO_BOARD_PROFILE_H
 
 /*
- * 此文件是量产 PCB 和主程序之间唯一允许集中填写的板级配置表。
- * 当前原理图尚未锁定 ADC 型号、封装引脚和电池分压，所以所有真实硬件引脚默认 -1。
- * 主程序检测到未配置时只开启 BLE 和串口诊断，不产生任何虚假的功率数据。
+ * 此文件是硬件和主程序之间唯一允许集中填写的板级配置表。
+ * ProMicro nRF52840 技术验证版由 platformio.ini 传入已确认 GPIO；未选择该环境时
+ * 所有引脚仍默认 -1，主程序只开启 BLE 和串口诊断，不产生虚假功率数据。
  */
 
 /* 选择 "None" 时，必须由完成板级驱动后才允许正常采样。 */
@@ -16,8 +16,9 @@
 #endif
 
 /*
- * SPI ADC 与踏频霍尔/磁铁输入。数值必须是 Arduino nRF52 BSP 的 GPIO 编号。
- * 填写前务必与最终 nRF52840 原理图、SWD 和天线净空一起复核，不能照抄开发板引脚。
+ * SPI ADC 引脚；踏频仅由 IMU 提供。数值使用当前 Arduino variant 的数字引脚编号。
+ * ProMicro 环境映射：D4=P0.22、D5=P0.24、D6=P1.00、D7=P0.11、
+ * D8=P1.04、D10=P0.09、D23=P0.13(VCC_ENABLE)。
  */
 #ifndef SPM_PIN_ADC_SCK
 #define SPM_PIN_ADC_SCK (-1)
@@ -43,13 +44,22 @@
 #define SPM_PIN_ADC_RESET (-1)
 #endif
 
-/* Rev A 使用 P 沟道 MOS 脉冲激励两个 1 kΩ 全桥；低电平打开桥路。 */
+/* 两个全桥由 8 个应变片组成；ProMicro 的 VCC_ENABLE 高电平打开传感器电源。 */
 #ifndef SPM_PIN_BRIDGE_EN
 #define SPM_PIN_BRIDGE_EN (-1)
 #endif
 
 #ifndef SPM_BRIDGE_EN_ACTIVE_LEVEL
+#if defined(SPM_BOARD_PROMICRO_NRF52840)
+#define SPM_BRIDGE_EN_ACTIVE_LEVEL HIGH
+#else
 #define SPM_BRIDGE_EN_ACTIVE_LEVEL LOW
+#endif
+#endif
+
+/* 验证模块共用 VCC_ENABLE 供电，ADS1220 必须保持上电以保留寄存器配置。 */
+#ifndef SPM_SENSOR_POWER_ALWAYS_ON
+#define SPM_SENSOR_POWER_ALWAYS_ON 0
 #endif
 
 /* ADS1220 Rev A：外部比率参考、PGA=64、330 SPS，单通道转换超时 6 ms。 */
@@ -69,8 +79,25 @@
 #define SPM_BRIDGE_SETTLE_US 2500u
 #endif
 
-#ifndef SPM_PIN_CADENCE
-#define SPM_PIN_CADENCE (-1)
+#ifndef SPM_HAS_MPU6050
+#define SPM_HAS_MPU6050 0
+#endif
+
+#ifndef SPM_PIN_I2C_SDA
+#define SPM_PIN_I2C_SDA SDA
+#endif
+
+#ifndef SPM_PIN_I2C_SCL
+#define SPM_PIN_I2C_SCL SCL
+#endif
+
+#ifndef SPM_MPU6050_I2C_ADDRESS
+#define SPM_MPU6050_I2C_ADDRESS 0x68u
+#endif
+
+/* 0=X, 1=Y, 2=Z；曲柄板通常让 Z 轴垂直牙盘平面。 */
+#ifndef SPM_MPU6050_GYRO_AXIS
+#define SPM_MPU6050_GYRO_AXIS 2u
 #endif
 
 #ifndef SPM_PIN_STATUS_LED
@@ -79,6 +106,19 @@
 
 #ifndef SPM_PIN_BATTERY_ADC
 #define SPM_PIN_BATTERY_ADC (-1)
+#endif
+
+/* BQ24074 充电诊断与输入电流档位；未冻结 GPIO 时保持禁用。 */
+#ifndef SPM_PIN_CHARGE_500MA
+#define SPM_PIN_CHARGE_500MA (-1)
+#endif
+
+#ifndef SPM_PIN_CHARGE_STATUS
+#define SPM_PIN_CHARGE_STATUS (-1)
+#endif
+
+#ifndef SPM_PIN_USB_POWER_GOOD
+#define SPM_PIN_USB_POWER_GOOD (-1)
 #endif
 
 /* 电池检测所用电阻分压比：实际电池电压 = ADC 输入电压 * 此系数。 */

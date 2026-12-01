@@ -1,0 +1,205 @@
+{
+  "status": "INCOMPLETE_NOT_FOR_FAB",
+  "unit": "mm",
+  "provisionalOutline": {
+    "outerDiameter": 86,
+    "innerDiameter": 54
+  },
+  "components": [
+    {
+      "ref": "U2",
+      "id": "stage-U2",
+      "x": -35,
+      "y": 0,
+      "angle": 0,
+      "footprint": "ad512201000040008000000000002021",
+      "nets": {
+        "1": "ADC_SCK",
+        "2": "ADC_CS",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "ADC_AIN3",
+        "7": "ADC_AIN2",
+        "8": "GND",
+        "9": "BRIDGE_EXC+",
+        "10": "ADC_AIN1",
+        "11": "ADC_AIN0",
+        "12": "VBAT_A",
+        "13": "VBAT_A",
+        "14": "ADC_DRDY",
+        "15": "ADC_DOUT",
+        "16": "ADC_DIN"
+      }
+    },
+    {
+      "ref": "R6",
+      "id": "stage-R6",
+      "x": -29.1,
+      "y": -0.8,
+      "angle": 180,
+      "footprint": "ad512201000040008000000000002024",
+      "nets": {
+        "1": "BR1_SIG_P",
+        "2": "ADC_AIN0"
+      }
+    },
+    {
+      "ref": "R7",
+      "id": "stage-R7",
+      "x": -29.1,
+      "y": -1.8,
+      "angle": 180,
+      "footprint": "ad512201000040008000000000002024",
+      "nets": {
+        "1": "BR1_SIG_N",
+        "2": "ADC_AIN1"
+      }
+    },
+    {
+      "ref": "R8",
+      "id": "stage-R8",
+      "x": -40.9,
+      "y": -1.8,
+      "angle": 0,
+      "footprint": "ad512201000040008000000000002024",
+      "nets": {
+        "1": "BR2_SIG_P",
+        "2": "ADC_AIN2"
+      }
+    },
+    {
+      "ref": "R9",
+      "id": "stage-R9",
+      "x": -40.9,
+      "y": -0.8,
+      "angle": 0,
+      "footprint": "ad512201000040008000000000002024",
+      "nets": {
+        "1": "BR2_SIG_N",
+        "2": "ADC_AIN3"
+      }
+    },
+    {
+      "ref": "C1",
+      "id": "stage-C1",
+      "x": -30.6,
+      "y": -1.3,
+      "angle": 90,
+      "footprint": "ad512201000040008000000000002024",
+      "nets": {
+        "1": "ADC_AIN1",
+        "2": "ADC_AIN0"
+      }
+    },
+    {
+      "ref": "C2",
+      "id": "stage-C2",
+      "x": -39.4,
+      "y": -1.3,
+      "angle": 90,
+      "footprint": "ad512201000040008000000000002024",
+      "nets": {
+        "1": "ADC_AIN2",
+        "2": "ADC_AIN3"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "net": "ADC_AIN0",
+      "points": [
+        [
+          -32.1,
+          -0.975
+        ],
+        [
+          -31.2,
+          -0.975
+        ],
+        [
+          -31.025,
+          -0.8
+        ],
+        [
+          -29.6,
+          -0.8
+        ]
+      ]
+    },
+    {
+      "net": "ADC_AIN1",
+      "points": [
+        [
+          -32.1,
+          -1.625
+        ],
+        [
+          -31.2,
+          -1.625
+        ],
+        [
+          -31.025,
+          -1.8
+        ],
+        [
+          -29.6,
+          -1.8
+        ]
+      ]
+    },
+    {
+      "net": "ADC_AIN2",
+      "points": [
+        [
+          -37.9,
+          -1.625
+        ],
+        [
+          -38.8,
+          -1.625
+        ],
+        [
+          -38.975,
+          -1.8
+        ],
+        [
+          -40.4,
+          -1.8
+        ]
+      ]
+    },
+    {
+      "net": "ADC_AIN3",
+      "points": [
+        [
+          -37.9,
+          -0.975
+        ],
+        [
+          -38.8,
+          -0.975
+        ],
+        [
+          -38.975,
+          -0.8
+        ],
+        [
+          -40.4,
+          -0.8
+        ]
+      ]
+    }
+  ],
+  "remaining": [
+    "MCU and Nordic reference circuitry",
+    "MPU6050 and TMP117",
+    "BQ24074 and Type-C/USB power path",
+    "FPC and input ESD",
+    "Bridge MOSFET and Kelvin reference",
+    "Decoupling, vias, full continuous GND plane and power distribution",
+    "Antenna and final RF stack-up",
+    "Complete schematic/PCB synchronization and live ERC/DRC",
+    "Mechanical mounting and full assembly check"
+  ]
+}

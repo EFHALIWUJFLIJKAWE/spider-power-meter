@@ -25,7 +25,10 @@
     <view class="quick-metrics">
       <view class="quick-metric cadence-metric">
         <text>踏频</text>
-        <view><text>{{telemetry.cadence}}</text><text>rpm</text></view>
+        <view class="metric-stack">
+          <view><text>{{telemetry.cadence}}</text><text>rpm</text></view>
+          <text>{{telemetry.cadenceQuality}}</text>
+        </view>
       </view>
       <view class="quick-metric torque-metric">
         <text>扭矩</text>
@@ -82,6 +85,47 @@
       <view class="trend-footnote">
         <text>事件间隔 {{telemetry.cadenceEventMs}} ms</text>
         <text>峰值 {{telemetry.torquePeak}} Nm</text>
+      </view>
+    </view>
+
+    <view class="section-block cadence-section">
+      <view class="section-topline">
+        <view>
+          <text class="section-label">踏频检测</text>
+          <text class="section-title">IMU 实时解算</text>
+        </view>
+        <text class="soft-badge {{telemetry.cadenceTone}}">{{telemetry.cadenceQuality}}</text>
+      </view>
+
+      <view class="cadence-summary">
+        <view class="cadence-primary">
+          <text>{{telemetry.cadence}}</text>
+          <text>rpm</text>
+        </view>
+        <view class="cadence-facts">
+          <view><text>转动</text><text>{{telemetry.sensor.moving ? '是' : '否'}}</text></view>
+          <view><text>单圈周期</text><text>{{telemetry.cadenceEventMs}} ms</text></view>
+          <view><text>累计圈数</text><text>{{telemetry.sensor.revolutions}}</text></view>
+          <view><text>旋转轴</text><text>{{telemetry.sensor.rotationAxisLearned ? '学习完成' : '学习中'}}</text></view>
+        </view>
+      </view>
+
+      <canvas canvas-id="cadenceChart" class="cadence-chart"></canvas>
+
+      <view class="axis-list">
+        <block wx:for="{{axisBars}}" wx:key="axis">
+          <view class="axis-row {{item.active ? 'is-active' : ''}}">
+            <text>{{item.axis}}</text>
+            <view class="axis-track"><view class="axis-fill" style="width: {{item.percent}}%;"></view></view>
+            <text>{{item.value}} °/s</text>
+          </view>
+        </block>
+      </view>
+
+      <view class="cadence-footer">
+        <text>当前主轴 {{telemetry.sensor.axisLabel}}</text>
+        <text>振动 {{telemetry.sensor.vibrationG}} g</text>
+        <text>采样龄期 {{telemetry.sensor.sampleAgeMs === null ? '--' : telemetry.sensor.sampleAgeMs}} ms</text>
       </view>
     </view>
 
@@ -203,6 +247,27 @@
     <view class="section-block">
       <view class="section-topline">
         <view>
+          <text class="section-label">踏频传感器</text>
+          <text class="section-title">MPU 健康状态</text>
+        </view>
+        <text class="soft-badge {{telemetry.sensor.online && telemetry.sensor.sampleFresh ? 'good-badge' : 'warn-badge'}}">{{telemetry.sensor.online ? '在线' : '离线'}}</text>
+      </view>
+      <view class="sensor-health-strip">
+        <view class="health-cell"><text>校准</text><text>{{telemetry.sensor.calibrated ? '完成' : '等待'}}</text></view>
+        <view class="health-cell"><text>旋转轴</text><text>{{telemetry.sensor.rotationAxisLearned ? '完成' : '学习中'}}</text></view>
+        <view class="health-cell"><text>主轴</text><text>{{telemetry.sensor.axisLabel}}</text></view>
+        <view class="health-cell"><text>冲击</text><text>{{telemetry.sensor.shock ? '有' : '无'}}</text></view>
+      </view>
+      <view class="diagnostic-list">
+        <block wx:for="{{sensorRows}}" wx:key="label">
+          <view class="diagnostic-row"><text>{{item.label}}</text><text class="{{item.tone || ''}}">{{item.value}}</text></view>
+        </block>
+      </view>
+    </view>
+
+    <view class="section-block">
+      <view class="section-topline">
+        <view>
           <text class="section-label">可信度</text>
           <text class="section-title">精度门控</text>
         </view>
@@ -210,6 +275,9 @@
       </view>
       <view class="diagnostic-list">
         <block wx:for="{{diagnosticRows}}" wx:key="label">
+          <view class="diagnostic-row"><text>{{item.label}}</text><text class="{{item.tone || ''}}">{{item.value}}</text></view>
+        </block>
+        <block wx:for="{{runtimeRows}}" wx:key="label">
           <view class="diagnostic-row"><text>{{item.label}}</text><text class="{{item.tone || ''}}">{{item.value}}</text></view>
         </block>
       </view>
@@ -231,7 +299,7 @@
           </view>
         </block>
       </block>
-      <text wx:else class="helper-text">等待 V2 通道诊断通知。</text>
+      <text wx:else class="helper-text">等待 V2 通道诊断快照。</text>
     </view>
   </block>
 </view>

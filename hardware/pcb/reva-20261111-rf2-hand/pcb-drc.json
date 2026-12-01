@@ -1,0 +1,129 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-12T00:06:52",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.99.0",
+    "schematic_parity": [],
+    "source": "Spider_RevA_Ring_REVIEW.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)",
+            "items": [
+                {
+                    "description": "Pad B12 [/GND] of J4 on F.Cu",
+                    "pos": {
+                        "x": 78.2,
+                        "y": 39.13
+                    },
+                    "uuid": "fddcd3e7-4a58-c71a-9d41-1841cdc58fef"
+                },
+                {
+                    "description": "NPTH pad of J4",
+                    "pos": {
+                        "x": 77.89,
+                        "y": 38.055
+                    },
+                    "uuid": "e2706dff-9c87-1532-d373-ac5f49a30e84"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)",
+            "items": [
+                {
+                    "description": "Pad B1 [/GND] of J4 on F.Cu",
+                    "pos": {
+                        "x": 71.8,
+                        "y": 39.13
+                    },
+                    "uuid": "7c2c9edc-ee7c-693a-87f9-0312cc5d2a8b"
+                },
+                {
+                    "description": "NPTH pad of J4",
+                    "pos": {
+                        "x": 72.11,
+                        "y": 38.055
+                    },
+                    "uuid": "09bdac61-3200-5e88-4db9-40096d2a9054"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)",
+            "items": [
+                {
+                    "description": "Pad A12 [/GND] of J4 on F.Cu",
+                    "pos": {
+                        "x": 71.8,
+                        "y": 39.13
+                    },
+                    "uuid": "98c63a4d-0488-7715-d4f9-dfcb98ef4278"
+                },
+                {
+                    "description": "NPTH pad of J4",
+                    "pos": {
+                        "x": 72.11,
+                        "y": 38.055
+                    },
+                    "uuid": "09bdac61-3200-5e88-4db9-40096d2a9054"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)",
+            "items": [
+                {
+                    "description": "Pad A1 [/GND] of J4 on F.Cu",
+                    "pos": {
+                        "x": 78.2,
+                        "y": 39.13
+                    },
+                    "uuid": "8e335808-ff99-1379-341c-13b274943c23"
+                },
+                {
+                    "description": "NPTH pad of J4",
+                    "pos": {
+                        "x": 77.89,
+                        "y": 38.055
+                    },
+                    "uuid": "e2706dff-9c87-1532-d373-ac5f49a30e84"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        }
+    ]
+}

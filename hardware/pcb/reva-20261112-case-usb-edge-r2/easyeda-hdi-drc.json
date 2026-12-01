@@ -1,0 +1,6879 @@
+{
+  "state": "failed",
+  "total": 362,
+  "failedRules": 0,
+  "violations": [
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4463.38583,
+        "y": -2897.6378
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie492",
+      "obj2Type": "Prohibited Region",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0,
+      "clearance": 0,
+      "globalIndex": "err629"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4467.7953,
+        "y": -2897.6378
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie493",
+      "obj2Type": "Prohibited Region",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0,
+      "clearance": 0,
+      "globalIndex": "err630"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4519.881891870078,
+        "y": -3027.559050066554
+      },
+      "obj1": "ie1129",
+      "obj1Type": "Track",
+      "obj2": "ie258ie45",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905516023621875,
+      "clearance": 0.6,
+      "globalIndex": "err631"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4123.7166,
+        "y": -2986.7027421259845
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie548",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893728346456793,
+      "clearance": 1,
+      "globalIndex": "err632"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4119.878,
+        "y": -3017.185061811024
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie698",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893745669290899,
+      "clearance": 1,
+      "globalIndex": "err633"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4241.846526377953,
+        "y": -3118.5789263779534
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie748",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893621824347951,
+      "clearance": 1,
+      "globalIndex": "err634"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4150.295599015748,
+        "y": -2509.864100984252
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie750",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789368958148901,
+      "clearance": 1,
+      "globalIndex": "err635"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4043.0511984251966,
+        "y": -2631.8897637795276
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie751",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893666141732103,
+      "clearance": 1,
+      "globalIndex": "err636"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4244.385923172702,
+        "y": -3116.0395608177078
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie752",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893665997429212,
+      "clearance": 1,
+      "globalIndex": "err637"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4043.0511984251966,
+        "y": -2631.8897637795276
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie753",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893666141732103,
+      "clearance": 1,
+      "globalIndex": "err638"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4053.799198425197,
+        "y": -3095.7389000000003
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie753",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893672440945272,
+      "clearance": 1,
+      "globalIndex": "err639"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4236.525581102362,
+        "y": -3142.8188
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie755",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893681889764149,
+      "clearance": 1,
+      "globalIndex": "err640"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4043.0511984251966,
+        "y": -3136.220472440945
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie756",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893666141732103,
+      "clearance": 1,
+      "globalIndex": "err641"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4123.7166,
+        "y": -2958.1791527559058
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie795",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893738582676416,
+      "clearance": 1,
+      "globalIndex": "err642"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4391.625384401055,
+        "y": -2859.1628513081037
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie807",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893658374059448,
+      "clearance": 1,
+      "globalIndex": "err643"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4391.625384401055,
+        "y": -2859.1628513081037
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie808",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893658374059448,
+      "clearance": 1,
+      "globalIndex": "err644"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4415.0552,
+        "y": -2889.2814838582676
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie831",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893676377952271,
+      "clearance": 1,
+      "globalIndex": "err645"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 2928.193273992822,
+        "y": -4173.140332307421
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1024",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893649953435957,
+      "clearance": 1,
+      "globalIndex": "err646"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 2928.193273992822,
+        "y": -4173.140332307421
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1025",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893649953435957,
+      "clearance": 1,
+      "globalIndex": "err647"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4315.246611043432,
+        "y": -3073.908805673825
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1067",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893716515687882,
+      "clearance": 1,
+      "globalIndex": "err648"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4315.246611043432,
+        "y": -3073.908805673825
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1068",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893716515687882,
+      "clearance": 1,
+      "globalIndex": "err649"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4138.8742214036765,
+        "y": -3116.826851625808
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1084",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893663859623047,
+      "clearance": 1,
+      "globalIndex": "err650"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4140.399724015748,
+        "y": -3115.301324015748
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1085",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893628505671869,
+      "clearance": 1,
+      "globalIndex": "err651"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4275.5905511811025,
+        "y": -3016.2303216535433
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1125",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789368740157489,
+      "clearance": 1,
+      "globalIndex": "err652"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4409.755,
+        "y": -3016.2303216535433
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1126",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789368740157489,
+      "clearance": 1,
+      "globalIndex": "err653"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4415.0552,
+        "y": -3046.761791338583
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1147",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893661417322629,
+      "clearance": 1,
+      "globalIndex": "err654"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4091.475604202723,
+        "y": -2894.744852919156
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1224",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893632088574223,
+      "clearance": 1,
+      "globalIndex": "err655"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4185.752818700787,
+        "y": -2940.7512812992127
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1225",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893639471559417,
+      "clearance": 1,
+      "globalIndex": "err656"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4113.522826077094,
+        "y": -2916.792119233671
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1226",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893694936428493,
+      "clearance": 1,
+      "globalIndex": "err657"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4257.696855905511,
+        "y": -3051.193507086614
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1227",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.9464374547843732,
+      "clearance": 1,
+      "globalIndex": "err658"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4188.429475743468,
+        "y": -2944.006367070823
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1228",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893697231787302,
+      "clearance": 1,
+      "globalIndex": "err659"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4178.090533464567,
+        "y": -2973.8386
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1228",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893736220472567,
+      "clearance": 1,
+      "globalIndex": "err660"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4091.475604202723,
+        "y": -2894.744852919156
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1229",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893632088574223,
+      "clearance": 1,
+      "globalIndex": "err661"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4191.438899409449,
+        "y": -2985.0200005905517
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1230",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893694035704757,
+      "clearance": 1,
+      "globalIndex": "err662"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4088.2911952755912,
+        "y": -3081.9919826771647
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1365",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789366525295302,
+      "clearance": 1,
+      "globalIndex": "err663"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4074.5093141732286,
+        "y": -3161.437114173228
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1366",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893652277430465,
+      "clearance": 1,
+      "globalIndex": "err664"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4102.464423622047,
+        "y": -3067.8187543307095
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1367",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789366525295342,
+      "clearance": 1,
+      "globalIndex": "err665"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4062.7354387795276,
+        "y": -3181.7527501968507
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1368",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893676218841776,
+      "clearance": 1,
+      "globalIndex": "err666"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4078.9968232498913,
+        "y": -3156.9496424967297
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1369",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893705169623064,
+      "clearance": 1,
+      "globalIndex": "err667"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4071.3967860766547,
+        "y": -3098.955966879049
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1369",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893696538502482,
+      "clearance": 1,
+      "globalIndex": "err668"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4341.978033958692,
+        "y": -2773.7699705650584
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1370",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893657495364748,
+      "clearance": 1,
+      "globalIndex": "err669"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4130.721427165354,
+        "y": -2768.025172834645
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1371",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893660268147027,
+      "clearance": 1,
+      "globalIndex": "err670"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4117.8644570866145,
+        "y": -2697.7857169291337
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1372",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893700356091748,
+      "clearance": 1,
+      "globalIndex": "err671"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4160.91668383467,
+        "y": -2772.94238130134
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1373",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893683840393765,
+      "clearance": 1,
+      "globalIndex": "err672"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4341.978033958692,
+        "y": -2773.7699705650584
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1374",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893657495364748,
+      "clearance": 1,
+      "globalIndex": "err673"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4160.91668383467,
+        "y": -2772.94238130134
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1375",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893683840393765,
+      "clearance": 1,
+      "globalIndex": "err674"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4129.121087007874,
+        "y": -2686.5290870078743
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1376",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893700356091748,
+      "clearance": 1,
+      "globalIndex": "err675"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4080.1618133483626,
+        "y": -3184.557703935119
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1377",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893678054853945,
+      "clearance": 1,
+      "globalIndex": "err676"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4127.533699409449,
+        "y": -3063.615599409449
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1378",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893694762133864,
+      "clearance": 1,
+      "globalIndex": "err677"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4104.4485021653545,
+        "y": -3242.517797834646
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1379",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893686240827253,
+      "clearance": 1,
+      "globalIndex": "err678"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4071.3967860766547,
+        "y": -3098.955966879049
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1381",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893696538502482,
+      "clearance": 1,
+      "globalIndex": "err679"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4067.2225942913383,
+        "y": -3186.2399057086614
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1382",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893676218841374,
+      "clearance": 1,
+      "globalIndex": "err680"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3515.8407602362204,
+        "y": -2005.546607874016
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1488",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.9282834261102313,
+      "clearance": 1,
+      "globalIndex": "err681"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3541.3580011811027,
+        "y": -2031.3957988188974
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1489",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893689024711816,
+      "clearance": 1,
+      "globalIndex": "err682"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3681.4982,
+        "y": -2044.7440893700787
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1490",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893690551181214,
+      "clearance": 1,
+      "globalIndex": "err683"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1746.1129206692913,
+        "y": -2852.8256206692913
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie561",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893633903789687,
+      "clearance": 1,
+      "globalIndex": "err684"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1818.3507691426144,
+        "y": -2950.108841063693
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie572",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789367367622261,
+      "clearance": 1,
+      "globalIndex": "err685"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1758.9934931102362,
+        "y": -2905.373006889764
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie573",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893672878179416,
+      "clearance": 1,
+      "globalIndex": "err686"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4422.340692716535,
+        "y": -2944.507607283465
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie581",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893671764625427,
+      "clearance": 1,
+      "globalIndex": "err687"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4048.0335999999998,
+        "y": -2540.807085433071
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie582",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789369842519668,
+      "clearance": 1,
+      "globalIndex": "err688"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4310.098404724409,
+        "y": -2813.388
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie583",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893659842519503,
+      "clearance": 1,
+      "globalIndex": "err689"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4069.1113842519685,
+        "y": -2558.2074157480315
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie584",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893647823214718,
+      "clearance": 1,
+      "globalIndex": "err690"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1707.6173348425198,
+        "y": -2889.233058858267
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie585",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893658401977388,
+      "clearance": 1,
+      "globalIndex": "err691"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1709.129093503937,
+        "y": -2720.2787935039373
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie586",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893673991733601,
+      "clearance": 1,
+      "globalIndex": "err692"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1718.0912879921261,
+        "y": -2899.7070120078743
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie587",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893658401977994,
+      "clearance": 1,
+      "globalIndex": "err693"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4435.688980314961,
+        "y": -2986.1824
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie588",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893708661417156,
+      "clearance": 1,
+      "globalIndex": "err694"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1410.9321255905513,
+        "y": -2747.8489255905515
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie664",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893619984365057,
+      "clearance": 1,
+      "globalIndex": "err695"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1344.065488582677,
+        "y": -2956.0378578740156
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie665",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.870987212183838,
+      "clearance": 1,
+      "globalIndex": "err696"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1607.8658039370077,
+        "y": -2543.5728972440943
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie666",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7899855027065819,
+      "clearance": 1,
+      "globalIndex": "err697"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1343.956688582677,
+        "y": -2885.854
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie667",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789369212598408,
+      "clearance": 1,
+      "globalIndex": "err698"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1315.2011744068814,
+        "y": -2999.300573321791
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie678",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893668689211122,
+      "clearance": 1,
+      "globalIndex": "err699"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1307.9479864173231,
+        "y": -2807.286686417323
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie679",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893653947761443,
+      "clearance": 1,
+      "globalIndex": "err700"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1315.2011744068814,
+        "y": -2999.300573321791
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie680",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893668689211122,
+      "clearance": 1,
+      "globalIndex": "err701"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4207.223629133859,
+        "y": -3171.0031566929133
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie757",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893672321402623,
+      "clearance": 1,
+      "globalIndex": "err702"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4206.555950527708,
+        "y": -3186.8708164618984
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie758",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789368577040553,
+      "clearance": 1,
+      "globalIndex": "err703"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4209.0570179133865,
+        "y": -3184.369717913386
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie760",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893641698668195,
+      "clearance": 1,
+      "globalIndex": "err704"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4130.808511614173,
+        "y": -3100.0198116141737
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1026",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893659515531175,
+      "clearance": 1,
+      "globalIndex": "err705"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4197.381902755906,
+        "y": -2888.1889763779527
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1027",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893674803149713,
+      "clearance": 1,
+      "globalIndex": "err706"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4287.491935433071,
+        "y": -2811.385155511811
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1028",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.9593174869870535,
+      "clearance": 1,
+      "globalIndex": "err707"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4127.7995978654435,
+        "y": -3163.0801609492705
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1029",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893711450842125,
+      "clearance": 1,
+      "globalIndex": "err708"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4208.129902755905,
+        "y": -2894.0923
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1030",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893663779527662,
+      "clearance": 1,
+      "globalIndex": "err709"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4106.766876968504,
+        "y": -3089.570176968504
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1087",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893627222465969,
+      "clearance": 1,
+      "globalIndex": "err710"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4104.090150320971,
+        "y": -3092.825365968328
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1088",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789372870124275,
+      "clearance": 1,
+      "globalIndex": "err711"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4133.720478346457,
+        "y": -3060.4745000000003
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1089",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893712598425315,
+      "clearance": 1,
+      "globalIndex": "err712"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4155.767700393701,
+        "y": -2722.0852999999997
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1113",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893668503936544,
+      "clearance": 1,
+      "globalIndex": "err713"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4145.019700393701,
+        "y": -2801.181102362205
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1114",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893670078740831,
+      "clearance": 1,
+      "globalIndex": "err714"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4155.767700393701,
+        "y": -2795.2776999999996
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1115",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893668503936544,
+      "clearance": 1,
+      "globalIndex": "err715"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4458.917303543307,
+        "y": -2894.1339
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1383",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893662204723944,
+      "clearance": 1,
+      "globalIndex": "err716"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4453.523898818898,
+        "y": -3113.486101181102
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1384",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789368902471242,
+      "clearance": 1,
+      "globalIndex": "err717"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 2898.4467149606303,
+        "y": -4210.92548503937
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1385",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893650050322492,
+      "clearance": 1,
+      "globalIndex": "err718"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 2899.3504047244096,
+        "y": -4405.118110236221
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1386",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893678740157304,
+      "clearance": 1,
+      "globalIndex": "err719"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4412.6365,
+        "y": -3110.885805511811
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1387",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893658267716921,
+      "clearance": 1,
+      "globalIndex": "err720"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4305.5499,
+        "y": -3117.066922440945
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1388",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893714173229034,
+      "clearance": 1,
+      "globalIndex": "err721"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4388.700425787401,
+        "y": -3120.474325787402
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1390",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893619427588066,
+      "clearance": 1,
+      "globalIndex": "err722"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4477.422168673813,
+        "y": -2819.0347659775784
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1391",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893693956754508,
+      "clearance": 1,
+      "globalIndex": "err723"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 2912.69868976378,
+        "y": -4224.42888976378
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1392",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893721317777627,
+      "clearance": 1,
+      "globalIndex": "err724"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 2862.341735981182,
+        "y": -4190.020458164231
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1393",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893666945700228,
+      "clearance": 1,
+      "globalIndex": "err725"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4128.346456692913,
+        "y": -3235.570890944882
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1394",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893651181101893,
+      "clearance": 1,
+      "globalIndex": "err726"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4467.420729724409,
+        "y": -3099.6280297244093
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1395",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.78936082920482,
+      "clearance": 1,
+      "globalIndex": "err727"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4448.169303543307,
+        "y": -2874.8031496062995
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1396",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893676377952863,
+      "clearance": 1,
+      "globalIndex": "err728"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4378.3845,
+        "y": -2808.1299027559053
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1397",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893663779527662,
+      "clearance": 1,
+      "globalIndex": "err729"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4242.521518307087,
+        "y": -3248.3073816929136
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1398",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789364058511421,
+      "clearance": 1,
+      "globalIndex": "err730"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4211.773,
+        "y": -3235.570890944882
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1399",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893651181101893,
+      "clearance": 1,
+      "globalIndex": "err731"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4324.390000787402,
+        "y": -3130.415199212598
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1400",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789369459248195,
+      "clearance": 1,
+      "globalIndex": "err732"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4450.744303149606,
+        "y": -3100.1311055118103
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1402",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.8933370516995836,
+      "clearance": 1,
+      "globalIndex": "err733"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4492.2637976377955,
+        "y": -3055.9076
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1403",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893664566928384,
+      "clearance": 1,
+      "globalIndex": "err734"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4453.543307086615,
+        "y": -2797.3819027559057
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1404",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893674803149713,
+      "clearance": 1,
+      "globalIndex": "err735"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4465.8068145669295,
+        "y": -2979.072985433071
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1405",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789365116387688,
+      "clearance": 1,
+      "globalIndex": "err736"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4377.4220583569,
+        "y": -3131.752737307983
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1406",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893681780458484,
+      "clearance": 1,
+      "globalIndex": "err737"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4290.247438188976,
+        "y": -3295.7013015748034
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1407",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.9593204915173519,
+      "clearance": 1,
+      "globalIndex": "err738"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 2910.098404724409,
+        "y": -4382.3107
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1408",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893659842519503,
+      "clearance": 1,
+      "globalIndex": "err739"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1753.049295472441,
+        "y": -2619.704404527559
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1451",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893679559503335,
+      "clearance": 1,
+      "globalIndex": "err740"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1755.649611023622,
+        "y": -2674.6364999999996
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1452",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893691338582789,
+      "clearance": 1,
+      "globalIndex": "err741"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3522.2856,
+        "y": -3903.799198425197
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1472",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893672440945272,
+      "clearance": 1,
+      "globalIndex": "err742"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3283.073,
+        "y": -4160.767716141732
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1476",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893701574802696,
+      "clearance": 1,
+      "globalIndex": "err743"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3528.563302559055,
+        "y": -3918.954802559055
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1477",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893699603474686,
+      "clearance": 1,
+      "globalIndex": "err744"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3984.901579527559,
+        "y": -3458.8997999999997
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1478",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893710236220306,
+      "clearance": 1,
+      "globalIndex": "err745"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3987.5014169291344,
+        "y": -3303.956816929134
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1479",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893644482552558,
+      "clearance": 1,
+      "globalIndex": "err746"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 2954.7223000000004,
+        "y": -4186.082680708661
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1480",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893707874015297,
+      "clearance": 1,
+      "globalIndex": "err747"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4057.736996754525,
+        "y": -3422.697626178947
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1481",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893660212069431,
+      "clearance": 1,
+      "globalIndex": "err748"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4057.736996754525,
+        "y": -3422.697626178947
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1482",
+      "obj2Type": "Track",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893660212069431,
+      "clearance": 1,
+      "globalIndex": "err749"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2859.9212591118117,
+        "y": -4271.653542047244
+      },
+      "obj1": "ie426ie5",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie4",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000000618,
+      "clearance": 0.6,
+      "globalIndex": "err750"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2859.9212591118117,
+        "y": -4291.338582047245
+      },
+      "obj1": "ie426ie6",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie5",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000001186,
+      "clearance": 0.6,
+      "globalIndex": "err751"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2859.9212591118117,
+        "y": -4311.023622047245
+      },
+      "obj1": "ie426ie7",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie6",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000001755,
+      "clearance": 0.6,
+      "globalIndex": "err752"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2859.9212591118117,
+        "y": -4330.708662047245
+      },
+      "obj1": "ie426ie8",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie7",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000000618,
+      "clearance": 0.6,
+      "globalIndex": "err753"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2859.9212591118117,
+        "y": -4350.393702047245
+      },
+      "obj1": "ie426ie9",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie8",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000001186,
+      "clearance": 0.6,
+      "globalIndex": "err754"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2913.385825511811,
+        "y": -4375.669295647244
+      },
+      "obj1": "ie426ie11",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie10",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000000049,
+      "clearance": 0.6,
+      "globalIndex": "err755"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2933.070865511811,
+        "y": -4375.669295647244
+      },
+      "obj1": "ie426ie12",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie11",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905509999999481,
+      "clearance": 0.6,
+      "globalIndex": "err756"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2952.7559055118118,
+        "y": -4375.669295647244
+      },
+      "obj1": "ie426ie13",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie12",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000000618,
+      "clearance": 0.6,
+      "globalIndex": "err757"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2972.4409455118116,
+        "y": -4375.669295647244
+      },
+      "obj1": "ie426ie14",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie13",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000000049,
+      "clearance": 0.6,
+      "globalIndex": "err758"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2992.1259855118115,
+        "y": -4375.669295647244
+      },
+      "obj1": "ie426ie15",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie14",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905509999999481,
+      "clearance": 0.6,
+      "globalIndex": "err759"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 3045.5905519118114,
+        "y": -4350.393702047245
+      },
+      "obj1": "ie426ie17",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie16",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000000618,
+      "clearance": 0.6,
+      "globalIndex": "err760"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 3045.5905519118114,
+        "y": -4330.708662047245
+      },
+      "obj1": "ie426ie18",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie17",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000001186,
+      "clearance": 0.6,
+      "globalIndex": "err761"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 3045.5905519118114,
+        "y": -4311.023622047243
+      },
+      "obj1": "ie426ie19",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie18",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000001755,
+      "clearance": 0.6,
+      "globalIndex": "err762"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 3045.5905519118114,
+        "y": -4291.338582047245
+      },
+      "obj1": "ie426ie20",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie19",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000000618,
+      "clearance": 0.6,
+      "globalIndex": "err763"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 3045.5905519118114,
+        "y": -4271.653542047244
+      },
+      "obj1": "ie426ie21",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie20",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000001186,
+      "clearance": 0.6,
+      "globalIndex": "err764"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2992.1259855118115,
+        "y": -4218.188975647245
+      },
+      "obj1": "ie426ie23",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie22",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905509999999481,
+      "clearance": 0.6,
+      "globalIndex": "err765"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2972.4409455118116,
+        "y": -4218.188975647245
+      },
+      "obj1": "ie426ie24",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie23",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000000049,
+      "clearance": 0.6,
+      "globalIndex": "err766"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2952.7559055118118,
+        "y": -4218.188975647245
+      },
+      "obj1": "ie426ie25",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie24",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000000618,
+      "clearance": 0.6,
+      "globalIndex": "err767"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2933.070865511811,
+        "y": -4218.188975647245
+      },
+      "obj1": "ie426ie26",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie25",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905509999999481,
+      "clearance": 0.6,
+      "globalIndex": "err768"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2913.385825511811,
+        "y": -4218.188975647245
+      },
+      "obj1": "ie426ie27",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie426ie26",
+      "obj2Type": "SMD Pad",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5905510000000049,
+      "clearance": 0.6,
+      "globalIndex": "err769"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1814.4252634951708,
+        "y": -1706.3665696869646
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1515",
+      "obj2Type": "Board Outline",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.9862888950177364,
+      "clearance": 1,
+      "globalIndex": "err770"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1814.4252634951708,
+        "y": -1706.3665696869646
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1515",
+      "obj2Type": "Board Outline",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.9862888950177364,
+      "clearance": 1,
+      "globalIndex": "err771"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4177.170455590551,
+        "y": -2992.126
+      },
+      "obj1": "ie108ie67",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie542",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5895311181103011,
+      "clearance": 0.6,
+      "globalIndex": "err772"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4214.561835590553,
+        "y": -3080.708680829938
+      },
+      "obj1": "ie108ie42",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie691",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.589532881893129,
+      "clearance": 0.6,
+      "globalIndex": "err773"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4236.2205,
+        "y": -3051.175972755905
+      },
+      "obj1": "ie108ie67",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie741",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5895254488189039,
+      "clearance": 0.6,
+      "globalIndex": "err774"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4177.170455590551,
+        "y": -2952.7559
+      },
+      "obj1": "ie108ie67",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie793",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5895311181103011,
+      "clearance": 0.6,
+      "globalIndex": "err775"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4374.010645590552,
+        "y": -2874.0157
+      },
+      "obj1": "ie108ie67",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie805",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5895308818897433,
+      "clearance": 0.6,
+      "globalIndex": "err776"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4196.8504,
+        "y": -3051.175972755905
+      },
+      "obj1": "ie108ie67",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie840",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5895254488189039,
+      "clearance": 0.6,
+      "globalIndex": "err777"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2933.076010255905,
+        "y": -4232.2835
+      },
+      "obj1": "ie426ie25",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie1018",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5895220511811203,
+      "clearance": 0.6,
+      "globalIndex": "err778"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 2913.3807352559056,
+        "y": -4232.2835
+      },
+      "obj1": "ie426ie27",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie1018",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5895329488188281,
+      "clearance": 0.6,
+      "globalIndex": "err779"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4295.2756,
+        "y": -3051.175972755905
+      },
+      "obj1": "ie108ie67",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie1058",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5895254488189039,
+      "clearance": 0.6,
+      "globalIndex": "err780"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4275.5906,
+        "y": -3051.175972755905
+      },
+      "obj1": "ie108ie67",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie1121",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5895254488189039,
+      "clearance": 0.6,
+      "globalIndex": "err781"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4255.9055,
+        "y": -3051.175972755905
+      },
+      "obj1": "ie108ie67",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie1215",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5895254488189039,
+      "clearance": 0.6,
+      "globalIndex": "err782"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4177.170455590551,
+        "y": -3031.4961
+      },
+      "obj1": "ie108ie67",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie1354",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5895311181103011,
+      "clearance": 0.6,
+      "globalIndex": "err783"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4177.170455590551,
+        "y": -2874.0157
+      },
+      "obj1": "ie108ie67",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie1425",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5895311181103011,
+      "clearance": 0.6,
+      "globalIndex": "err784"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4177.170455590551,
+        "y": -2893.7008000000005
+      },
+      "obj1": "ie108ie67",
+      "obj1Type": "SMD Pad",
+      "obj2": "ie1435",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5895311181103011,
+      "clearance": 0.6,
+      "globalIndex": "err785"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4077.4670763179824,
+        "y": -2671.7455236820183
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie541",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893641402603307,
+      "clearance": 1,
+      "globalIndex": "err786"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4071.285424898575,
+        "y": -2694.8155949961547
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie541",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893716457321641,
+      "clearance": 1,
+      "globalIndex": "err787"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4164.51659074425,
+        "y": -2981.6537306990076
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie542",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7883471557809723,
+      "clearance": 1,
+      "globalIndex": "err788"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1423.5300663179823,
+        "y": -2765.4463136820177
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie543",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893641402603507,
+      "clearance": 1,
+      "globalIndex": "err789"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4101.363,
+        "y": -2992.126
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie544",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.788340000000062,
+      "clearance": 1,
+      "globalIndex": "err790"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4334.226311928627,
+        "y": -3117.256492148715
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie552",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893657416985576,
+      "clearance": 1,
+      "globalIndex": "err791"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1741.246596317982,
+        "y": -2853.4384436820183
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie553",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893641402603307,
+      "clearance": 1,
+      "globalIndex": "err792"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1727.54923,
+        "y": -2600.3937
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie554",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893660000000011,
+      "clearance": 1,
+      "globalIndex": "err793"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1753.568966241238,
+        "y": -2902.0990053186106
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie566",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893643274890592,
+      "clearance": 1,
+      "globalIndex": "err794"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1826.7053053186105,
+        "y": -3446.824733758762
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie567",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893643274890391,
+      "clearance": 1,
+      "globalIndex": "err795"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4355.997496182018,
+        "y": -3118.0182538179824
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie568",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893634331535514,
+      "clearance": 1,
+      "globalIndex": "err796"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4440.065501317982,
+        "y": -2992.2179586820175
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie576",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893655544738896,
+      "clearance": 1,
+      "globalIndex": "err797"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4041.6402938179826,
+        "y": -2525.6825361820183
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie577",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893634331535714,
+      "clearance": 1,
+      "globalIndex": "err798"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1728.4127877043818,
+        "y": -2691.7066604319443
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie578",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893657088497611,
+      "clearance": 1,
+      "globalIndex": "err799"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1721.7455186820177,
+        "y": -2904.6195386820177
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie579",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893655544739095,
+      "clearance": 1,
+      "globalIndex": "err800"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4317.021111182017,
+        "y": -3168.0182588179823
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie596",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893648473670298,
+      "clearance": 1,
+      "globalIndex": "err801"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1520.7997921487151,
+        "y": -2884.6200119286277
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie597",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893657416985704,
+      "clearance": 1,
+      "globalIndex": "err802"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3130.3051349999996,
+        "y": -1652.7559100000003
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie608",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893669999999702,
+      "clearance": 1,
+      "globalIndex": "err803"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3647.6378,
+        "y": -1474.39963
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie609",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893660000000011,
+      "clearance": 1,
+      "globalIndex": "err804"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4209.540803682017,
+        "y": -2630.406943682018
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie622",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893641402603307,
+      "clearance": 1,
+      "globalIndex": "err805"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4226.352258848311,
+        "y": -2815.2879725873854
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie623",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893656069747034,
+      "clearance": 1,
+      "globalIndex": "err806"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1607.61120788861,
+        "y": -2534.0600314226667
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie634",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893649945562389,
+      "clearance": 1,
+      "globalIndex": "err807"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1842.8877228436936,
+        "y": -3022.768298733663
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie635",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893650345938469,
+      "clearance": 1,
+      "globalIndex": "err808"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1343.6088013179822,
+        "y": -2972.3489613179822
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie660",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893627260467719,
+      "clearance": 1,
+      "globalIndex": "err809"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1617.2564933987223,
+        "y": -2561.0492784063126
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie661",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893660005192079,
+      "clearance": 1,
+      "globalIndex": "err810"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1657.1122771563064,
+        "y": -2521.1934987336626
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie662",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893650345937919,
+      "clearance": 1,
+      "globalIndex": "err811"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1527.6896571725047,
+        "y": -2600.1914422297705
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie676",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893632782185063,
+      "clearance": 1,
+      "globalIndex": "err812"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1287.4679471694992,
+        "y": -3003.1238350951335
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie677",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893656080886577,
+      "clearance": 1,
+      "globalIndex": "err813"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3893.2814215936887,
+        "y": -3518.8312933987227
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie690",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893660005192482,
+      "clearance": 1,
+      "globalIndex": "err814"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3517.2564946487296,
+        "y": -3901.9941687412547
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie692",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893662593398731,
+      "clearance": 1,
+      "globalIndex": "err815"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4097.426,
+        "y": -3011.811
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie693",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7883400000000051,
+      "clearance": 1,
+      "globalIndex": "err816"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1842.217961182018,
+        "y": -3443.6088088179813
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie694",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893648473671102,
+      "clearance": 1,
+      "globalIndex": "err817"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1658.1368321725108,
+        "y": -2768.312005713584
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie715",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893636810126767,
+      "clearance": 1,
+      "globalIndex": "err818"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1673.6478210699931,
+        "y": -2794.9482660163676
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie716",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893661499982988,
+      "clearance": 1,
+      "globalIndex": "err819"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1776.1859300969593,
+        "y": -3426.5088915366778
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie728",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893634221114134,
+      "clearance": 1,
+      "globalIndex": "err820"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1696.8247337587622,
+        "y": -3427.8864053186107
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie729",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893643274890592,
+      "clearance": 1,
+      "globalIndex": "err821"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4040.6173343996784,
+        "y": -3150.812327757656
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie738",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893653137491862,
+      "clearance": 1,
+      "globalIndex": "err822"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4241.574646421913,
+        "y": -3151.5245646586136
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie739",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.788338909630627,
+      "clearance": 1,
+      "globalIndex": "err823"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4245.012579402137,
+        "y": -3181.698186880724
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie740",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893644307387292,
+      "clearance": 1,
+      "globalIndex": "err824"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3507.8997920748816,
+        "y": -1994.554562266237
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie742",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893669264845988,
+      "clearance": 1,
+      "globalIndex": "err825"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4159.934513682018,
+        "y": -3190.0654863179825
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie743",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893613118332132,
+      "clearance": 1,
+      "globalIndex": "err826"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4041.430558682018,
+        "y": -2592.0340013179816
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie772",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893655544738896,
+      "clearance": 1,
+      "globalIndex": "err827"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4143.963591095693,
+        "y": -3134.8375897209917
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie773",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893660561156264,
+      "clearance": 1,
+      "globalIndex": "err828"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3209.711625671861,
+        "y": -1613.5875877334906
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie786",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893640089467698,
+      "clearance": 1,
+      "globalIndex": "err829"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3276.311604068603,
+        "y": -1610.2618759062989
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie787",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893640686684161,
+      "clearance": 1,
+      "globalIndex": "err830"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4161.902016738432,
+        "y": -2962.14515002232
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie793",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.788344134592316,
+      "clearance": 1,
+      "globalIndex": "err831"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4101.363,
+        "y": -2952.7559
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie794",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.788340000000062,
+      "clearance": 1,
+      "globalIndex": "err832"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4376.192056604907,
+        "y": -2866.3494566049067
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie805",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7883410763589246,
+      "clearance": 1,
+      "globalIndex": "err833"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4422.391148323279,
+        "y": -2853.7008379989243
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie806",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7883413785932972,
+      "clearance": 1,
+      "globalIndex": "err834"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4444.8819,
+        "y": -2894.7000000000003
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie822",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7883400000000051,
+      "clearance": 1,
+      "globalIndex": "err835"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4403.5433,
+        "y": -2894.7000000000003
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie823",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7883400000000051,
+      "clearance": 1,
+      "globalIndex": "err836"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4212.506451317982,
+        "y": -2834.5536913179826
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie824",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893655544738896,
+      "clearance": 1,
+      "globalIndex": "err837"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4452.169954340689,
+        "y": -2861.5483956333287
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie825",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893640735506344,
+      "clearance": 1,
+      "globalIndex": "err838"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4267.624796357209,
+        "y": -2812.5061891730147
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie826",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893617220396235,
+      "clearance": 1,
+      "globalIndex": "err839"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4194.044161609773,
+        "y": -3175.826559881897
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie841",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7883468443657291,
+      "clearance": 1,
+      "globalIndex": "err840"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4281.8641010135625,
+        "y": -2813.319485563768
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1015",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893664488033633,
+      "clearance": 1,
+      "globalIndex": "err841"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 2923.9237613179826,
+        "y": -4156.3911986820185
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1016",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893627260467719,
+      "clearance": 1,
+      "globalIndex": "err842"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 2398.793230008741,
+        "y": -3912.138389313789
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1017",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893672252652818,
+      "clearance": 1,
+      "globalIndex": "err843"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 2926.034464034974,
+        "y": -4242.755758830273
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1018",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7883376155629885,
+      "clearance": 1,
+      "globalIndex": "err844"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1508.7533986820179,
+        "y": -3192.6116586820176
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1019",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893655544738896,
+      "clearance": 1,
+      "globalIndex": "err845"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4263.084108682017,
+        "y": -3114.474951317982
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1041",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893655544738896,
+      "clearance": 1,
+      "globalIndex": "err846"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4098.491624523214,
+        "y": -3294.120446009264
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1042",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893644211680397,
+      "clearance": 1,
+      "globalIndex": "err847"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1842.2179561820178,
+        "y": -3385.734793817982
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1043",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789366261580669,
+      "clearance": 1,
+      "globalIndex": "err848"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1536.3124511820179,
+        "y": -3239.6717988179817
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1044",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893648473671102,
+      "clearance": 1,
+      "globalIndex": "err849"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4295.2756,
+        "y": -3050.1819
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1058",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7883400000000051,
+      "clearance": 1,
+      "globalIndex": "err850"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4302.569956604907,
+        "y": -3147.430043395094
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1059",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7883410763589246,
+      "clearance": 1,
+      "globalIndex": "err851"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3010.7219161820185,
+        "y": -4394.396193817983
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1060",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893606047264338,
+      "clearance": 1,
+      "globalIndex": "err852"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4222.50729468139,
+        "y": -3198.793233758761
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1061",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893643274890262,
+      "clearance": 1,
+      "globalIndex": "err853"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4111.325541183882,
+        "y": -3122.7424508570766
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1076",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789362642540757,
+      "clearance": 1,
+      "globalIndex": "err854"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4115.026926091959,
+        "y": -2928.714543725762
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1077",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893730596238528,
+      "clearance": 1,
+      "globalIndex": "err855"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3344.3962013179816,
+        "y": -1522.742661317982
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1079",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893627260467719,
+      "clearance": 1,
+      "globalIndex": "err856"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3143.2150938179825,
+        "y": -1688.0969838179817
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1099",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893606047264539,
+      "clearance": 1,
+      "globalIndex": "err857"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3377.2573361820173,
+        "y": -1641.246593817982
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1100",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893634331535514,
+      "clearance": 1,
+      "globalIndex": "err858"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4146.824731258746,
+        "y": -2719.6186946487296
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1111",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893662593398182,
+      "clearance": 1,
+      "globalIndex": "err859"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4184.060298736867,
+        "y": -2839.8945360166613
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1112",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893671537423819,
+      "clearance": 1,
+      "globalIndex": "err860"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4264.658906182018,
+        "y": -3360.9316438179812
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1120",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789366261580669,
+      "clearance": 1,
+      "globalIndex": "err861"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4480.222971317982,
+        "y": -3011.9030086820176
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1122",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893627260467719,
+      "clearance": 1,
+      "globalIndex": "err862"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4444.002503817982,
+        "y": -3131.981746182018
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1140",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789363433153471,
+      "clearance": 1,
+      "globalIndex": "err863"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4403.5433,
+        "y": -3052.1803
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1141",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7883399999999483,
+      "clearance": 1,
+      "globalIndex": "err864"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4458.201386478862,
+        "y": -3044.90755191115
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1142",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893687088319954,
+      "clearance": 1,
+      "globalIndex": "err865"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4159.832665,
+        "y": -3120.07874
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1176",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893730000000119,
+      "clearance": 1,
+      "globalIndex": "err866"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 2923.612225,
+        "y": -1630.51181
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1177",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893649999999752,
+      "clearance": 1,
+      "globalIndex": "err867"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 2994.160869611428,
+        "y": -1626.942686434184
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1196",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893657234841567,
+      "clearance": 1,
+      "globalIndex": "err868"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3212.6904136820176,
+        "y": -1759.934513682018
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1212",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893613118332132,
+      "clearance": 1,
+      "globalIndex": "err869"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4105.02637129761,
+        "y": -2696.5489093679366
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1213",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893654554271542,
+      "clearance": 1,
+      "globalIndex": "err870"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4083.333614468124,
+        "y": -2713.193808176968
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1213",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893666541516426,
+      "clearance": 1,
+      "globalIndex": "err871"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3258.7534111820187,
+        "y": -1834.159978817982
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1214",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893620189399926,
+      "clearance": 1,
+      "globalIndex": "err872"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4258.463323487568,
+        "y": -3049.7982196277317
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1215",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.9226213366131378,
+      "clearance": 1,
+      "globalIndex": "err873"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1682.585186317982,
+        "y": -2826.0762336820176
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1254",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893641402603307,
+      "clearance": 1,
+      "globalIndex": "err874"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1649.5145856759045,
+        "y": -2818.0179808164025
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1255",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789363272492482,
+      "clearance": 1,
+      "globalIndex": "err875"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1722.431125,
+        "y": -3050.7874
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1256",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893650000000036,
+      "clearance": 1,
+      "globalIndex": "err876"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 1740.4591963179819,
+        "y": -2969.593056317982
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1257",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893641402603307,
+      "clearance": 1,
+      "globalIndex": "err877"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4237.309596317983,
+        "y": -3231.194343682019
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1342",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893641402603709,
+      "clearance": 1,
+      "globalIndex": "err878"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 2856.391193682018,
+        "y": -4135.131353682018
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1343",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893641402602504,
+      "clearance": 1,
+      "globalIndex": "err879"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4475.58073,
+        "y": -3141.73228
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1344",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893659999999727,
+      "clearance": 1,
+      "globalIndex": "err880"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4284.620011928627,
+        "y": -3320.4060921487144
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1345",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893657416985576,
+      "clearance": 1,
+      "globalIndex": "err881"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4389.955648218753,
+        "y": -3093.5699239087858
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1346",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789365522987617,
+      "clearance": 1,
+      "globalIndex": "err882"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4121.561401882307,
+        "y": -3267.2309996886597
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1347",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893639899906094,
+      "clearance": 1,
+      "globalIndex": "err883"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4133.9502461820175,
+        "y": -2670.5644161820182
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1348",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789366261580669,
+      "clearance": 1,
+      "globalIndex": "err884"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4281.588041182016,
+        "y": -3133.7662888179807
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1349",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893648473671503,
+      "clearance": 1,
+      "globalIndex": "err885"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 3777.886400318582,
+        "y": -1974.0414049014757
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1350",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893632922065305,
+      "clearance": 1,
+      "globalIndex": "err886"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4067.2564946487296,
+        "y": -3351.9941687412547
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1351",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893662593398731,
+      "clearance": 1,
+      "globalIndex": "err887"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4375.917904068603,
+        "y": -2806.3248759062976
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1352",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893640686684563,
+      "clearance": 1,
+      "globalIndex": "err888"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 2913.477818682018,
+        "y": -4433.372581317983
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1353",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893627260467719,
+      "clearance": 1,
+      "globalIndex": "err889"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4156.850547550919,
+        "y": -3028.6899162377763
+      },
+      "obj1": "copper0",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1354",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7883425805407788,
+      "clearance": 1,
+      "globalIndex": "err890"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 2473.5300613179825,
+        "y": -3942.4277013179826
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1355",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789362726046792,
+      "clearance": 1,
+      "globalIndex": "err891"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4219.493150312253,
+        "y": -2766.0108616426896
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1356",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893655006148509,
+      "clearance": 1,
+      "globalIndex": "err892"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 2009.868177156306,
+        "y": -3573.9493987336627
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1357",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893650345937919,
+      "clearance": 1,
+      "globalIndex": "err893"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4157.0269433786425,
+        "y": -2849.9091699667306
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1358",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7883443339552253,
+      "clearance": 1,
+      "globalIndex": "err894"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4170.128882803159,
+        "y": -2863.5434343210136
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1425",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7883399101567566,
+      "clearance": 1,
+      "globalIndex": "err895"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        15
+      ],
+      "position": {
+        "x": 4177.795105480841,
+        "y": -2896.506876535093
+      },
+      "obj1": "copper1",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1435",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7883472748141339,
+      "clearance": 1,
+      "globalIndex": "err896"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4057.9660136820175,
+        "y": -2691.246586317982
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie541",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893613118332132,
+      "clearance": 1,
+      "globalIndex": "err897"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1423.5300663179823,
+        "y": -2765.4463136820177
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie543",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893641402603507,
+      "clearance": 1,
+      "globalIndex": "err898"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4344.689608053799,
+        "y": -3091.994889804977
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie552",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893646993094806,
+      "clearance": 1,
+      "globalIndex": "err899"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1745.28544,
+        "y": -2863.18898
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie553",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789371999999986,
+      "clearance": 1,
+      "globalIndex": "err900"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1727.54923,
+        "y": -2600.3937
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie554",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893660000000011,
+      "clearance": 1,
+      "globalIndex": "err901"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1756.8944062912012,
+        "y": -2876.837442520895
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie566",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893668560537374,
+      "clearance": 1,
+      "globalIndex": "err902"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1826.7053053186105,
+        "y": -3453.9626662412393
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie567",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893643274890665,
+      "clearance": 1,
+      "globalIndex": "err903"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4369.317111404955,
+        "y": -3094.948264766324
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie568",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893664088270733,
+      "clearance": 1,
+      "globalIndex": "err904"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4440.065501317981,
+        "y": -3011.7190413179824
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie576",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893655544739699,
+      "clearance": 1,
+      "globalIndex": "err905"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4041.640493347986,
+        "y": -2545.183400141875
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie577",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893628473955463,
+      "clearance": 1,
+      "globalIndex": "err906"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1728.4127877043818,
+        "y": -2691.7066604319443
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie578",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893657088497611,
+      "clearance": 1,
+      "globalIndex": "err907"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1741.2466063179822,
+        "y": -2924.120626317982
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie579",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893669686874684,
+      "clearance": 1,
+      "globalIndex": "err908"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4317.021111182017,
+        "y": -3168.0182588179823
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie596",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893648473670298,
+      "clearance": 1,
+      "globalIndex": "err909"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1520.7997921487151,
+        "y": -2884.6200119286277
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie597",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893657416985704,
+      "clearance": 1,
+      "globalIndex": "err910"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3130.3051349999996,
+        "y": -1652.7559100000003
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie608",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893669999999702,
+      "clearance": 1,
+      "globalIndex": "err911"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3647.6378,
+        "y": -1474.39963
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie609",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893660000000011,
+      "clearance": 1,
+      "globalIndex": "err912"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4209.540803682017,
+        "y": -2630.406943682018
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie622",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893641402603307,
+      "clearance": 1,
+      "globalIndex": "err913"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4226.352258848311,
+        "y": -2815.2879725873854
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie623",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893656069747034,
+      "clearance": 1,
+      "globalIndex": "err914"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1588.7747946403351,
+        "y": -2539.107354757326
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie634",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789361434631966,
+      "clearance": 1,
+      "globalIndex": "err915"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1842.8877228436936,
+        "y": -3022.768298733663
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie635",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893650345938469,
+      "clearance": 1,
+      "globalIndex": "err916"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1343.6088013179822,
+        "y": -2972.3489613179822
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie660",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893627260467719,
+      "clearance": 1,
+      "globalIndex": "err917"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1617.2564933987223,
+        "y": -2561.0492784063126
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie661",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893660005192079,
+      "clearance": 1,
+      "globalIndex": "err918"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1657.1122771563064,
+        "y": -2521.1934987336626
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie662",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893650345937919,
+      "clearance": 1,
+      "globalIndex": "err919"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1519.3171101549115,
+        "y": -2593.7671594313624
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie676",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893654429038298,
+      "clearance": 1,
+      "globalIndex": "err920"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1297.2184312587474,
+        "y": -3020.0123946487297
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie677",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893662593397962,
+      "clearance": 1,
+      "globalIndex": "err921"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3513.6877483485023,
+        "y": -3908.175535142187
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie692",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893642617261313,
+      "clearance": 1,
+      "globalIndex": "err922"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1842.217961182018,
+        "y": -3443.6088088179813
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie694",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893648473671102,
+      "clearance": 1,
+      "globalIndex": "err923"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1676.9731391265873,
+        "y": -2749.47524493102
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie715",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893639900955628,
+      "clearance": 1,
+      "globalIndex": "err924"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1673.6478210699931,
+        "y": -2794.9482660163676
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie716",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893661499982988,
+      "clearance": 1,
+      "globalIndex": "err925"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1772.8603049014757,
+        "y": -3427.886400318582
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie728",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893632922065305,
+      "clearance": 1,
+      "globalIndex": "err926"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1703.9626662412384,
+        "y": -3427.8864053186107
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie729",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893643274890592,
+      "clearance": 1,
+      "globalIndex": "err927"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4067.2564933987223,
+        "y": -3143.6751215936865
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie738",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893660005192227,
+      "clearance": 1,
+      "globalIndex": "err928"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4242.821396317982,
+        "y": -3165.0526236820187
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie740",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893613118332533,
+      "clearance": 1,
+      "globalIndex": "err929"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3507.899677156306,
+        "y": -2021.1934987336626
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie742",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893650345938193,
+      "clearance": 1,
+      "globalIndex": "err930"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4159.934513682018,
+        "y": -3190.0654863179825
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie743",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893613118332132,
+      "clearance": 1,
+      "globalIndex": "err931"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4041.430558682018,
+        "y": -2592.0340013179816
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie772",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893655544738896,
+      "clearance": 1,
+      "globalIndex": "err932"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4143.963422093302,
+        "y": -3148.62667680085
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie773",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789365981118365,
+      "clearance": 1,
+      "globalIndex": "err933"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3209.711625671861,
+        "y": -1613.5875877334906
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie786",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893640089467698,
+      "clearance": 1,
+      "globalIndex": "err934"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3276.311604068603,
+        "y": -1610.2618759062989
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie787",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893640686684161,
+      "clearance": 1,
+      "globalIndex": "err935"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4212.506451317982,
+        "y": -2834.5536913179826
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie824",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893655544738896,
+      "clearance": 1,
+      "globalIndex": "err936"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4431.486235,
+        "y": -2849.6063
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie825",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893669999999702,
+      "clearance": 1,
+      "globalIndex": "err937"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4250.9795664710655,
+        "y": -2814.697961728825
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie826",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893653874552627,
+      "clearance": 1,
+      "globalIndex": "err938"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4275.682521182018,
+        "y": -2790.2494511820178
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1015",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893676757942278,
+      "clearance": 1,
+      "globalIndex": "err939"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 2921.0683676372682,
+        "y": -4178.083366007518
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1016",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893617949429046,
+      "clearance": 1,
+      "globalIndex": "err940"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 2405.9311699912596,
+        "y": -3912.138389313789
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1017",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893672252652818,
+      "clearance": 1,
+      "globalIndex": "err941"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1508.7533986820179,
+        "y": -3192.6116586820176
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1019",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893655544738896,
+      "clearance": 1,
+      "globalIndex": "err942"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4260.89274552565,
+        "y": -3111.6191188597872
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1041",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893654148616297,
+      "clearance": 1,
+      "globalIndex": "err943"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4125.130497483656,
+        "y": -3286.982213178635
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1042",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893647757731268,
+      "clearance": 1,
+      "globalIndex": "err944"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1842.2179561820178,
+        "y": -3385.734793817982
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1043",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789366261580669,
+      "clearance": 1,
+      "globalIndex": "err945"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1536.3124511820179,
+        "y": -3239.6717988179817
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1044",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893648473671102,
+      "clearance": 1,
+      "globalIndex": "err946"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3010.7219161820185,
+        "y": -4394.396193817983
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1060",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893606047264338,
+      "clearance": 1,
+      "globalIndex": "err947"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4222.50729468139,
+        "y": -3198.793233758761
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1061",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893643274890262,
+      "clearance": 1,
+      "globalIndex": "err948"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4098.005833758761,
+        "y": -3126.3116053186104
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1076",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893643274890811,
+      "clearance": 1,
+      "globalIndex": "err949"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4138.096986317982,
+        "y": -2942.0339863179825
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1077",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893613118332132,
+      "clearance": 1,
+      "globalIndex": "err950"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3344.3962013179816,
+        "y": -1522.742661317982
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1079",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893627260467719,
+      "clearance": 1,
+      "globalIndex": "err951"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3143.2150938179825,
+        "y": -1688.0969838179817
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1099",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893606047264539,
+      "clearance": 1,
+      "globalIndex": "err952"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3377.2573361820173,
+        "y": -1641.246593817982
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1100",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893634331535514,
+      "clearance": 1,
+      "globalIndex": "err953"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4163.713188063781,
+        "y": -2709.868179656321
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1111",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893669664446387,
+      "clearance": 1,
+      "globalIndex": "err954"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4167.414821182018,
+        "y": -2837.703288817983
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1112",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893620189399926,
+      "clearance": 1,
+      "globalIndex": "err955"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4264.658906182018,
+        "y": -3360.9316438179812
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1120",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789366261580669,
+      "clearance": 1,
+      "globalIndex": "err956"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4460.721913682018,
+        "y": -3011.9030136820174
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1122",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893613118332132,
+      "clearance": 1,
+      "globalIndex": "err957"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4444.002503817982,
+        "y": -3131.981746182018
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1140",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789363433153471,
+      "clearance": 1,
+      "globalIndex": "err958"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4444.88189,
+        "y": -3027.5492299999996
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1142",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893660000000295,
+      "clearance": 1,
+      "globalIndex": "err959"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4163.871521182018,
+        "y": -3110.328211182018
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1176",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893620189399926,
+      "clearance": 1,
+      "globalIndex": "err960"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 2923.612225,
+        "y": -1630.51181
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1177",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893649999999752,
+      "clearance": 1,
+      "globalIndex": "err961"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4225.917905318611,
+        "y": -3103.962666241239
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1195",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893643274890517,
+      "clearance": 1,
+      "globalIndex": "err962"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 2994.160869611428,
+        "y": -1626.942686434184
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1196",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893657234841567,
+      "clearance": 1,
+      "globalIndex": "err963"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3212.6904136820176,
+        "y": -1759.934513682018
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1212",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893613118332132,
+      "clearance": 1,
+      "globalIndex": "err964"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4091.706621593687,
+        "y": -2719.6186933987224
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1213",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893660005192227,
+      "clearance": 1,
+      "globalIndex": "err965"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3258.7534111820187,
+        "y": -1834.159978817982
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1214",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893620189399926,
+      "clearance": 1,
+      "globalIndex": "err966"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1682.585186317982,
+        "y": -2826.0762336820176
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1254",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893641402603307,
+      "clearance": 1,
+      "globalIndex": "err967"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1649.5145856759045,
+        "y": -2818.0179808164025
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1255",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789363272492482,
+      "clearance": 1,
+      "globalIndex": "err968"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1722.431125,
+        "y": -3050.7874
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1256",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893650000000036,
+      "clearance": 1,
+      "globalIndex": "err969"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 1740.4591963179819,
+        "y": -2969.593056317982
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1257",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893641402603307,
+      "clearance": 1,
+      "globalIndex": "err970"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4217.808324182324,
+        "y": -3250.6952126781443
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1342",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893635553448042,
+      "clearance": 1,
+      "globalIndex": "err971"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 2875.892062669622,
+        "y": -4154.63262582582
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1343",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893635552914401,
+      "clearance": 1,
+      "globalIndex": "err972"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4475.58073,
+        "y": -3141.73228
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1344",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893659999999727,
+      "clearance": 1,
+      "globalIndex": "err973"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4284.620011928627,
+        "y": -3320.4060921487144
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1345",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893657416985576,
+      "clearance": 1,
+      "globalIndex": "err974"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4400.419359076193,
+        "y": -3118.8312958987362
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1346",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893665181605088,
+      "clearance": 1,
+      "globalIndex": "err975"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4121.561401882307,
+        "y": -3267.2309996886597
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1347",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893639899906094,
+      "clearance": 1,
+      "globalIndex": "err976"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4133.950251182017,
+        "y": -2690.0654988179813
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1348",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893648473671102,
+      "clearance": 1,
+      "globalIndex": "err977"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4281.588041182016,
+        "y": -3133.7662888179807
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1349",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893648473671503,
+      "clearance": 1,
+      "globalIndex": "err978"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 3777.886400318582,
+        "y": -1974.0414049014757
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1350",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893632922065305,
+      "clearance": 1,
+      "globalIndex": "err979"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4067.2564946487296,
+        "y": -3351.9941687412547
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1351",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893662593398731,
+      "clearance": 1,
+      "globalIndex": "err980"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4366.167397736432,
+        "y": -2816.075390898708
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1352",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789365482877962,
+      "clearance": 1,
+      "globalIndex": "err981"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 2913.477818682018,
+        "y": -4433.372581317983
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1353",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893627260467719,
+      "clearance": 1,
+      "globalIndex": "err982"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 2473.5300613179825,
+        "y": -3942.4277013179826
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1355",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.789362726046792,
+      "clearance": 1,
+      "globalIndex": "err983"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 4225.917900318583,
+        "y": -2774.3837950985244
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1356",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893632922065305,
+      "clearance": 1,
+      "globalIndex": "err984"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        16
+      ],
+      "position": {
+        "x": 2009.868177156306,
+        "y": -3573.9493987336627
+      },
+      "obj1": "copper2",
+      "obj1Type": "Copper Region(Filled)",
+      "obj2": "ie1357",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.7893650345937919,
+      "clearance": 1,
+      "globalIndex": "err985"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4246.063,
+        "y": -3061.0235999999995
+      },
+      "obj1": "ie741",
+      "obj1Type": "Via",
+      "obj2": "ie1215",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5884999999999536,
+      "clearance": 0.6,
+      "globalIndex": "err986"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4285.4331,
+        "y": -3061.0235999999995
+      },
+      "obj1": "ie1121",
+      "obj1Type": "Via",
+      "obj2": "ie1058",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.5884999999999536,
+      "clearance": 0.6,
+      "globalIndex": "err987"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4265.74805,
+        "y": -3061.0235999999995
+      },
+      "obj1": "ie1215",
+      "obj1Type": "Via",
+      "obj2": "ie1121",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.588510000000042,
+      "clearance": 0.6,
+      "globalIndex": "err988"
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "layerIds": [
+        1
+      ],
+      "position": {
+        "x": 4167.3228,
+        "y": -2883.85825
+      },
+      "obj1": "ie1435",
+      "obj1Type": "Via",
+      "obj2": "ie1425",
+      "obj2Type": "Via",
+      "explanation": "copperThickness1oz",
+      "minDistance": 0.588510000000042,
+      "clearance": 0.6,
+      "globalIndex": "err989"
+    },
+    {
+      "ruleName": "",
+      "errorType": "Netlist Error",
+      "layerIds": [],
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "obj1": "",
+      "obj1Type": "",
+      "explanation": "",
+      "globalIndex": "err990"
+    }
+  ]
+}

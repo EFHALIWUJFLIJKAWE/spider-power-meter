@@ -47,7 +47,7 @@
         <section class="toolbar" aria-label="设备连接">
           <label class="search-box">
             <i data-lucide="search"></i>
-            <input id="deviceSearch" type="search" value="SPM-BCD110-042" aria-label="设备搜索" />
+            <input id="deviceSearch" type="search" value="Spider" aria-label="设备搜索" />
           </label>
           <div class="toolbar-actions">
             <button class="btn btn-primary" id="connectButton">
@@ -73,7 +73,7 @@
                   <span class="eyebrow">实时数据</span>
                   <h2>功率输出</h2>
                 </div>
-                <span class="sampling-badge" id="samplingBadge">80 Hz 标准采样</span>
+                <span class="sampling-badge" id="samplingBadge">25 Hz 低功耗采样</span>
               </div>
 
               <div class="meter-grid">
@@ -164,20 +164,20 @@
                   <span class="eyebrow">设备概览</span>
                   <h2>生产参数</h2>
                 </div>
-                <span class="quality-chip good">标定有效</span>
+                <span class="quality-chip warn" id="deviceCalibration">等待数据</span>
               </div>
 
               <div class="info-grid">
-                <div class="info-row"><span>固件版本</span><strong>0.1.0 / 最新 3.2</strong></div>
-                <div class="info-row"><span>设备编号</span><strong>SPM-042-BCD110</strong></div>
-                <div class="info-row"><span>生产批次</span><strong>EVT-2026-06</strong></div>
-                <div class="info-row"><span>激活状态</span><strong class="ok">已激活</strong></div>
-                <div class="info-row"><span>电池电量</span><strong id="batteryDetail">86%</strong></div>
-                <div class="info-row"><span>输出模式</span><strong id="outputMode">圈均输出</strong></div>
-                <div class="info-row"><span>高精度采样</span><strong id="precisionMode">关闭</strong></div>
-                <div class="info-row"><span>温补参考点</span><strong>25.0 °C</strong></div>
-                <div class="info-row"><span>斜率</span><strong>0.01042 Nm/count</strong></div>
-                <div class="info-row"><span>剩余保修</span><strong>365 天</strong></div>
+                <div class="info-row"><span>固件版本</span><strong>待读取</strong></div>
+                <div class="info-row"><span>设备编号</span><strong>待读取</strong></div>
+                <div class="info-row"><span>生产批次</span><strong>待读取</strong></div>
+                <div class="info-row"><span>激活状态</span><strong>待验证</strong></div>
+                <div class="info-row"><span>电池电量</span><strong id="batteryDetail">--</strong></div>
+                <div class="info-row"><span>输出模式</span><strong id="outputMode">待读取</strong></div>
+                <div class="info-row"><span>高精度采样</span><strong id="precisionMode">暂不可用</strong></div>
+                <div class="info-row"><span>温补参考点</span><strong>待读取</strong></div>
+                <div class="info-row"><span>斜率</span><strong>待读取</strong></div>
+                <div class="info-row"><span>剩余保修</span><strong>未提供</strong></div>
               </div>
             </section>
 
@@ -230,34 +230,34 @@
                 </div>
                 <div class="diagnostic-item">
                   <span>温度漂移</span>
-                  <strong id="tempDrift">0.3 °C</strong>
+                  <strong id="tempDrift">--</strong>
                 </div>
                 <div class="diagnostic-item">
                   <span>通道一致性</span>
-                  <strong id="channelBalance">96%</strong>
+                  <strong id="channelBalance">--</strong>
                 </div>
               </div>
 
               <div class="channel-list" aria-label="桥路通道">
                 <div class="channel-row">
                   <span>桥路 A</span>
-                  <div class="bar"><i style="width: 74%"></i></div>
-                  <strong>5.8 Nm</strong>
+                  <div class="bar"><i style="width:0%"></i></div>
+                  <strong>待读取</strong>
                 </div>
                 <div class="channel-row">
                   <span>桥路 B</span>
-                  <div class="bar cyan"><i style="width: 69%"></i></div>
-                  <strong>5.5 Nm</strong>
+                  <div class="bar cyan"><i style="width:0%"></i></div>
+                  <strong>待读取</strong>
                 </div>
                 <div class="channel-row">
                   <span>桥路 C</span>
-                  <div class="bar green"><i style="width: 71%"></i></div>
-                  <strong>5.6 Nm</strong>
+                  <div class="bar green"><i style="width:0%"></i></div>
+                  <strong>待读取</strong>
                 </div>
                 <div class="channel-row">
                   <span>桥路 D</span>
-                  <div class="bar rose"><i style="width: 67%"></i></div>
-                  <strong>5.4 Nm</strong>
+                  <div class="bar rose"><i style="width:0%"></i></div>
+                  <strong>待读取</strong>
                 </div>
               </div>
             </section>
@@ -268,14 +268,14 @@
                   <span class="eyebrow">商用准备</span>
                   <h2>出厂检查</h2>
                 </div>
-                <span class="quality-chip good">4 / 5</span>
+                <span class="quality-chip warn">未验证</span>
               </div>
 
               <div class="check-list">
-                <div class="check-row done"><i data-lucide="check"></i><span>多点挂重标定</span><strong>完成</strong></div>
-                <div class="check-row done"><i data-lucide="check"></i><span>BLE CPS 数据页</span><strong>完成</strong></div>
-                <div class="check-row done"><i data-lucide="check"></i><span>ANT+ BPWR 数据页</span><strong>完成</strong></div>
-                <div class="check-row done"><i data-lucide="check"></i><span>温度补偿表</span><strong>已建模</strong></div>
+                <div class="check-row pending"><i data-lucide="clock-3"></i><span>多点挂重标定</span><strong>未验证</strong></div>
+                <div class="check-row pending"><i data-lucide="clock-3"></i><span>BLE CPS 数据页</span><strong>未验证</strong></div>
+                <div class="check-row pending"><i data-lucide="clock-3"></i><span>ANT+ BPWR 数据页</span><strong>未验证</strong></div>
+                <div class="check-row pending"><i data-lucide="clock-3"></i><span>温度补偿表</span><strong>未验证</strong></div>
                 <div class="check-row pending"><i data-lucide="clock-3"></i><span>真机长时漂移</span><strong>待测</strong></div>
               </div>
             </section>
@@ -300,6 +300,7 @@
     </div>
 
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="./ble-read-loop.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>

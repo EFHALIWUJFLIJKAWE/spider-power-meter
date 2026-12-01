@@ -24,7 +24,7 @@ Hardware work that remains intentionally incomplete:
 
 ## PlatformIO 主程序
 
-`platformio.ini` 已经把本目录配置成 PlatformIO 工程，默认使用 `nRF52840-DK (Adafruit BSP)` 来验证 nRF52840、BLE Cycling Power 和主循环的编译链路。
+`platformio.ini` 默认使用 ProMicro nRF52840 / nice!nano 兼容板、ADS1220 和 MPU6050。8 个应变片组成两个全桥；踏频由陀螺仪积分检测，不需要磁铁或霍尔。nRF52840-DK 环境继续保留作兼容构建。
 
 主程序入口是 `platformio/src/main.cpp`，它具备以下产品级行为边界：
 

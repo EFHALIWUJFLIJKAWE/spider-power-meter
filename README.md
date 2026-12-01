@@ -2,17 +2,20 @@
 
 > **严禁商用 / COMMERCIAL USE PROHIBITED**。本项目为非商业源码公开，并非 OSI 开源；研究、复制和再分发条件见 [LICENSE](LICENSE)。
 
-2026-07-29 完整交接包的公开源码快照。
+2026-11-14 源码交付快照。
 
 这是一个面向商业成品原型的自行车盘爪功率计项目。目标是在盘爪局部敏感区布置 8 个金属箔式应变片，采集盘爪受力形变并换算扭矩，结合踏频计算功率，通过标准 BLE Cycling Power 和 ANT+ Bicycle Power 协议发送给佳明、迈金等主流码表。
 
 ## 先从这里开始
 
+- [0.3.5 诊断与控制事务修正](docs/28_固件0.3.5诊断与控制事务修正.md)：两桥只读快照、非阻塞 BLE、控制背压、时序统计、电池模型与可选 WDT；实机测试边界和验证入口见文内。
+- [0.3.4 SRM 对照与运动链路优化](docs/27_SRM对照与0.3.4运动链路优化.md)：独立 IMU、三轴零偏、融合与连续角速度；软件候选版，尚未烧录或证明商用精度。
 - [完整项目手册](docs/00_完整项目手册.md)：电路、器件、程序、协议、标定、测试和当前边界。
 - [电路与 PCB 说明](docs/17_电路与PCB设计说明.md)：Rev A 连接、布局、上电与 EDA 审计。
 - [程序与协议说明](docs/18_程序架构与协议说明.md)：固件模块、算法、BLE、私有 V2 和 ANT+ 状态。
 - [交付文件索引](docs/19_交付清单与文件索引.md)：哪些是主线、镜像、历史和生成文件。
 - [当前状态与下一步](docs/20_工程状态与下一步.md)：完成度、风险和 EVT/DVT/PVT 顺序。
+- [Type-C 调试与充电设计](docs/23_Type-C调试与充电设计.md)：当前主线的 USB、内置锂电、充电和 PCB 约束。
 - `hardware/`：结构化 BOM 和网络映射表。
 
 > 当前是面向商用的工程原型，不是已完成 SRM 精度验证的量产产品。`eda-audit/` 是 nRF52832 旧验证版，禁止直接下单；当前 nRF52840 Rev A 仍需正式原理图、PCB 和实物验证。
@@ -27,7 +30,7 @@
 - 主控：Nordic nRF52840 裸芯片
 - 无线：BLE Cycling Power + ANT+ Bicycle Power
 - 运动检测：低功耗三轴加速度计，用于唤醒、休眠和踏频辅助
-- 电源：低功耗设计，自动休眠 / 自动唤醒，尽量不使用物理开关
+- 电源：内置 1S LiPo、Type-C 充电、power-path、3.0 V 低功耗稳压，自动休眠 / 自动唤醒
 
 ## 目录
 
@@ -81,14 +84,22 @@ pio run -e spm_nrf52840_dk_ads1220_smoke
 
 - ADC 最终型号：ADS1220 / ADS1232 / NAU7802 或其他低噪声 24 位 ADC
 - 8 个应变片桥路拓扑：两个全桥、四个半桥、多通道融合或其他方案
-- 电池方案：CR2032 / CR2450 / 小型锂电
+- 内置锂电外形、容量、防水塞和电子仓尺寸
 - 协议栈路线：nRF5 SDK + S332 SoftDevice 或 nRF Connect SDK / Zephyr
 - ANT+ Network Key 和目标码表测试顺序
 - BCD110 / EASTON 结构尺寸、电子仓和电池仓细节
 
+## 功率计对比实验室（2026-11-02）
+
+现已增加 Windows 桌面版 0.2：`power-compare/release/Spider-Compare-0.2.0-Windows-x64.exe`。免安装、自带运行环境；左侧设备栏、中央同屏图表、可收起参数和独立踏频/分段页。桌面有 `Spider Compare` 快捷方式。首次正式分发前仍需处理代码签名及双真实设备验收。
+
+新增独立 `power-compare/`：支持双 BLE CPS 数据采集、FIT/CSV 导入、时间对齐、散点回归、Bland–Altman、功率/踏频曲线、误差分段和报告导出。保留旧设备诊断页面，不修改固件。运行 `power-compare/Start-Compare.cmd`，打开 <http://127.0.0.1:5181/>。中文操作/分析口径见 `power-compare/README.md`，REA 证据见 `research/power-compare-20261102/README.md`。
+
+软件验证不等于真实硬件精度认证；双真实功率计蓝牙/实骑仍需验收。
+
 ## 主机端验证
 
-`firmware/` 目录保留 CMake 骨架；当前也可直接运行 `tools/run_host_tests.ps1`，使用宿主 GCC 以 `-Werror` 编译核心断言和模拟入口。它不会替代 nRF52840 工程，只作为算法、协议和模块边界的可运行基线。
+`pla/` 是算法源码真值；`tools/run_host_tests.ps1` 使用宿主 GCC 以 `-Werror` 直接编译 `pla/test` 与 `pla/src`，随后再编译 `firmware/` 兼容模拟入口。它不会替代 nRF52840 工程，只作为算法、协议和镜像边界的可运行基线。
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\run_host_tests.ps1

@@ -1,0 +1,9778 @@
+(export
+	(version "E")
+	(design
+		(source "<LOCAL_HOME>\\Documents\\Codex\\2026-06-19\\new-chat\\spider-power-meter\\hardware\\pcb\\reva-20261111\\Spider_RevA_Ring_REVIEW.kicad_sch")
+		(date "2026-11-11T17:35:26")
+		(tool "Eeschema 10.99.0-6305-g5ac898839d")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "Spider Rev A pin/net review - not for fabrication")
+				(company)
+				(rev)
+				(date)
+				(source "Spider_RevA_Ring_REVIEW.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "1nF C0G")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8cbe77b0-352c-7f79-9abc-25e6bc458afb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "1nF C0G")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e19186ff-cadd-32e6-7aae-1de43db774a2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "100n")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "51dedee2-f1a8-a804-9498-8988aedf3a97")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "100n")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C4")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "88d58ce0-d387-b2d3-e6a1-f0348bdafe33")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "100n")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C5")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "479d722d-d9b6-dcd5-ac5a-3c2a2cac712f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "1u")
+			(footprint "SPM:C_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C7")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e5962efe-059a-6fbb-fa37-cf708988571e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C8")
+			(value "1u")
+			(footprint "SPM:C_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C8")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "71fd848b-f9c9-3413-a6ab-5c711aee3501")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C9")
+			(value "4.7u")
+			(footprint "SPM:C_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C9")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "44409834-8968-3f62-f806-b4fb11e1bfbd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C10")
+			(value "6.8p tune")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C10")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ddc542cb-7cc7-3bd2-629f-b035abee1c6d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C11")
+			(value "6.8p tune")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C11")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7d85ace4-0850-3a73-7da1-1d0339e0ba9d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C12")
+			(value "6.8p tune")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C12")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d905aa7d-f1ec-8e11-88db-200323cc3976")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C13")
+			(value "6.8p tune")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C13")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ba73443d-37f7-fc8d-16e1-ec407ac1184e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C14")
+			(value "100n")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C14")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5913eefe-9891-bf04-829d-aa874c6213cc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C15")
+			(value "100n")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C15")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "985b6648-222a-62de-65d4-339e3d41ab17")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C16")
+			(value "100n")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C16")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "95645854-edf0-87b5-31c4-d494be7634f9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C17")
+			(value "100n")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C17")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "832b1758-0717-ef66-492f-ba7e38342c62")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C18")
+			(value "100n")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C18")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7287f36b-e8cc-aeae-5cfc-bfd036d47186")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C19")
+			(value "100p")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C19")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2d5af763-8f91-bc2a-e5d6-d53cb0d070e7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C20")
+			(value "820p Fxx DNI")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C20")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "954b9b61-0866-183c-0b51-8536b83fb638")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C21")
+			(value "1u")
+			(footprint "SPM:C_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C21")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f86ee686-14e3-f3a4-1584-43eb06b53652")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C22")
+			(value "1u")
+			(footprint "SPM:C_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C22")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "50b7f925-9376-2768-869a-84bbc68f857a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C23")
+			(value "4.7u")
+			(footprint "SPM:C_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C23")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "670a9ce1-8e8a-e09a-d4bf-a4e895dade6b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C24")
+			(value "1u optional DNI")
+			(footprint "SPM:C_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C24")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7398308a-532d-0ad6-0ed9-8eafb225778f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C25")
+			(value "100n")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C25")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "18eef6a5-00e7-5c65-82a7-82ef326cea73")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C26")
+			(value "1u 10V")
+			(footprint "SPM:C_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C26")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "42edff1e-836b-b665-e073-8d70b06c63f5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C27")
+			(value "4.7u 10V")
+			(footprint "SPM:C_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C27")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "970af226-6fb6-9f4e-991a-fdb1ddd74cbe")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C28")
+			(value "4.7u")
+			(footprint "SPM:C_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C28")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c31659d2-a13a-db57-3ea2-79e380e6e050")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C29")
+			(value "1u")
+			(footprint "SPM:C_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C29")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "eaeef940-1d06-e3f1-95df-6e4eeee1282f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C30")
+			(value "4.7u")
+			(footprint "SPM:C_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C30")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e8465be7-4d47-93a6-2d22-446fdf9e65ea")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C31")
+			(value "4.7u")
+			(footprint "SPM:C_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C31")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d152057a-362c-e97f-5f9f-6bc8e8107c58")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C32")
+			(value "4.7u")
+			(footprint "SPM:C_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C32")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5303f551-432b-bb73-4297-6793ed358d6d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C33")
+			(value "100n")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C33")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e4eefb3b-2320-3809-dd00-db2d529e3ef4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C34")
+			(value "2.2n")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C34")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a24bfa76-33b2-79b3-6ab6-f6a620985cff")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C35")
+			(value "10n")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C35")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "607b5cc7-3b37-4eb0-5693-f8267bd894b9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C_RF1")
+			(value "0.8p tune")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C_RF1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3f6c8bd6-6ae3-977a-ad4f-aa772a6ceae7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C_RF2")
+			(value "0.5p tune")
+			(footprint "SPM:C_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_C_RF2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a8d30ed6-b677-87bb-3f09-b2391cd45d8b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "TPD4E1U06DCKR")
+			(footprint "SPM:SOT-363_SC-70-6")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-363_SC-70-6.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:SOT-363_SC-70-6")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-363_SC-70-6.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_D1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "484b9d3f-0980-5425-0adf-9d3c44321eff")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "TPD4E1U06DCKR")
+			(footprint "SPM:SOT-363_SC-70-6")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-363_SC-70-6.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:SOT-363_SC-70-6")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-363_SC-70-6.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_D2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bd4ee1b3-fcc0-dbea-9aef-f2bc73a370eb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D3")
+			(value "TPD2EUSB30ADRTR")
+			(footprint "SPM:TI_DRT_SOT9X3")
+			(datasheet "https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf")
+			(fields
+				(field
+					(name "Footprint") "SPM:TI_DRT_SOT9X3")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_D3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "faf0b495-b9f6-0d6a-9c19-29049047b316")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D4")
+			(value "TPD1E10B06DPYR")
+			(footprint "SPM:TI_DPY0002A_X1SON")
+			(datasheet "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+			(fields
+				(field
+					(name "Footprint") "SPM:TI_DPY0002A_X1SON")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_D4")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c155b177-c9ad-0cee-f3de-3e6921f7fc41")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F1")
+			(value "0R link")
+			(footprint "SPM:L_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:L_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_F1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c470e486-a3b2-c456-19ff-c690893beef0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "FB1")
+			(value "600R@100MHz")
+			(footprint "SPM:L_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:L_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_FB1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b7033d09-4c20-5205-f140-459db67dbec4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "10P strain flex solder lands")
+			(footprint "SPM:SPM_Flex_Direct_10P_1mm")
+			(datasheet "RevA BOM direct-solder flex option; not Hirose socket")
+			(fields
+				(field
+					(name "Footprint") "SPM:SPM_Flex_Direct_10P_1mm")
+				(field
+					(name "Datasheet") "RevA BOM direct-solder flex option; not Hirose socket")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_J1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "17762234-cc0f-0a13-a82e-56df921b96cc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "SWD probe pads")
+			(footprint "SPM:SPM_SWD_5P_1p27")
+			(datasheet "SWD probe landing, not a purchased connector")
+			(fields
+				(field
+					(name "Footprint") "SPM:SPM_SWD_5P_1p27")
+				(field
+					(name "Datasheet") "SWD probe landing, not a purchased connector")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_J2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8fea6f1c-bcc7-eae5-1caa-aac14c41dbd0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "U.FL-R-SMT-1 external antenna")
+			(footprint "SPM:U.FL_Hirose_U.FL-R-SMT-1_Vertical")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Connector_Coaxial.pretty/U.FL_Hirose_U.FL-R-SMT-1_Vertical.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:U.FL_Hirose_U.FL-R-SMT-1_Vertical")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Connector_Coaxial.pretty/U.FL_Hirose_U.FL-R-SMT-1_Vertical.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_J3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e6c7c10e-6b50-b380-2e01-3abefc685d6d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J4")
+			(value "GCT USB4105-GF-A")
+			(footprint "SPM:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Connector_USB.pretty/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Connector_USB.pretty/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_J4")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e3493b21-2437-f40d-4e72-8af01fb12a51")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "A1")
+						)
+						(pin
+							(num "A4")
+						)
+						(pin
+							(num "A5")
+						)
+						(pin
+							(num "A6")
+						)
+						(pin
+							(num "A7")
+						)
+						(pin
+							(num "A8")
+						)
+						(pin
+							(num "A9")
+						)
+						(pin
+							(num "A12")
+						)
+						(pin
+							(num "B1")
+						)
+						(pin
+							(num "B4")
+						)
+						(pin
+							(num "B5")
+						)
+						(pin
+							(num "B6")
+						)
+						(pin
+							(num "B7")
+						)
+						(pin
+							(num "B8")
+						)
+						(pin
+							(num "B9")
+						)
+						(pin
+							(num "B12")
+						)
+						(pin
+							(num "S1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J5")
+			(value "Protected LiPo + NTC harness")
+			(footprint "SPM:SPM_Battery_Harness_3P_2mm")
+			(datasheet "Protected 1S LiPo with NTC: BAT+, GND, NTC")
+			(fields
+				(field
+					(name "Footprint") "SPM:SPM_Battery_Harness_3P_2mm")
+				(field
+					(name "Datasheet") "Protected 1S LiPo with NTC: BAT+, GND, NTC")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_J5")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6d1d5a7b-4bb5-6983-57f2-5abc9d804e79")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L1")
+			(value "10u DNI")
+			(footprint "SPM:L_0805_2012Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0805_2012Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:L_0805_2012Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0805_2012Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_L1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "22699642-99ae-281e-7b49-54326d2fd73b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L2")
+			(value "15nH DNI")
+			(footprint "SPM:L_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:L_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_L2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7b87a993-6296-2904-18c1-5406679ce053")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "LED1")
+			(value "Green LED DNI")
+			(footprint "SPM:LED_0603_1608Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/LED_SMD.pretty/LED_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:LED_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/LED_SMD.pretty/LED_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_LED1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "519014fe-197b-8d16-25ee-0a14c600045e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L_RF")
+			(value "4.7nH tune")
+			(footprint "SPM:L_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:L_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_L_RF")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "71711347-2a66-2b1c-898c-c906d0001257")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q1")
+			(value "DMP3098L-7")
+			(footprint "SPM:SOT-23")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-23.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:SOT-23")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-23.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_Q1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0d2aff26-da13-ea70-f280-f7da4f84e27f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "1M")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2f9f80a4-72e6-ea56-de43-5ffa8c845d48")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "100R")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "533633b1-77fe-91b6-762a-a0c224a9f425")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "4.7k")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "216216ee-b36f-cdd2-aae3-21bce9b09e05")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "4.7k")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R4")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4a652e79-dcbe-7d76-aa47-edfd66b92ddf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "100R 0.1%")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R6")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6e33c5e5-b326-ae80-51ec-d767e293bb26")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "100R 0.1%")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R7")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "07a07914-7453-1b46-b93f-70f1e2d787fb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "100R 0.1%")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R8")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d9ade04e-98ff-8fa7-cbf0-ef7f5b99667e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R9")
+			(value "100R 0.1%")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R9")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7a449c23-66b0-ee1d-a395-cd228a6ee019")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R10")
+			(value "2.2M")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R10")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f2b3566b-4d26-c296-a067-62b1649d709a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R11")
+			(value "680k")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R11")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1ecc17f1-7858-eb69-b23b-e90a5a892d2e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R12")
+			(value "3.3k DNI")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R12")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "30bfddba-d574-3be8-e21a-7e4660db80a9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R13")
+			(value "5.1k")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R13")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5c667688-71bf-536f-ad48-3320f68cfce7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R14")
+			(value "5.1k")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R14")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d64e37f0-11f7-de47-d951-d06e0f5b9efa")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R15")
+			(value "8.87k")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R15")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "26d57516-ad85-cae8-3d4c-157125cf731e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R16")
+			(value "46.4k")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R16")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "61fcc852-c238-af58-1829-174b620aa726")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R17")
+			(value "3.09k FIT")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R17")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6f121fe0-5957-7f19-f479-caa283f22c74")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R18")
+			(value "100k")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R18")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "aa96dfc7-e820-c766-e2fe-e3c6ebeadc71")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R19")
+			(value "100k")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R19")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "918df191-7511-f4a8-ec47-e6977bf34019")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R20")
+			(value "100k")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R20")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "68f51440-12ef-8af0-2e63-433764ea4f6d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R21")
+			(value "0R")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R21")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b70e171e-5eba-af41-8cf9-25840513de62")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R22")
+			(value "100k")
+			(footprint "SPM:R_0402_1005Metric")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_R22")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a820ed0d-3aef-bd7b-ffd0-7c177275d672")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "nRF52840-QIAA-R")
+			(footprint "SPM:Nordic_AQFN-73-1EP_7x7mm_P0.5mm")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_DFN_QFN.pretty/Nordic_AQFN-73-1EP_7x7mm_P0.5mm.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:Nordic_AQFN-73-1EP_7x7mm_P0.5mm")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_DFN_QFN.pretty/Nordic_AQFN-73-1EP_7x7mm_P0.5mm.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_U1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "cbb30a16-c868-97c3-d4be-24c84e689fd7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "A8")
+						)
+						(pin
+							(num "A10")
+						)
+						(pin
+							(num "A12")
+						)
+						(pin
+							(num "A14")
+						)
+						(pin
+							(num "A16")
+						)
+						(pin
+							(num "A18")
+						)
+						(pin
+							(num "A20")
+						)
+						(pin
+							(num "A22")
+						)
+						(pin
+							(num "A23")
+						)
+						(pin
+							(num "AA24")
+						)
+						(pin
+							(num "AB2")
+						)
+						(pin
+							(num "AC5")
+						)
+						(pin
+							(num "AC9")
+						)
+						(pin
+							(num "AC11")
+						)
+						(pin
+							(num "AC13")
+						)
+						(pin
+							(num "AC15")
+						)
+						(pin
+							(num "AC17")
+						)
+						(pin
+							(num "AC19")
+						)
+						(pin
+							(num "AC21")
+						)
+						(pin
+							(num "AC24")
+						)
+						(pin
+							(num "AD2")
+						)
+						(pin
+							(num "AD4")
+						)
+						(pin
+							(num "AD6")
+						)
+						(pin
+							(num "AD8")
+						)
+						(pin
+							(num "AD10")
+						)
+						(pin
+							(num "AD12")
+						)
+						(pin
+							(num "AD14")
+						)
+						(pin
+							(num "AD16")
+						)
+						(pin
+							(num "AD18")
+						)
+						(pin
+							(num "AD20")
+						)
+						(pin
+							(num "AD22")
+						)
+						(pin
+							(num "AD23")
+						)
+						(pin
+							(num "B1")
+						)
+						(pin
+							(num "B3")
+						)
+						(pin
+							(num "B5")
+						)
+						(pin
+							(num "B7")
+						)
+						(pin
+							(num "B9")
+						)
+						(pin
+							(num "B11")
+						)
+						(pin
+							(num "B13")
+						)
+						(pin
+							(num "B15")
+						)
+						(pin
+							(num "B17")
+						)
+						(pin
+							(num "B19")
+						)
+						(pin
+							(num "B24")
+						)
+						(pin
+							(num "C1")
+						)
+						(pin
+							(num "D2")
+						)
+						(pin
+							(num "D23")
+						)
+						(pin
+							(num "E24")
+						)
+						(pin
+							(num "EP")
+						)
+						(pin
+							(num "F2")
+						)
+						(pin
+							(num "F23")
+						)
+						(pin
+							(num "G1")
+						)
+						(pin
+							(num "H2")
+						)
+						(pin
+							(num "H23")
+						)
+						(pin
+							(num "J1")
+						)
+						(pin
+							(num "J24")
+						)
+						(pin
+							(num "K2")
+						)
+						(pin
+							(num "L1")
+						)
+						(pin
+							(num "L24")
+						)
+						(pin
+							(num "M2")
+						)
+						(pin
+							(num "N1")
+						)
+						(pin
+							(num "N24")
+						)
+						(pin
+							(num "P2")
+						)
+						(pin
+							(num "P23")
+						)
+						(pin
+							(num "R1")
+						)
+						(pin
+							(num "R24")
+						)
+						(pin
+							(num "T2")
+						)
+						(pin
+							(num "T23")
+						)
+						(pin
+							(num "U1")
+						)
+						(pin
+							(num "U24")
+						)
+						(pin
+							(num "V23")
+						)
+						(pin
+							(num "W1")
+						)
+						(pin
+							(num "W24")
+						)
+						(pin
+							(num "Y2")
+						)
+						(pin
+							(num "Y23")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "ADS1220IPWR")
+			(footprint "SPM:TI_PW0016A_ADS1220")
+			(datasheet "https://www.ti.com/lit/ds/symlink/ads1220.pdf")
+			(fields
+				(field
+					(name "Footprint") "SPM:TI_PW0016A_ADS1220")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/ads1220.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_U2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0af6062f-523f-0932-2839-31af373c7628")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "MPU-6050")
+			(footprint "SPM:TDK_MPU6050_QFN24_4x4")
+			(datasheet "https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet.pdf")
+			(fields
+				(field
+					(name "Footprint") "SPM:TDK_MPU6050_QFN24_4x4")
+				(field
+					(name "Datasheet") "https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_U3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c908eb2e-b99c-b372-32d4-543d3a85b6ff")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "25")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U4")
+			(value "TMP117AIDRVR")
+			(footprint "SPM:TI_DRV0006B_WSON6")
+			(datasheet "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
+			(fields
+				(field
+					(name "Footprint") "SPM:TI_DRV0006B_WSON6")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_U4")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2b8ffe0b-e8e9-0cba-a4e9-40e54419ae40")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U6")
+			(value "BQ24074RGTR")
+			(footprint "SPM:TI_RGT0016_3x3_EP1p68")
+			(datasheet "https://www.ti.com/lit/ds/symlink/bq24074.pdf")
+			(fields
+				(field
+					(name "Footprint") "SPM:TI_RGT0016_3x3_EP1p68")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/bq24074.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_U6")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2ae3ef0b-728b-0a6b-80ce-4715acfd643a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U7")
+			(value "TPS7A0230PDBVR")
+			(footprint "SPM:SOT-23-5")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:SOT-23-5")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_U7")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bf4b1a78-4b6d-2f2f-f540-530d3f62e63f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "X1")
+			(value "ABM8-272-T3 32MHz")
+			(footprint "SPM:Crystal_SMD_3225-4Pin_3.2x2.5mm")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Crystal.pretty/Crystal_SMD_3225-4Pin_3.2x2.5mm.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:Crystal_SMD_3225-4Pin_3.2x2.5mm")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Crystal.pretty/Crystal_SMD_3225-4Pin_3.2x2.5mm.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_X1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3f6b4568-6c64-2ae0-d94d-ec08663a725c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "X2")
+			(value "ABS07-32.768KHZ-9-T")
+			(footprint "SPM:Crystal_SMD_3215-2Pin_3.2x1.5mm")
+			(datasheet "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Crystal.pretty/Crystal_SMD_3215-2Pin_3.2x1.5mm.kicad_mod")
+			(fields
+				(field
+					(name "Footprint") "SPM:Crystal_SMD_3215-2Pin_3.2x1.5mm")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Crystal.pretty/Crystal_SMD_3215-2Pin_3.2x1.5mm.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Spider")
+				(part "SPM_X2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Spider_RevA_Ring_REVIEW")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Spider_RevA_Ring_REVIEW.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4619fd18-8013-eac7-c8b2-9b63d514fb4f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "Spider")
+			(part "SPM_C1")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "1nF C0G")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C10")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "6.8p tune")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C11")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "6.8p tune")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C12")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "6.8p tune")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C13")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "6.8p tune")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C14")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100n")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C15")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100n")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C16")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100n")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C17")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100n")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C18")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100n")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C19")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100p")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C2")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "1nF C0G")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C20")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "820p Fxx DNI")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C21")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "1u")
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C22")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "1u")
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C23")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "4.7u")
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C24")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "1u optional DNI")
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C25")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100n")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C26")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "1u 10V")
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C27")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "4.7u 10V")
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C28")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "4.7u")
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C29")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "1u")
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C3")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100n")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C30")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "4.7u")
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C31")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "4.7u")
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C32")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "4.7u")
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C33")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100n")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C34")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "2.2n")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C35")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "10n")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C4")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100n")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C5")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100n")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C7")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "1u")
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C8")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "1u")
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C9")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "4.7u")
+				(field
+					(name "Footprint") "SPM:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C_RF1")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C_RF")
+				(field
+					(name "Value") "0.8p tune")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_C_RF2")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "C_RF")
+				(field
+					(name "Value") "0.5p tune")
+				(field
+					(name "Footprint") "SPM:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_D1")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-363_SC-70-6.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "TPD4E1U06DCKR")
+				(field
+					(name "Footprint") "SPM:SOT-363_SC-70-6")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-363_SC-70-6.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_D2")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-363_SC-70-6.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "TPD4E1U06DCKR")
+				(field
+					(name "Footprint") "SPM:SOT-363_SC-70-6")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-363_SC-70-6.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_D3")
+			(docs "https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "TPD2EUSB30ADRTR")
+				(field
+					(name "Footprint") "SPM:TI_DRT_SOT9X3")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_D4")
+			(docs "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "TPD1E10B06DPYR")
+				(field
+					(name "Footprint") "SPM:TI_DPY0002A_X1SON")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_F1")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "F")
+				(field
+					(name "Value") "0R link")
+				(field
+					(name "Footprint") "SPM:L_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_FB1")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "FB")
+				(field
+					(name "Value") "600R@100MHz")
+				(field
+					(name "Footprint") "SPM:L_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_J1")
+			(docs "RevA BOM direct-solder flex option; not Hirose socket")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "10P strain flex solder lands")
+				(field
+					(name "Footprint") "SPM:SPM_Flex_Direct_10P_1mm")
+				(field
+					(name "Datasheet") "RevA BOM direct-solder flex option; not Hirose socket")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_J2")
+			(docs "SWD probe landing, not a purchased connector")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "SWD probe pads")
+				(field
+					(name "Footprint") "SPM:SPM_SWD_5P_1p27")
+				(field
+					(name "Datasheet") "SWD probe landing, not a purchased connector")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_J3")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Connector_Coaxial.pretty/U.FL_Hirose_U.FL-R-SMT-1_Vertical.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "U.FL-R-SMT-1 external antenna")
+				(field
+					(name "Footprint") "SPM:U.FL_Hirose_U.FL-R-SMT-1_Vertical")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Connector_Coaxial.pretty/U.FL_Hirose_U.FL-R-SMT-1_Vertical.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_J4")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Connector_USB.pretty/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "GCT USB4105-GF-A")
+				(field
+					(name "Footprint") "SPM:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Connector_USB.pretty/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "A1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A4")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A5")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A6")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A7")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A8")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A9")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A12")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B4")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B5")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B6")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B7")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B8")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B9")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B12")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "S1")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_J5")
+			(docs "Protected 1S LiPo with NTC: BAT+, GND, NTC")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Protected LiPo + NTC harness")
+				(field
+					(name "Footprint") "SPM:SPM_Battery_Harness_3P_2mm")
+				(field
+					(name "Datasheet") "Protected 1S LiPo with NTC: BAT+, GND, NTC")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_L1")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0805_2012Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "L")
+				(field
+					(name "Value") "10u DNI")
+				(field
+					(name "Footprint") "SPM:L_0805_2012Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0805_2012Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_L2")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "L")
+				(field
+					(name "Value") "15nH DNI")
+				(field
+					(name "Footprint") "SPM:L_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_LED1")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/LED_SMD.pretty/LED_0603_1608Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "LED")
+				(field
+					(name "Value") "Green LED DNI")
+				(field
+					(name "Footprint") "SPM:LED_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/LED_SMD.pretty/LED_0603_1608Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_L_RF")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "L_RF")
+				(field
+					(name "Value") "4.7nH tune")
+				(field
+					(name "Footprint") "SPM:L_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Inductor_SMD.pretty/L_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_Q1")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-23.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "DMP3098L-7")
+				(field
+					(name "Footprint") "SPM:SOT-23")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-23.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R1")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "1M")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R10")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "2.2M")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R11")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "680k")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R12")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "3.3k DNI")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R13")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "5.1k")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R14")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "5.1k")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R15")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "8.87k")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R16")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "46.4k")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R17")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "3.09k FIT")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R18")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "100k")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R19")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "100k")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R2")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "100R")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R20")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "100k")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R21")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "0R")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R22")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "100k")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R3")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "4.7k")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R4")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "4.7k")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R6")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "100R 0.1%")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R7")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "100R 0.1%")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R8")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "100R 0.1%")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_R9")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "100R 0.1%")
+				(field
+					(name "Footprint") "SPM:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_U1")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_DFN_QFN.pretty/Nordic_AQFN-73-1EP_7x7mm_P0.5mm.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "nRF52840-QIAA-R")
+				(field
+					(name "Footprint") "SPM:Nordic_AQFN-73-1EP_7x7mm_P0.5mm")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_DFN_QFN.pretty/Nordic_AQFN-73-1EP_7x7mm_P0.5mm.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "A8")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A10")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A12")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A14")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A16")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A18")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A20")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A22")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A23")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AA24")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AB2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AC5")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AC9")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AC11")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AC13")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AC15")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AC17")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AC19")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AC21")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AC24")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AD2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AD4")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AD6")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AD8")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AD10")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AD12")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AD14")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AD16")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AD18")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AD20")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AD22")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "AD23")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B3")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B5")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B7")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B9")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B11")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B13")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B15")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B17")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B19")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B24")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "C1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "D2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "D23")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "E24")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "EP")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "F2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "F23")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "G1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "H2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "H23")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "J1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "J24")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "K2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "L1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "L24")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "M2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "N1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "N24")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "P2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "P23")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "R1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "R24")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "T2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "T23")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "U1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "U24")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "V23")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "W1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "W24")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "Y2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "Y23")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_U2")
+			(docs "https://www.ti.com/lit/ds/symlink/ads1220.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ADS1220IPWR")
+				(field
+					(name "Footprint") "SPM:TI_PW0016A_ADS1220")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/ads1220.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "SCLK")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "CS")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "CLK")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "DGND")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "AVSS")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "AIN3/REFN1")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "AIN2")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "REFN0")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "REFP0")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "AIN1")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "AIN0/REFP1")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "AVDD")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "DVDD")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "DRDY")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "DOUT/DRDY")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "DIN")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_U3")
+			(docs "https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "MPU-6050")
+				(field
+					(name "Footprint") "SPM:TDK_MPU6050_QFN24_4x4")
+				(field
+					(name "Datasheet") "https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "18")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "19")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "20")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "21")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "22")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "23")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "24")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "25")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_U4")
+			(docs "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TMP117AIDRVR")
+				(field
+					(name "Footprint") "SPM:TI_DRV0006B_WSON6")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_U6")
+			(docs "https://www.ti.com/lit/ds/symlink/bq24074.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "BQ24074RGTR")
+				(field
+					(name "Footprint") "SPM:TI_RGT0016_3x3_EP1p68")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/bq24074.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_U7")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS7A0230PDBVR")
+				(field
+					(name "Footprint") "SPM:SOT-23-5")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_X1")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Crystal.pretty/Crystal_SMD_3225-4Pin_3.2x2.5mm.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "X")
+				(field
+					(name "Value") "ABM8-272-T3 32MHz")
+				(field
+					(name "Footprint") "SPM:Crystal_SMD_3225-4Pin_3.2x2.5mm")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Crystal.pretty/Crystal_SMD_3225-4Pin_3.2x2.5mm.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Spider")
+			(part "SPM_X2")
+			(docs "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Crystal.pretty/Crystal_SMD_3215-2Pin_3.2x1.5mm.kicad_mod")
+			(fields
+				(field
+					(name "Reference") "X")
+				(field
+					(name "Value") "ABS07-32.768KHZ-9-T")
+				(field
+					(name "Footprint") "SPM:Crystal_SMD_3215-2Pin_3.2x1.5mm")
+				(field
+					(name "Datasheet") "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/8.0.9/Crystal.pretty/Crystal_SMD_3215-2Pin_3.2x1.5mm.kicad_mod")
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries)
+	(nets
+		(net
+			(code "1")
+			(name "/ADC_AIN0")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "11")
+				(pinfunction "AIN0/REFP1_11")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "/ADC_AIN1")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "10")
+				(pinfunction "AIN1_10")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "/ADC_AIN2")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "7")
+				(pinfunction "AIN2_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/ADC_AIN3")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "6")
+				(pinfunction "AIN3/REFN1_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/ADC_CS")
+			(class "Default")
+			(node
+				(ref "R22")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "T2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "CS_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/ADC_DIN")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "AD20")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "16")
+				(pinfunction "DIN_16")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/ADC_DOUT")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "AD22")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "15")
+				(pinfunction "DOUT/DRDY_15")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "/ADC_DRDY")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "U24")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "14")
+				(pinfunction "DRDY_14")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/ADC_SCK")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "AD18")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "SCLK_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "/BAT_NTC")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "/BAT_SENSE")
+			(class "Default")
+			(node
+				(ref "C25")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "A8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "/BR1_SIG_N")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "6")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "/BR1_SIG_P")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "/BR2_SIG_N")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/BR2_SIG_P")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "/BRIDGE_EN")
+			(class "Default")
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "AD8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "/BRIDGE_EXC+")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "7")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "9")
+				(pinfunction "REFP0_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "/BRIDGE_GATE")
+			(class "Default")
+			(node
+				(ref "Q1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "/CHARGE_EN1")
+			(class "Default")
+			(node
+				(ref "R18")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "AC9")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "/CHARGE_STATUS")
+			(class "Default")
+			(node
+				(ref "R19")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "AD10")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "/CHG_ILIM")
+			(class "Default")
+			(node
+				(ref "R17")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "12")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "/CHG_ISET")
+			(class "Default")
+			(node
+				(ref "R15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "16")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "/CHG_TMR")
+			(class "Default")
+			(node
+				(ref "R16")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "14")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "/DEBUG_LED")
+			(class "Default")
+			(node
+				(ref "R12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "M2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "/DEC1")
+			(class "Default")
+			(node
+				(ref "C14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "C1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "/DEC2")
+			(class "Default")
+			(node
+				(ref "C24")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "A18")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "/DEC3")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "D23")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "28")
+			(name "/DEC5")
+			(class "Default")
+			(node
+				(ref "C20")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "N24")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "29")
+			(name "/DEC46")
+			(class "Default")
+			(node
+				(ref "C19")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C22")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "B5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "E24")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "30")
+			(name "/DECUSB")
+			(class "Default")
+			(node
+				(ref "C31")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "AC5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "31")
+			(name "/GND")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C18")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C19")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C20")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C21")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C22")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C23")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C24")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C25")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C26")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C27")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C28")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C29")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C30")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C31")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C32")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C33")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C34")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C35")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C_RF1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C_RF2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "3")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "10")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "8")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "9")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "5")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "A1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "A12")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "B1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "B12")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "S1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "LED1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R18")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "B7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "EP")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "F23")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "CLK_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "DGND_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "AVSS_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "8")
+				(pinfunction "REFN0_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "11")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "18")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "9")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "17")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "X1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "X1")
+				(pin "4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "32")
+			(name "/I2C_SCL")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "A14")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "23")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
+			(name "/I2C_SDA")
+			(class "Default")
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "AD12")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "24")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "/IMU_CPOUT")
+			(class "Default")
+			(node
+				(ref "C34")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "20")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "/IMU_INT1")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "AC15")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "12")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "36")
+			(name "/IMU_REGOUT")
+			(class "Default")
+			(node
+				(ref "C33")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "10")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "/LED_A")
+			(class "Default")
+			(node
+				(ref "LED1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "38")
+			(name "/NRF_VBUS")
+			(class "Default")
+			(node
+				(ref "C32")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R21")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "AD2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "39")
+			(name "/PACK_BAT")
+			(class "Default")
+			(node
+				(ref "C28")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "40")
+			(name "/REG1_DCC")
+			(class "Default")
+			(node
+				(ref "L1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "B3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "41")
+			(name "/REG1_L")
+			(class "Default")
+			(node
+				(ref "L1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "L2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "42")
+			(name "/RESET")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "AC13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "/RF_ANT")
+			(class "Default")
+			(node
+				(ref "C_RF2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L_RF")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "44")
+			(name "/RF_CHIP")
+			(class "Default")
+			(node
+				(ref "C_RF1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L_RF")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "H23")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "45")
+			(name "/SWDCLK")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "AA24")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "46")
+			(name "/SWDIO")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "AC24")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "47")
+			(name "/SYS_RAW")
+			(class "Default")
+			(node
+				(ref "C27")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C29")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "10")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "11")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "48")
+			(name "/USB_CC1")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "A5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "49")
+			(name "/USB_CC2")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "B5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "50")
+			(name "/USB_DM")
+			(class "Default")
+			(node
+				(ref "D3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "A7")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "B7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "AD4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
+			(name "/USB_DP")
+			(class "Default")
+			(node
+				(ref "D3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "A6")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "B6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "AD6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "52")
+			(name "/USB_POWER_GOOD")
+			(class "Default")
+			(node
+				(ref "R20")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "AC11")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "53")
+			(name "/VBAT_A")
+			(class "Default")
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "FB1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R22")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "12")
+				(pinfunction "AVDD_12")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "13")
+				(pinfunction "DVDD_13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "54")
+			(name "/VBUS_PROT")
+			(class "Default")
+			(node
+				(ref "C26")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "F1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R21")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "55")
+			(name "/VBUS_RAW")
+			(class "Default")
+			(node
+				(ref "D4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "F1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "A4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "A9")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "B4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "B9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "56")
+			(name "/VDD_3V0")
+			(class "Default")
+			(node
+				(ref "C15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C18")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C21")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C23")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C30")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C35")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "FB1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R19")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R20")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "A22")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "AD14")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "AD23")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "B1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "W1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "Y2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "13")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "57")
+			(name "/XC1")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "B24")
+				(pintype "passive")
+			)
+			(node
+				(ref "X1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "58")
+			(name "/XC2")
+			(class "Default")
+			(node
+				(ref "C11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "A23")
+				(pintype "passive")
+			)
+			(node
+				(ref "X1")
+				(pin "3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "59")
+			(name "/XL1")
+			(class "Default")
+			(node
+				(ref "C12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "D2")
+				(pintype "passive")
+			)
+			(node
+				(ref "X2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "60")
+			(name "/XL2")
+			(class "Default")
+			(node
+				(ref "C13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "F2")
+				(pintype "passive")
+			)
+			(node
+				(ref "X2")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "61")
+			(name "unconnected-(J4-PadA8)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "A8")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "62")
+			(name "unconnected-(J4-PadB8)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "B8")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "63")
+			(name "unconnected-(U1-PadA10)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "A10")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "64")
+			(name "unconnected-(U1-PadA12)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "A12")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "65")
+			(name "unconnected-(U1-PadA16)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "A16")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "66")
+			(name "unconnected-(U1-PadA20)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "A20")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "67")
+			(name "unconnected-(U1-PadAB2)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "AB2")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "68")
+			(name "unconnected-(U1-PadAC17)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "AC17")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "69")
+			(name "unconnected-(U1-PadAC19)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "AC19")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "70")
+			(name "unconnected-(U1-PadAC21)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "AC21")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "71")
+			(name "unconnected-(U1-PadAD16)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "AD16")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "72")
+			(name "unconnected-(U1-PadB9)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "B9")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "73")
+			(name "unconnected-(U1-PadB11)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "B11")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "74")
+			(name "unconnected-(U1-PadB13)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "B13")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "75")
+			(name "unconnected-(U1-PadB15)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "B15")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "76")
+			(name "unconnected-(U1-PadB17)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "B17")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "77")
+			(name "unconnected-(U1-PadB19)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "B19")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "78")
+			(name "unconnected-(U1-PadG1)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "G1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "79")
+			(name "unconnected-(U1-PadH2)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "H2")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "80")
+			(name "unconnected-(U1-PadJ1)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "J1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "81")
+			(name "unconnected-(U1-PadJ24)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "J24")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "82")
+			(name "unconnected-(U1-PadK2)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "K2")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "83")
+			(name "unconnected-(U1-PadL1)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "L1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "84")
+			(name "unconnected-(U1-PadL24)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "L24")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "85")
+			(name "unconnected-(U1-PadN1)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "N1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "86")
+			(name "unconnected-(U1-PadP2)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "87")
+			(name "unconnected-(U1-PadP23)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P23")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "88")
+			(name "unconnected-(U1-PadR1)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "R1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "89")
+			(name "unconnected-(U1-PadR24)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "R24")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "90")
+			(name "unconnected-(U1-PadT23)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "T23")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "91")
+			(name "unconnected-(U1-PadU1)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "U1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "92")
+			(name "unconnected-(U1-PadV23)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "V23")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "93")
+			(name "unconnected-(U1-PadW24)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "W24")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "94")
+			(name "unconnected-(U1-PadY23)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "Y23")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "95")
+			(name "unconnected-(U3-Pad2)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "2")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "96")
+			(name "unconnected-(U3-Pad3)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "3")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "97")
+			(name "unconnected-(U3-Pad4)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "4")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "98")
+			(name "unconnected-(U3-Pad5)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "5")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "99")
+			(name "unconnected-(U3-Pad6)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "6")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "100")
+			(name "unconnected-(U3-Pad7)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "7")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "101")
+			(name "unconnected-(U3-Pad14)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "14")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "102")
+			(name "unconnected-(U3-Pad15)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "15")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "103")
+			(name "unconnected-(U3-Pad16)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "16")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "104")
+			(name "unconnected-(U3-Pad17)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "17")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "105")
+			(name "unconnected-(U3-Pad19)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "19")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "106")
+			(name "unconnected-(U3-Pad21)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "21")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "107")
+			(name "unconnected-(U3-Pad22)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "22")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "108")
+			(name "unconnected-(U3-Pad25)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "25")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "109")
+			(name "unconnected-(U4-Pad3)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "3")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "110")
+			(name "unconnected-(U6-Pad15)")
+			(class "Default")
+			(node
+				(ref "U6")
+				(pin "15")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "111")
+			(name "unconnected-(U7-Pad4)")
+			(class "Default")
+			(node
+				(ref "U7")
+				(pin "4")
+				(pintype "passive+no_connect")
+			)
+		)
+	)
+)

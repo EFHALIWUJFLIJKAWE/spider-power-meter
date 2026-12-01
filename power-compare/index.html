@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f6f5" />
+  <link rel="icon" href="data:," />
+  <title>Spider Compare | 功率计对比实验室</title>
+</head>
+<body>
+  <div class="desktop-shell">
+  <aside class="sidebar" aria-label="设备与导航">
+    <div class="brand"><span class="brand-symbol"><i data-lucide="activity"></i></span><div><strong>Spider Compare</strong><span id="app-edition">功率计实验室</span></div></div>
+    <nav class="view-nav" aria-label="工作区">
+      <button class="nav-item active" data-view="overview" aria-pressed="true"><i data-lucide="chart-no-axes-combined"></i><span>对比分析</span><i data-lucide="chevron-right"></i></button>
+      <button class="nav-item" data-view="details" aria-pressed="false"><i data-lucide="gauge"></i><span>踏频与分段</span><i data-lucide="chevron-right"></i></button>
+      <a class="nav-item" href="/device/" target="_blank" rel="noopener"><i data-lucide="stethoscope"></i><span>设备诊断</span><i data-lucide="arrow-up-right"></i></a>
+    </nav>
+    <div class="sidebar-label">数据源 <span>2 CHANNELS</span></div>
+    <section class="sources" aria-label="数据源">
+      <article class="source source-a">
+        <div class="source-head"><span class="source-mark">A</span><h2>被测功率计</h2><span id="status-a" class="source-status">未连接</span></div>
+        <div class="source-name" id="name-a">未选择设备或文件</div>
+        <div class="source-reading"><strong id="power-a">--</strong><span>W</span><span id="cadence-a">-- rpm</span><span id="count-a">0 个样本</span></div>
+        <div class="source-actions"><button id="connect-a"><i data-lucide="bluetooth"></i>连接 A</button><button id="import-a" class="icon-button" title="导入 A 的 FIT / CSV" aria-label="导入 A 的 FIT / CSV"><i data-lucide="folder-open"></i></button><button id="disconnect-a" class="icon-button" title="断开 A" aria-label="断开 A" disabled><i data-lucide="unplug"></i></button><button id="raw-a" class="icon-button" title="导出 A 原始数据" aria-label="导出 A 原始数据" disabled><i data-lucide="download"></i></button></div>
+        <input id="file-a" type="file" accept=".fit,.csv" hidden />
+      </article>
+      <article class="source source-b">
+        <div class="source-head"><span class="source-mark">B</span><h2>参考功率计</h2><span id="status-b" class="source-status">未连接</span></div>
+        <div class="source-name" id="name-b">未选择设备或文件</div>
+        <div class="source-reading"><strong id="power-b">--</strong><span>W</span><span id="cadence-b">-- rpm</span><span id="count-b">0 个样本</span></div>
+        <div class="source-actions"><button id="connect-b"><i data-lucide="bluetooth"></i>连接 B</button><button id="import-b" class="icon-button" title="导入 B 的 FIT / CSV" aria-label="导入 B 的 FIT / CSV"><i data-lucide="folder-open"></i></button><button id="disconnect-b" class="icon-button" title="断开 B" aria-label="断开 B" disabled><i data-lucide="unplug"></i></button><button id="raw-b" class="icon-button" title="导出 B 原始数据" aria-label="导出 B 原始数据" disabled><i data-lucide="download"></i></button></div>
+        <input id="file-b" type="file" accept=".fit,.csv" hidden />
+      </article>
+    </section>
+    <div class="sidebar-bottom"><button id="demo"><i data-lucide="flask-conical"></i>载入示例</button><span class="local-status"><span></span>本地工作区</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="workspace-header"><div class="heading-group"><span class="eyebrow">WORKSPACE / <span id="view-caption">COMPARISON</span></span><div class="page-heading"><h1 id="workspace-title">对比分析</h1><span id="mode" class="badge">等待数据</span></div></div><div class="header-actions"><button id="report" disabled><i data-lucide="file-down"></i><span>分析报告</span></button><button id="settings-toggle" class="icon-button" aria-label="分析参数" title="分析参数" aria-expanded="false"><i data-lucide="sliders-horizontal"></i></button></div></header>
+    <main>
+    <section class="record-bar" aria-label="采集控制">
+      <button id="record" class="primary" disabled><i data-lucide="circle-dot"></i><span>开始记录</span></button>
+      <button id="swap" class="icon-button" title="交换 A / B" aria-label="交换 A / B"><i data-lucide="arrow-left-right"></i></button>
+      <span id="duration">00:00</span><span class="toolbar-divider"></span>
+      <label class="inline-control">B 偏移<span class="input-unit"><input id="offset" type="number" min="-1800" max="1800" step="1" value="0" />s</span></label>
+      <button id="align" title="在正负 60 秒内估计 B 的偏移" disabled><i data-lucide="scan-line"></i>自动对齐</button>
+      <label class="inline-control smooth-control">图线<select id="smooth"><option value="1">原始 1s</option><option value="3" selected>3s 平滑</option><option value="10">10s 平滑</option><option value="30">30s 平滑</option></select></label>
+      <button id="export" class="push-right icon-button" title="导出配对 CSV" aria-label="配对 CSV" disabled><i data-lucide="download"></i></button>
+    </section>
+    <div class="analysis-layout"><div class="analysis-content">
+    <section class="metrics" aria-label="统计结果">
+      <div><span>平均偏差 <small>A − B</small></span><strong id="bias">--<small> W</small></strong><span id="bias-pct">-- %</span></div>
+      <div><span>平均绝对误差</span><strong id="mae">--<small> W</small></strong><span id="rmse">RMSE -- W</span></div>
+      <div><span>相关性 r</span><strong id="correlation">--</strong><span id="r2">R² --</span></div>
+      <div><span>95% 一致性界限</span><strong class="compact" id="loa">--</strong><span>平均差 ± 1.96 SD</span></div>
+      <div><span>容差内配对占比</span><strong id="within">--<small> %</small></strong><span id="sample-size">n = 0</span></div>
+    </section>
+    <div id="view-overview" class="analysis-view">
+    <section class="plot-section timeline-section"><div class="section-head"><h2>功率曲线</h2><div class="legend"><span class="a-dot">A 被测</span><span class="b-dot">B 参考</span></div></div><div class="plot-area"><div id="timeline" class="chart timeline" aria-label="功率时间序列图"></div><div class="plot-empty">等待功率数据</div></div></section>
+    <div class="plots-pair">
+      <section class="plot-section"><div class="section-head"><h2>散点与回归</h2><span id="regression">A = k × B + b</span></div><div class="plot-area"><div id="scatter" class="chart" aria-label="功率散点回归图"></div><div class="plot-empty">等待配对数据</div></div></section>
+      <section class="plot-section"><div class="section-head"><h2>Bland–Altman</h2><span>A − B / W</span></div><div class="plot-area"><div id="bland" class="chart" aria-label="Bland Altman 一致性图"></div><div class="plot-empty">等待配对数据</div></div></section>
+    </div>
+    </div>
+    <div id="view-details" class="analysis-view" hidden>
+    <section class="plot-section"><div class="section-head"><h2>踏频曲线</h2><div class="legend"><span class="a-dot">A 被测</span><span class="b-dot">B 参考</span></div></div><div class="plot-area"><div id="cadence" class="chart cadence-chart" aria-label="踏频时间序列图"></div><div class="plot-empty">等待踏频数据</div></div></section>
+    <section class="band-section"><div class="section-head"><h2>参考功率分段</h2><span>未平滑 · 1 Hz 配对</span></div><div class="table-wrap"><table><thead><tr><th>B 功率区间</th><th>配对秒数</th><th>平均 A / B</th><th>平均偏差</th><th>相对偏差</th><th>RMSE</th></tr></thead><tbody id="bands"><tr><td colspan="6" class="empty">等待两条数据流</td></tr></tbody></table></div></section>
+    </div>
+    </div>
+    <aside id="settings-panel" class="filters" aria-label="分析设置" hidden>
+      <div class="inspector-heading"><h2>分析参数</h2><button id="settings-close" class="icon-button" title="收起参数" aria-label="收起参数"><i data-lucide="panel-right-close"></i></button></div>
+      <div class="filter-heading">时间窗口</div>
+      <label>起点 s<input id="start" type="number" min="0" max="43200" value="0" /></label>
+      <label>终点 s<input id="end" type="number" min="0" max="43200" placeholder="全部" /></label>
+      <label>B 最低 W<input id="min-power" type="number" min="0" max="5000" value="20" /></label>
+      <div class="filter-heading">误差容限</div>
+      <label>容差 %<input id="tolerance" type="number" min="0" max="100" step="0.5" value="2" /></label>
+      <label>下限 W<input id="tolerance-w" type="number" min="0" max="1000" step="1" value="5" /></label>
+      <button id="settings-reset"><i data-lucide="rotate-ccw"></i>恢复默认</button>
+    </aside>
+    </div>
+    </main>
+    <footer class="statusbar"><span id="provenance">本地分析 · 未进行硬件精度认证</span><span id="quality">尚无配对数据</span><span id="session-status" role="status"></span></footer>
+  </div>
+  </div>
+  <dialog id="bluetooth-dialog"><div class="picker-heading"><i data-lucide="bluetooth"></i><h2>选择功率计</h2><button id="bluetooth-cancel" class="icon-button" aria-label="取消蓝牙选择" title="取消"><i data-lucide="x"></i></button></div><div id="bluetooth-devices" class="bluetooth-devices"></div><div id="bluetooth-state" role="status">正在搜索附近的功率计…</div></dialog>
+  <div id="toast" role="alert" hidden></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

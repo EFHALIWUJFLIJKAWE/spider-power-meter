@@ -1,0 +1,69 @@
+{
+  "scope": "10 discrete poses, including 2 reaction limits; not continuous swept-volume or FEA",
+  "poses": [
+    {
+      "angle": 0,
+      "reactionDegrees": 0,
+      "broadphasePairs": 17,
+      "collisions": []
+    },
+    {
+      "angle": 45,
+      "reactionDegrees": 0,
+      "broadphasePairs": 17,
+      "collisions": []
+    },
+    {
+      "angle": 90,
+      "reactionDegrees": 0,
+      "broadphasePairs": 17,
+      "collisions": []
+    },
+    {
+      "angle": 135,
+      "reactionDegrees": 0,
+      "broadphasePairs": 17,
+      "collisions": []
+    },
+    {
+      "angle": 180,
+      "reactionDegrees": 0,
+      "broadphasePairs": 17,
+      "collisions": []
+    },
+    {
+      "angle": 225,
+      "reactionDegrees": 0,
+      "broadphasePairs": 17,
+      "collisions": []
+    },
+    {
+      "angle": 270,
+      "reactionDegrees": 0,
+      "broadphasePairs": 17,
+      "collisions": []
+    },
+    {
+      "angle": 315,
+      "reactionDegrees": 0,
+      "broadphasePairs": 17,
+      "collisions": []
+    },
+    {
+      "angle": 45,
+      "reactionDegrees": 0.08,
+      "broadphasePairs": 17,
+      "collisions": []
+    },
+    {
+      "angle": 315,
+      "reactionDegrees": -0.08,
+      "broadphasePairs": 17,
+      "collisions": []
+    }
+  ],
+  "witnessMotionMmAt90Degrees": 125.86500705120545,
+  "stationaryMotorDeltaMm": 0.0,
+  "measuredEffectiveArmMm": 300.0,
+  "physicalValidation": false
+}

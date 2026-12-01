@@ -1,0 +1,119 @@
+{
+  "verifiedAt": "2026-10-21T09:43:18.337Z",
+  "clientWorkDate": "2026-10-21",
+  "manufacturingRelease": "BLOCKED",
+  "goalComplete": false,
+  "verificationScope": "ADC footprint/native sublayout only. Full ring-board objective remains incomplete. No live EDA write, ERC, DRC, Gerber or bench evidence.",
+  "frozenPowerChoice": "User explicitly selected Type-C + protected 1S LiPo; not CR2450.",
+  "checks": [
+    {
+      "command": "node --test tests/test_eda_adc.mjs tests/test_eda_stage.mjs",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "passed": true,
+      "output": "PASS: TI PW 16-pin geometry/map, native merge/BOM/deletion, historical duplicate-pin regression (32 old errors rejected).\n✔ tests\\test_eda_adc.mjs (70.3628ms)\nPASS: native ADC stage reconstruction; reject wrong-net shorts, swapped resistor pad, broken ring and pair mismatch; never release incomplete board.\n✔ tests\\test_eda_stage.mjs (125.0762ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 137.3241\n"
+    },
+    {
+      "command": "node tools/eda/verify_adc_stage.mjs",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "passed": true,
+      "output": "{\n  \"status\": \"LIMITED_SOURCE_CHECKS_PASS_NOT_FULL_BOARD_DRC\",\n  \"components\": 7,\n  \"physicalPads\": 28,\n  \"routedInputNets\": 4,\n  \"routeLengthsMm\": {\n    \"ADC_AIN0\": 2.5724873748906774,\n    \"ADC_AIN1\": 2.572487373094626,\n    \"ADC_AIN2\": 2.572487370554624,\n    \"ADC_AIN3\": 2.5724873723506754\n  },\n  \"pairMismatchMm\": [\n    1.796051307678681e-9,\n    1.796051307678681e-9\n  ],\n  \"minimumDifferentNetCopperClearanceMm\": 0.19999999878000008,\n  \"minimumOutlineMarginMm\": 1.2479963422267415,\n  \"provisionalRingMm\": {\n    \"outerDiameter\": 86,\n    \"innerDiameter\": 54\n  },\n  \"copperLayers\": 4,\n  \"nativeImportVerified\": false,\n  \"fullBoardComplete\": false,\n  \"manufacturingRelease\": \"BLOCKED\",\n  \"scope\": \"Independent reconstruction of generated native file. Rectangular pad envelopes plus straight 0.15mm tracks in this ADC stage only. No vias/planes/other components exist yet. Not a substitute for live ERC/DRC or the full board.\"\n}\n"
+    },
+    {
+      "command": "node tools/eda/audit_adc_native.mjs eda-audit/RouteChamfer45/PM_Claw_PowerMeter_V1_Validation_RouteChamfer45_86OD54ID.epru hardware/review/20261021_adc_native_audit.json",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "passed": true,
+      "output": "{\n  \"manufacturingRelease\": \"BLOCKED\",\n  \"sha256\": \"f0c6fab1ad921a4efcc7ca80432cf2a22b3c35e8efd6d481341af1006586b21e\",\n  \"adcInstances\": 1,\n  \"findings\": [\n    {\n      \"pcb\": \"52caa9452ee66dee\",\n      \"componentId\": \"ie410\",\n      \"physicalPads\": 16,\n      \"uniquePadNumbers\": 8,\n      \"errorCount\": 48,\n      \"firstErrors\": [\n        \"Duplicate physical pad number 1\",\n        \"Duplicate physical pad number 2\",\n        \"Duplicate physical pad number 3\",\n        \"Duplicate physical pad number 4\"\n      ]\n    }\n  ]\n}\n"
+    }
+  ],
+  "originalHistoricalEpruPreserved": true,
+  "adcStage": {
+    "status": "LIMITED_SOURCE_CHECKS_PASS_NOT_FULL_BOARD_DRC",
+    "components": 7,
+    "physicalPads": 28,
+    "routedInputNets": 4,
+    "routeLengthsMm": {
+      "ADC_AIN0": 2.5724873748906774,
+      "ADC_AIN1": 2.572487373094626,
+      "ADC_AIN2": 2.572487370554624,
+      "ADC_AIN3": 2.5724873723506754
+    },
+    "pairMismatchMm": [
+      1.796051307678681e-9,
+      1.796051307678681e-9
+    ],
+    "minimumDifferentNetCopperClearanceMm": 0.19999999878000008,
+    "minimumOutlineMarginMm": 1.2479963422267415,
+    "provisionalRingMm": {
+      "outerDiameter": 86,
+      "innerDiameter": 54
+    },
+    "copperLayers": 4,
+    "nativeImportVerified": false,
+    "fullBoardComplete": false,
+    "manufacturingRelease": "BLOCKED",
+    "scope": "Independent reconstruction of generated native file. Rectangular pad envelopes plus straight 0.15mm tracks in this ADC stage only. No vias/planes/other components exist yet. Not a substitute for live ERC/DRC or the full board."
+  },
+  "bridge": {
+    "service": "easyeda-bridge",
+    "windowCount": 0,
+    "activeWindowId": null,
+    "pendingRequests": 0,
+    "state": "NO_EDA_WINDOW"
+  },
+  "artifacts": [
+    {
+      "name": "adc_stage_layout.json",
+      "sha256": "c9eae59af5c50e2e3cac28f0ac07f9938290bbfbf4ebd7b7e2618fb763876207",
+      "bytes": 3719
+    },
+    {
+      "name": "adc_stage_source_checks.json",
+      "sha256": "a05c53e98f19fa25ee98373cc316b302a7748530ff553900b089040223790af0",
+      "bytes": 166527
+    },
+    {
+      "name": "ADC_stage_source_preview.png",
+      "sha256": "9ec63beb244bf58482a12cc25e01af5c9777142ab8c1f78e0d30ab9acb2d23ea",
+      "bytes": 61595
+    },
+    {
+      "name": "ADS1220IPWR_pinmap.csv",
+      "sha256": "2955d7634768b46e782636ccca0fe2ed2355a9af990990eceebf69487135c728",
+      "bytes": 270
+    },
+    {
+      "name": "ADS1220IPWR_PW0016A.footprint.jsonl",
+      "sha256": "6534b33bd0d6375ddf5c55cf8db500b0d8a96ecbb4eee6fd80ca12a19047c9b5",
+      "bytes": 13422
+    },
+    {
+      "name": "ADS1220IPWR_top_view.svg",
+      "sha256": "61e1ab7080216cf5ad943ccb366f2033e5d7681bced1017986cf58e7556684b3",
+      "bytes": 4816
+    },
+    {
+      "name": "project2.json",
+      "sha256": "c77490c4e39e7fe86a30605cf72e115b323d2ed6be01dd9459bf7c2237c3e62d",
+      "bytes": 195
+    },
+    {
+      "name": "README.md",
+      "sha256": "28a2b5559483c05c7fb82da0f188c7a3087b879e4fbbc6d80b304dc1dc2de3c4",
+      "bytes": 1841
+    },
+    {
+      "name": "SPM_RevA_LiPo_ADC_STAGE_NOT_FOR_FAB.epru",
+      "sha256": "0a8274b58b01de5c59625dd6b5862f0328492400590fe320f0e74ce66a74d4fe",
+      "bytes": 164774
+    }
+  ],
+  "nextRequiredActions": [
+    "Open user EasyEDA editor and connect existing API gateway",
+    "Read/backup current project before integrating or replacing anything",
+    "Complete MCU, power, IMU, temperature, connectors, input ESD, MOSFET, test points, ground/power planes and RF",
+    "Reconcile schematic/PCB and prove full connectivity, live ERC/DRC, assembly and manufacturing exports"
+  ]
+}

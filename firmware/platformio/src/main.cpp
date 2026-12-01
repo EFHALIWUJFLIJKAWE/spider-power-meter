@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <InternalFileSystem.h>
 #include <SPI.h>
+#include <Wire.h>
 #include <bluefruit.h>
 #include <limits.h>
 #include <math.h>
@@ -14,6 +15,7 @@ extern "C" {
 #include "calibration_session.h"
 #include "cadence_calc.h"
 #include "filters.h"
+#include "imu_cadence.h"
 #include "power_calc.h"
 #include "power_meter_state.h"
 #include "settings_storage.h"
@@ -111,6 +113,7 @@ struct Runtime {
     spm_calibration_session_t calibration_session;
     spm_lowpass_filter_t torque_filter;
     spm_cadence_tracker_t cadence;
+    spm_imu_cadence_t imu_cadence;
     spm_torque_result_t torque_result;
     int32_t unfiltered_raw_counts[SPM_STRAIN_ADC_MAX_CHANNELS];
     int32_t raw_counts[SPM_STRAIN_ADC_MAX_CHANNELS];
@@ -131,9 +134,6 @@ struct Runtime {
 Runtime g_runtime = {};
 
 /* ISR 只记录事件。浮点计算、闪存写入和 BLE 回复都留在主循环处理，防止中断阻塞。 */
-volatile bool g_cadence_event_pending = false;
-volatile uint32_t g_cadence_event_ms = 0u;
-volatile uint32_t g_last_cadence_edge_us = 0u;
 
 bool g_zero_capture_active = false;
 bool g_zero_capture_for_candidate = false;
@@ -162,6 +162,10 @@ uint16_t g_protocol_sequence = 0u;
 uint16_t g_pending_zero_response_sequence = 0u;
 bool g_pending_zero_response = false;
 uint8_t g_diagnostic_channel_index = 0u;
+#if SPM_HAS_MPU6050
+bool g_mpu6050_available = false;
+uint32_t g_last_mpu6050_recovery_ms = 0u;
+#endif
 
 #if SPM_ADC_BACKEND == SPM_ADC_BACKEND_ADS1220
 spm_ads1220_t g_ads1220 = {};
@@ -378,8 +382,9 @@ void set_bridge_excitation(bool enabled)
         return;
     }
 
+    const bool power_enabled = SPM_SENSOR_POWER_ALWAYS_ON ? true : enabled;
     const int inactive_level = SPM_BRIDGE_EN_ACTIVE_LEVEL == LOW ? HIGH : LOW;
-    digitalWrite(SPM_PIN_BRIDGE_EN, enabled ? SPM_BRIDGE_EN_ACTIVE_LEVEL : inactive_level);
+    digitalWrite(SPM_PIN_BRIDGE_EN, power_enabled ? SPM_BRIDGE_EN_ACTIVE_LEVEL : inactive_level);
 }
 
 #if SPM_ADC_BACKEND == SPM_ADC_BACKEND_ADS1220
@@ -423,6 +428,7 @@ bool configure_ads1220()
     pinMode(SPM_PIN_ADC_DRDY, INPUT);
     pinMode(SPM_PIN_BRIDGE_EN, OUTPUT);
     set_bridge_excitation(false);
+    SPI.setPins(SPM_PIN_ADC_MISO, SPM_PIN_ADC_SCK, SPM_PIN_ADC_MOSI);
     SPI.begin();
 
     const spm_ads1220_transport_t transport = {
@@ -430,6 +436,7 @@ bool configure_ads1220()
         ads1220_transfer,
         ads1220_drdy_low,
         ads1220_delay_us,
+        [](void *) -> uint32_t { return micros(); },
     };
     const spm_ads1220_config_t config = {
         static_cast<spm_ads1220_gain_t>(SPM_ADS1220_GAIN),
@@ -795,33 +802,93 @@ void append_zero_sample()
     }
 }
 
-void on_cadence_edge()
+#if SPM_HAS_MPU6050
+bool mpu6050_write_register(uint8_t address, uint8_t value)
 {
-    const uint32_t now_us = micros();
+    Wire.beginTransmission(SPM_MPU6050_I2C_ADDRESS);
+    Wire.write(address);
+    Wire.write(value);
+    return Wire.endTransmission() == 0u;
+}
 
-    /* 磁铁经过一次的最短合理周期是 250 ms，对应 240 rpm；更快的沿作为毛刺丢弃。 */
-    if ((now_us - g_last_cadence_edge_us) < SPM_CADENCE_MIN_EVENT_MS * 1000u) {
+bool mpu6050_read_registers(uint8_t address, uint8_t *data, size_t length)
+{
+    if (data == nullptr || length == 0u) {
+        return false;
+    }
+
+    Wire.beginTransmission(SPM_MPU6050_I2C_ADDRESS);
+    Wire.write(address);
+    if (Wire.endTransmission(false) != 0u ||
+        Wire.requestFrom(SPM_MPU6050_I2C_ADDRESS, length, true) != length) {
+        return false;
+    }
+
+    for (size_t index = 0u; index < length; ++index) {
+        data[index] = static_cast<uint8_t>(Wire.read());
+    }
+    return true;
+}
+
+bool configure_mpu6050()
+{
+    uint8_t who_am_i = 0u;
+
+    Wire.setPins(SPM_PIN_I2C_SDA, SPM_PIN_I2C_SCL);
+    Wire.begin();
+    Wire.setClock(400000u);
+    if (!mpu6050_read_registers(0x75u, &who_am_i, 1u) ||
+        (who_am_i != 0x68u && who_am_i != 0x69u)) {
+        return false;
+    }
+
+    /* PLL clock, 44 Hz DLPF, 200 Hz sample rate, gyro +/-2000 dps. */
+    return mpu6050_write_register(0x6Bu, 0x01u) &&
+           mpu6050_write_register(0x1Au, 0x03u) &&
+           mpu6050_write_register(0x19u, 0x04u) &&
+           mpu6050_write_register(0x1Bu, 0x18u);
+}
+
+void update_imu_cadence(uint32_t now_ms)
+{
+    uint8_t raw_bytes[6] = {};
+
+    if (!g_mpu6050_available) {
+        g_runtime.imu_cadence.moving = false;
+        if ((now_ms - g_last_mpu6050_recovery_ms) < 1000u) {
+            return;
+        }
+        g_last_mpu6050_recovery_ms = now_ms;
+        g_mpu6050_available = configure_mpu6050();
+        if (g_mpu6050_available) {
+            spm_imu_cadence_init(&g_runtime.imu_cadence);
+        }
         return;
     }
 
-    g_last_cadence_edge_us = now_us;
-    g_cadence_event_ms = millis();
-    g_cadence_event_pending = true;
-}
-
-void process_pending_cadence_event()
-{
-    if (!g_cadence_event_pending) {
+    if (!mpu6050_read_registers(0x43u, raw_bytes, sizeof(raw_bytes))) {
+        g_mpu6050_available = false;
+        g_runtime.imu_cadence.moving = false;
         return;
     }
 
-    noInterrupts();
-    const uint32_t event_ms = g_cadence_event_ms;
-    g_cadence_event_pending = false;
-    interrupts();
-
-    (void)spm_cadence_on_revolution(&g_runtime.cadence, event_ms);
+    const int16_t raw_axis[3] = {
+        static_cast<int16_t>((static_cast<uint16_t>(raw_bytes[0]) << 8) | raw_bytes[1]),
+        static_cast<int16_t>((static_cast<uint16_t>(raw_bytes[2]) << 8) | raw_bytes[3]),
+        static_cast<int16_t>((static_cast<uint16_t>(raw_bytes[4]) << 8) | raw_bytes[5]),
+    };
+    const float gyro_axis_dps =
+        static_cast<float>(raw_axis[SPM_MPU6050_GYRO_AXIS]) / 16.4f;
+    if (spm_imu_cadence_update(&g_runtime.imu_cadence, gyro_axis_dps, now_ms)) {
+        (void)spm_cadence_on_revolution(&g_runtime.cadence, now_ms);
+    }
 }
+#else
+void update_imu_cadence(uint32_t now_ms)
+{
+    (void)now_ms;
+}
+#endif
 
 void cps_control_point_write_callback(
     uint16_t connection_handle,
@@ -1432,7 +1499,7 @@ bool sample_and_update_power(uint32_t now_ms)
                                                : source_calibration;
 
     if (is_adc_driver_ready()) {
-        /* Rev A 以 MOS 脉冲激励 1 kΩ 全桥，降低纽扣电池平均消耗；
+        /* Rev A 以 MOS 脉冲激励 1 kΩ 全桥，降低内置电池平均消耗；
          * 该延时必须随首板 RC、桥路和 ADS1220 实测稳定时间重新标定。 */
         set_bridge_excitation(true);
         delayMicroseconds(SPM_BRIDGE_SETTLE_US);
@@ -1450,6 +1517,11 @@ bool sample_and_update_power(uint32_t now_ms)
     set_bridge_excitation(false);
 
     if (!frame_valid) {
+#if SPM_ADC_BACKEND == SPM_ADC_BACKEND_ADS1220
+        /* 一次 DRDY/转换失败后立即停止逐帧访问 ADS1220，交给低频恢复流程重配。
+         * 否则每帧都会阻塞到超时，连带让独立的 MPU6050 踏频采样持续超时。 */
+        g_ads1220_ready = false;
+#endif
         g_runtime.adc_available = false;
         g_runtime.measurement_valid = false;
         if (g_runtime.consecutive_adc_failures < UINT16_MAX) {
@@ -1465,7 +1537,8 @@ bool sample_and_update_power(uint32_t now_ms)
         g_runtime.state.is_calibrated = calibration.valid;
         spm_cadence_update_timeout(&g_runtime.cadence, now_ms, SPM_STATIC_POWER_ZERO_TIMEOUT_MS);
         g_runtime.state.cadence_rpm = g_runtime.cadence.cadence_rpm;
-        g_runtime.state.is_moving = g_runtime.state.cadence_rpm > 0.0f;
+        g_runtime.state.is_moving = g_runtime.state.cadence_rpm > 0.0f ||
+                                    g_runtime.imu_cadence.moving;
         g_runtime.state.power_w = 0.0f;
         try_recover_adc(now_ms);
         return false;
@@ -1516,7 +1589,8 @@ bool sample_and_update_power(uint32_t now_ms)
     g_runtime.state.cadence_rpm = g_runtime.cadence.cadence_rpm;
     g_runtime.state.angular_velocity_rad_s = spm_angular_velocity_from_cadence(
         g_runtime.state.cadence_rpm);
-    g_runtime.state.is_moving = g_runtime.state.cadence_rpm > 0.0f;
+    g_runtime.state.is_moving = g_runtime.state.cadence_rpm > 0.0f ||
+                                g_runtime.imu_cadence.moving;
     if (g_runtime.measurement_valid) {
         g_runtime.state.torque_nm = spm_torque_clamp_static(
             g_runtime.state.torque_nm, g_runtime.state.is_moving ? 1 : 0);
@@ -1589,6 +1663,7 @@ void setup()
     spm_calibration_session_init(&g_runtime.calibration_session);
     spm_lowpass_filter_init(&g_runtime.torque_filter, SPM_TORQUE_FILTER_ALPHA);
     spm_cadence_init(&g_runtime.cadence);
+    spm_imu_cadence_init(&g_runtime.imu_cadence);
     g_runtime.state.temperature_c = SPM_DEFAULT_TEMPERATURE_REF_C;
 
     g_runtime.calibration_storage_available = InternalFS.begin();
@@ -1596,11 +1671,6 @@ void setup()
         Serial.println("[SPM] Valid calibration loaded from redundant flash slots.");
     } else {
         Serial.println("[SPM] No valid calibration. BLE will not publish measurement until calibrated.");
-    }
-
-    if (SPM_PIN_CADENCE >= 0) {
-        pinMode(SPM_PIN_CADENCE, INPUT_PULLUP);
-        attachInterrupt(digitalPinToInterrupt(SPM_PIN_CADENCE), on_cadence_edge, RISING);
     }
 
     if (SPM_PIN_BATTERY_ADC >= 0) {
@@ -1612,6 +1682,13 @@ void setup()
     if (is_board_adc_configured() && !configure_ads1220()) {
         Serial.println("[SPM] ADS1220 init/configuration readback failed; power output is locked.");
     }
+#endif
+
+#if SPM_HAS_MPU6050
+    g_mpu6050_available = configure_mpu6050();
+    Serial.println(g_mpu6050_available
+                       ? "[SPM] MPU6050 magnet-free cadence enabled; keep crank still for one second."
+                       : "[SPM] MPU6050 not detected; cadence and power output remain zero.");
 #endif
 
     setup_ble_cycling_power();
@@ -1626,7 +1703,6 @@ void loop()
 {
     const uint32_t now_ms = millis();
     const uint32_t now_us = micros();
-    process_pending_cadence_event();
     check_zero_capture_timeout(now_ms);
 
     if ((now_us - g_last_sample_us) >= kSampleIntervalUs) {
@@ -1634,6 +1710,7 @@ void loop()
         const uint32_t elapsed_us = now_us - g_last_sample_us;
         g_last_sample_us += (elapsed_us / kSampleIntervalUs) * kSampleIntervalUs;
         g_last_sample_ms = now_ms;
+        update_imu_cadence(now_ms);
         sample_and_update_power(now_ms);
     }
 

@@ -14,9 +14,12 @@ add_library(spm_core
     power_meter/calibration_session.c
     power_meter/cadence_calc.c
     power_meter/filters.c
+    power_meter/imu_cadence.c
     power_meter/factory_calibration.c
     power_meter/power_calc.c
+    power_meter/signal_pipeline.c
     power_meter/torque_calc.c
+    power_meter/zero_capture.c
     storage/settings_storage.c
     wireless/ant_bpwr.c
     wireless/ble_cps.c

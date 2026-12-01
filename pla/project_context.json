@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-07-29",
+  "updated_at": "2026-08-02",
   "project": {
     "name": "Spider Power Meter",
     "name_zh": "盘爪式自行车功率计",
@@ -16,11 +16,12 @@
     "documentation_snapshot": "docs"
   },
   "hardware": {
-    "status": "Rev A BOM 与网络基线已建立；生产原理图、Gerber、坐标和实物验证尚未完成",
+    "status": "Rev A USB-C + 内置锂电 BOM 与网络基线已建立；生产原理图、Gerber、坐标和实物验证尚未完成",
     "mcu": "nRF52840-QIAA-R",
     "adc": "ADS1220IRTER",
     "strain": "8 个应变片组成 2 个全桥",
-    "battery": "CR2450",
+    "battery": "内置带保护 1S LiPo 300-500 mAh + 10 kOhm NTC",
+    "charging": "USB 2.0 Type-C + BQ24074 power-path；TPS7A02-3.0 输出系统 3.0V",
     "eda_warning": "根项目 eda-audit 是 nRF52832 旧验证版，不能直接生产"
   },
   "verification": {

@@ -1,0 +1,680 @@
+{
+  "units": "mm",
+  "center": [
+    75,
+    75
+  ],
+  "innerRadius": 27,
+  "outerRadius": 43,
+  "minima": {
+    "segment": {
+      "inner": 0.25718,
+      "outer": 0.57637
+    },
+    "via": {
+      "inner": 0.26134,
+      "outer": 0.39887
+    }
+  },
+  "below": {
+    "1": 71,
+    "0.3": 15,
+    "0.4": 23,
+    "0.5": 41,
+    "0.65": 49,
+    "0.8": 60
+  },
+  "tightRoutes": [
+    {
+      "kind": "segment",
+      "net": "/BRIDGE_EN",
+      "layer": "In2.Cu",
+      "a": [
+        90.51,
+        98.14
+      ],
+      "b": [
+        98.14,
+        90.51
+      ],
+      "edge": "inner",
+      "gapMm": 0.25718
+    },
+    {
+      "kind": "via",
+      "net": "/BRIDGE_EN",
+      "a": [
+        98.14,
+        89.88
+      ],
+      "b": [
+        98.14,
+        89.88
+      ],
+      "edge": "inner",
+      "gapMm": 0.26134
+    },
+    {
+      "kind": "via",
+      "net": "/BRIDGE_EN",
+      "a": [
+        89.88,
+        98.14
+      ],
+      "b": [
+        89.88,
+        98.14
+      ],
+      "edge": "inner",
+      "gapMm": 0.26134
+    },
+    {
+      "kind": "segment",
+      "net": "/BRIDGE_EN",
+      "layer": "B.Cu",
+      "a": [
+        62.16,
+        102.34
+      ],
+      "b": [
+        85.68,
+        102.34
+      ],
+      "edge": "inner",
+      "gapMm": 0.2675
+    },
+    {
+      "kind": "via",
+      "net": "/VDD_3V0",
+      "a": [
+        61.88,
+        99.19
+      ],
+      "b": [
+        61.88,
+        99.19
+      ],
+      "edge": "inner",
+      "gapMm": 0.26891
+    },
+    {
+      "kind": "via",
+      "net": "/CHARGE_EN1",
+      "a": [
+        89.81,
+        51.8
+      ],
+      "b": [
+        89.81,
+        51.8
+      ],
+      "edge": "inner",
+      "gapMm": 0.2741
+    },
+    {
+      "kind": "via",
+      "net": "/GND",
+      "a": [
+        101.170883,
+        66.470883
+      ],
+      "b": [
+        101.170883,
+        66.470883
+      ],
+      "edge": "inner",
+      "gapMm": 0.27564
+    },
+    {
+      "kind": "via",
+      "net": "/I2C_SCL",
+      "a": [
+        60.2,
+        98.21
+      ],
+      "b": [
+        60.2,
+        98.21
+      ],
+      "edge": "inner",
+      "gapMm": 0.27715
+    },
+    {
+      "kind": "segment",
+      "net": "/I2C_SCL",
+      "layer": "In2.Cu",
+      "a": [
+        100.73,
+        84.28
+      ],
+      "b": [
+        104.72,
+        80.29
+      ],
+      "edge": "inner",
+      "gapMm": 0.27985
+    },
+    {
+      "kind": "segment",
+      "net": "/I2C_SCL",
+      "layer": "In2.Cu",
+      "a": [
+        100.73,
+        88.41
+      ],
+      "b": [
+        100.73,
+        84.28
+      ],
+      "edge": "inner",
+      "gapMm": 0.27985
+    },
+    {
+      "kind": "segment",
+      "net": "/ADC_DRDY",
+      "layer": "B.Cu",
+      "a": [
+        63.7,
+        47.6
+      ],
+      "b": [
+        44.24,
+        67.06
+      ],
+      "edge": "inner",
+      "gapMm": 0.29253
+    },
+    {
+      "kind": "segment",
+      "net": "/ADC_DRDY",
+      "layer": "B.Cu",
+      "a": [
+        102.41,
+        63.7
+      ],
+      "b": [
+        86.31,
+        47.6
+      ],
+      "edge": "inner",
+      "gapMm": 0.2996
+    },
+    {
+      "kind": "segment",
+      "net": "/CHARGE_STATUS",
+      "layer": "F.Cu",
+      "a": [
+        85.32,
+        46.61
+      ],
+      "b": [
+        102.97,
+        64.26
+      ],
+      "edge": "inner",
+      "gapMm": 0.2996
+    },
+    {
+      "kind": "segment",
+      "net": "/I2C_SCL",
+      "layer": "B.Cu",
+      "a": [
+        59.5,
+        98.21
+      ],
+      "b": [
+        47.53,
+        86.24
+      ],
+      "edge": "inner",
+      "gapMm": 0.2996
+    },
+    {
+      "kind": "segment",
+      "net": "/I2C_SDA",
+      "layer": "F.Cu",
+      "a": [
+        68.11,
+        106.82
+      ],
+      "b": [
+        47.04,
+        85.75
+      ],
+      "edge": "inner",
+      "gapMm": 0.2996
+    },
+    {
+      "kind": "segment",
+      "net": "/I2C_SDA",
+      "layer": "F.Cu",
+      "a": [
+        75.95,
+        104.37
+      ],
+      "b": [
+        78.12,
+        102.2
+      ],
+      "edge": "inner",
+      "gapMm": 0.30586
+    },
+    {
+      "kind": "segment",
+      "net": "/I2C_SDA",
+      "layer": "F.Cu",
+      "a": [
+        78.12,
+        102.2
+      ],
+      "b": [
+        86.52,
+        102.2
+      ],
+      "edge": "inner",
+      "gapMm": 0.30586
+    },
+    {
+      "kind": "segment",
+      "net": "/I2C_SDA",
+      "layer": "F.Cu",
+      "a": [
+        86.52,
+        102.2
+      ],
+      "b": [
+        104.44,
+        84.28
+      ],
+      "edge": "inner",
+      "gapMm": 0.30667
+    },
+    {
+      "kind": "segment",
+      "net": "/ADC_DRDY",
+      "layer": "B.Cu",
+      "a": [
+        86.31,
+        47.6
+      ],
+      "b": [
+        63.7,
+        47.6
+      ],
+      "edge": "inner",
+      "gapMm": 0.3275
+    },
+    {
+      "kind": "segment",
+      "net": "/ADC_DIN",
+      "layer": "B.Cu",
+      "a": [
+        102.41,
+        78.47
+      ],
+      "b": [
+        102.41,
+        65.1
+      ],
+      "edge": "inner",
+      "gapMm": 0.3375
+    },
+    {
+      "kind": "segment",
+      "net": "/ADC_CS",
+      "layer": "F.Cu",
+      "a": [
+        102.13,
+        71.05
+      ],
+      "b": [
+        102.55,
+        71.47
+      ],
+      "edge": "inner",
+      "gapMm": 0.34354
+    },
+    {
+      "kind": "segment",
+      "net": "/ADC_CS",
+      "layer": "F.Cu",
+      "a": [
+        102.13,
+        69.09
+      ],
+      "b": [
+        102.13,
+        71.05
+      ],
+      "edge": "inner",
+      "gapMm": 0.34354
+    },
+    {
+      "kind": "via",
+      "net": "/GND",
+      "a": [
+        117.25,
+        72.075
+      ],
+      "b": [
+        117.25,
+        72.075
+      ],
+      "edge": "outer",
+      "gapMm": 0.39887
+    },
+    {
+      "kind": "segment",
+      "net": "/BRIDGE_EN",
+      "layer": "F.Cu",
+      "a": [
+        98.14,
+        89.88
+      ],
+      "b": [
+        102.48,
+        85.54
+      ],
+      "edge": "inner",
+      "gapMm": 0.43884
+    },
+    {
+      "kind": "segment",
+      "net": "/BRIDGE_EN",
+      "layer": "B.Cu",
+      "a": [
+        85.68,
+        102.34
+      ],
+      "b": [
+        89.88,
+        98.14
+      ],
+      "edge": "inner",
+      "gapMm": 0.43884
+    },
+    {
+      "kind": "segment",
+      "net": "/BRIDGE_EN",
+      "layer": "In2.Cu",
+      "a": [
+        89.88,
+        98.14
+      ],
+      "b": [
+        90.51,
+        98.14
+      ],
+      "edge": "inner",
+      "gapMm": 0.43884
+    },
+    {
+      "kind": "segment",
+      "net": "/BRIDGE_EN",
+      "layer": "In2.Cu",
+      "a": [
+        98.14,
+        90.51
+      ],
+      "b": [
+        98.14,
+        89.88
+      ],
+      "edge": "inner",
+      "gapMm": 0.43884
+    },
+    {
+      "kind": "segment",
+      "net": "/VDD_3V0",
+      "layer": "F.Cu",
+      "a": [
+        67.98,
+        105.29
+      ],
+      "b": [
+        61.88,
+        99.19
+      ],
+      "edge": "inner",
+      "gapMm": 0.44641
+    },
+    {
+      "kind": "segment",
+      "net": "/VDD_3V0",
+      "layer": "B.Cu",
+      "a": [
+        61.88,
+        99.19
+      ],
+      "b": [
+        59.71,
+        99.19
+      ],
+      "edge": "inner",
+      "gapMm": 0.44641
+    },
+    {
+      "kind": "via",
+      "net": "/GND",
+      "a": [
+        116.96,
+        80.37
+      ],
+      "b": [
+        116.96,
+        80.37
+      ],
+      "edge": "outer",
+      "gapMm": 0.44777
+    },
+    {
+      "kind": "segment",
+      "net": "/CHARGE_EN1",
+      "layer": "F.Cu",
+      "a": [
+        86.45,
+        48.44
+      ],
+      "b": [
+        89.81,
+        51.8
+      ],
+      "edge": "inner",
+      "gapMm": 0.4516
+    },
+    {
+      "kind": "segment",
+      "net": "/CHARGE_EN1",
+      "layer": "In1.Cu",
+      "a": [
+        89.81,
+        51.8
+      ],
+      "b": [
+        93.66,
+        51.8
+      ],
+      "edge": "inner",
+      "gapMm": 0.4516
+    },
+    {
+      "kind": "segment",
+      "net": "/GND",
+      "layer": "F.Cu",
+      "a": [
+        101.68,
+        66.98
+      ],
+      "b": [
+        101.170883,
+        66.470883
+      ],
+      "edge": "inner",
+      "gapMm": 0.45314
+    },
+    {
+      "kind": "segment",
+      "net": "/I2C_SCL",
+      "layer": "F.Cu",
+      "a": [
+        68.3,
+        106.31
+      ],
+      "b": [
+        60.2,
+        98.21
+      ],
+      "edge": "inner",
+      "gapMm": 0.45465
+    },
+    {
+      "kind": "segment",
+      "net": "/I2C_SCL",
+      "layer": "B.Cu",
+      "a": [
+        60.2,
+        98.21
+      ],
+      "b": [
+        59.5,
+        98.21
+      ],
+      "edge": "inner",
+      "gapMm": 0.45465
+    },
+    {
+      "kind": "segment",
+      "net": "/CHARGE_EN1",
+      "layer": "F.Cu",
+      "a": [
+        81.35,
+        47.54
+      ],
+      "b": [
+        82.25,
+        48.44
+      ],
+      "edge": "inner",
+      "gapMm": 0.45923
+    },
+    {
+      "kind": "segment",
+      "net": "/CHARGE_EN1",
+      "layer": "F.Cu",
+      "a": [
+        82.25,
+        48.44
+      ],
+      "b": [
+        86.45,
+        48.44
+      ],
+      "edge": "inner",
+      "gapMm": 0.45923
+    },
+    {
+      "kind": "segment",
+      "net": "/BRIDGE_EN",
+      "layer": "F.Cu",
+      "a": [
+        102.48,
+        77.14
+      ],
+      "b": [
+        103.12,
+        76.5
+      ],
+      "edge": "inner",
+      "gapMm": 0.4907
+    },
+    {
+      "kind": "segment",
+      "net": "/BRIDGE_EN",
+      "layer": "F.Cu",
+      "a": [
+        102.48,
+        85.54
+      ],
+      "b": [
+        102.48,
+        77.14
+      ],
+      "edge": "inner",
+      "gapMm": 0.4907
+    },
+    {
+      "kind": "segment",
+      "net": "/ADC_CS",
+      "layer": "F.Cu",
+      "a": [
+        102.55,
+        71.47
+      ],
+      "b": [
+        102.55,
+        74.1
+      ],
+      "edge": "inner",
+      "gapMm": 0.4922
+    },
+    {
+      "kind": "segment",
+      "net": "/ADC_CS",
+      "layer": "F.Cu",
+      "a": [
+        102.55,
+        74.1
+      ],
+      "b": [
+        104.45,
+        76
+      ],
+      "edge": "inner",
+      "gapMm": 0.4922
+    },
+    {
+      "kind": "segment",
+      "net": "/IMU_INT1",
+      "layer": "B.Cu",
+      "a": [
+        107.59,
+        81.41
+      ],
+      "b": [
+        78.89,
+        110.11
+      ],
+      "edge": "inner",
+      "gapMm": 0.50466
+    },
+    {
+      "kind": "via",
+      "net": "/GND",
+      "a": [
+        116.16,
+        65.55
+      ],
+      "b": [
+        116.16,
+        65.55
+      ],
+      "edge": "outer",
+      "gapMm": 0.51911
+    },
+    {
+      "kind": "segment",
+      "net": "/XL1",
+      "layer": "F.Cu",
+      "a": [
+        102.51,
+        67.94
+      ],
+      "b": [
+        101.68,
+        67.94
+      ],
+      "edge": "inner",
+      "gapMm": 0.5258
+    }
+  ]
+}

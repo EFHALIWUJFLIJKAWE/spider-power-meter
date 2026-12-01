@@ -1,0 +1,185 @@
+{
+  "auditedAt": "2026-09-08T06:23:36.876Z",
+  "source": "eda-audit\\RouteChamfer45\\PM_Claw_PowerMeter_V1_Validation_RouteChamfer45_86OD54ID.epru",
+  "sha256": "f0c6fab1ad921a4efcc7ca80432cf2a22b3c35e8efd6d481341af1006586b21e",
+  "scope": "Static reconstruction of this local export only; not a live EDA project or DRC result.",
+  "manufacturingRelease": "BLOCKED",
+  "blockers": [
+    "PCB does not list the MPU6050 required by the active firmware.",
+    "PCB lists LIS2DH12, an accelerometer, not the gyro used by the cadence firmware.",
+    "PCB lists MCP73831; USB power-path design notes specify BQ24074. These are different circuits.",
+    "Historical BOM contains ADS1220IRTER / 3x3 RTE; see TI PW or RVA package drawings and ECO.",
+    "Historical BOM still requires Hall/magnet cadence, contrary to the no-magnet baseline.",
+    "No live ERC/DRC, pin-to-pad, impedance, power-path or bench verification was performed by this static audit."
+  ],
+  "pcbs": [
+    {
+      "uuid": "52caa9452ee66dee",
+      "counts": {
+        "CANVAS": 1,
+        "LAYER": 90,
+        "META": 1,
+        "ACTIVE_LAYER": 1,
+        "LAYER_PHYS": 16,
+        "PREFERENCE": 1,
+        "RULE": 13,
+        "PRIMITIVE": 37,
+        "SILK_OPTS": 2,
+        "POLY": 386,
+        "COMPONENT": 24,
+        "ATTR": 115,
+        "PAD_NET": 198,
+        "STRING": 4,
+        "LINE": 393,
+        "VIA": 64,
+        "NET": 39
+      },
+      "components": [
+        {
+          "id": "ie385",
+          "name": "NPTH 8.5mm",
+          "designator": "MH35",
+          "footprint": "f2382a3a65e883d1"
+        },
+        {
+          "id": "ie390",
+          "name": "NPTH 8.5mm",
+          "designator": "MH145",
+          "footprint": "840d5114b71a38b1"
+        },
+        {
+          "id": "ie395",
+          "name": "NPTH 8.5mm",
+          "designator": "MH215",
+          "footprint": "0053beec1f9b605e"
+        },
+        {
+          "id": "ie400",
+          "name": "NPTH 8.5mm",
+          "designator": "MH325",
+          "footprint": "2eb7b89d891135ec"
+        },
+        {
+          "id": "ie405",
+          "name": "nRF52832-QFAA",
+          "designator": "U1",
+          "footprint": "54d616aeae33209b"
+        },
+        {
+          "id": "ie410",
+          "name": "ADS1220IPW",
+          "designator": "U2",
+          "footprint": "4ee42137ec565186"
+        },
+        {
+          "id": "ie415",
+          "name": "LIS2DH12TR",
+          "designator": "U3",
+          "footprint": "97ec37459fa64236"
+        },
+        {
+          "id": "ie420",
+          "name": "MCP73831",
+          "designator": "U4",
+          "footprint": "02a93bd6fb50955c"
+        },
+        {
+          "id": "ie425",
+          "name": "TPS7A02-3.3",
+          "designator": "U5",
+          "footprint": "92866978dfd9f852"
+        },
+        {
+          "id": "ie430",
+          "name": "P-MOS bridge switch",
+          "designator": "Q1",
+          "footprint": "6f3d185220f7d357"
+        },
+        {
+          "id": "ie435",
+          "name": "2N7002",
+          "designator": "Q2",
+          "footprint": "c9dfdb5aba9e1038"
+        },
+        {
+          "id": "ie440",
+          "name": "STRAIN_BRIDGE_10P",
+          "designator": "J2",
+          "footprint": "70f4f5fcb23ea21a"
+        },
+        {
+          "id": "ie455",
+          "name": "SWD_TEST_PADS",
+          "designator": "J1",
+          "footprint": "41f10aa4d5b7be1d"
+        },
+        {
+          "id": "ie465",
+          "name": "MAG_CHARGE_2P",
+          "designator": "J3",
+          "footprint": "fbf593d40eae07ec"
+        },
+        {
+          "id": "ie472",
+          "name": "1S_LIPO_PAD",
+          "designator": "BAT1",
+          "footprint": "093388a99cbe07a4"
+        },
+        {
+          "id": "ie479",
+          "name": "MCU decoupling 100nF",
+          "designator": "C1-C6",
+          "footprint": "3c1de87666fa1f98"
+        },
+        {
+          "id": "ie484",
+          "name": "32MHz crystal",
+          "designator": "Y1",
+          "footprint": "b6a370204b09708a"
+        },
+        {
+          "id": "ie489",
+          "name": "32.768kHz optional",
+          "designator": "Y2",
+          "footprint": "fbfc54e418ec90c6"
+        },
+        {
+          "id": "ie494",
+          "name": "ADS input filters",
+          "designator": "C13-C21",
+          "footprint": "bba72ce0ed319fc5"
+        },
+        {
+          "id": "ie499",
+          "name": "ADS input 100R",
+          "designator": "R2-R5",
+          "footprint": "32cfff82c648e20e"
+        },
+        {
+          "id": "ie504",
+          "name": "switched NTC divider",
+          "designator": "R8/R9",
+          "footprint": "c4db38d9333cd4a8"
+        },
+        {
+          "id": "ie509",
+          "name": "charger PROG 20k default",
+          "designator": "R13",
+          "footprint": "60f63300c7161e95"
+        },
+        {
+          "id": "ie514",
+          "name": "charge ESD/input protection",
+          "designator": "D1/F1",
+          "footprint": "530feb5bd26552e7"
+        },
+        {
+          "id": "ie519",
+          "name": "RF pi match DNP tune",
+          "designator": "L1/C32/C33",
+          "footprint": "aba8afa3fc1c660b"
+        }
+      ]
+    }
+  ]
+}

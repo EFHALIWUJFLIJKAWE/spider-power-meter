@@ -127,6 +127,10 @@ function decodeFlags(flagsValue = 0) {
     channelSaturated: Boolean(flagsValue & FLAG_CHANNEL_SATURATED),
     noValidChannel: Boolean(flagsValue & FLAG_NO_VALID_CHANNEL),
     overrange: Boolean(flagsValue & FLAG_OVERRANGE),
+    measurementInvalid: Boolean(flagsValue & 0x0400),
+    temperatureDegraded: Boolean(flagsValue & 0x2000),
+    cadenceLowConfidence: Boolean(flagsValue & 0x4000),
+    samplingOverrun: Boolean(flagsValue & 0x8000),
   };
 }
 
@@ -207,7 +211,14 @@ function applyTelemetry(sample) {
   setText(nodes.batteryState, batteryText(sample));
   setText(nodes.batteryDetail, batteryText(sample));
   setText(nodes.tempDrift, Number.isFinite(sample.temperature) ? `${sample.temperature.toFixed(1)} °C` : "--");
-  setText(nodes.channelBalance, sample.usedChannels && sample.channelCount ? `${sample.usedChannels}/${sample.channelCount}` : "--");
+  // Byte 19 是有效桥路位掩码；0b0011 表示两路，而不是三路。
+  let activeChannels = 0;
+  for (let channel = 0; channel < Math.min(4, sample.channelCount || 0); channel += 1) {
+    if (sample.usedChannels & (1 << channel)) activeChannels += 1;
+  }
+  setText(nodes.channelBalance, sample.channelCount ? `${activeChannels}/${sample.channelCount}` : "--");
+  setText($("#deviceCalibration"), flags.calibrated ? "固件标定有效" : "未标定");
+  setClass($("#deviceCalibration"), flags.calibrated ? "quality-chip good" : "quality-chip warn");
   setText(nodes.noiseState, Number.isFinite(sample.rawAdc) ? `原始 ADC ${sample.rawAdc}` : "等待诊断数据");
 
   if (flags.zeroCapture) {
@@ -227,7 +238,10 @@ function applyTelemetry(sample) {
         : "离线";
   setText(nodes.adcSaturation, adcText);
 
-  const healthy = flags.adcOnline && flags.calibrated && !flags.channelSaturated && !flags.noValidChannel && !flags.overrange;
+  const healthy = flags.adcOnline && flags.calibrated && !flags.zeroCapture &&
+    !flags.channelSaturated && !flags.noValidChannel && !flags.overrange &&
+    !flags.measurementInvalid && !flags.temperatureDegraded &&
+    !flags.cadenceLowConfidence && !flags.samplingOverrun;
   setText(nodes.diagBadge, healthy ? "正常" : "待处理");
   setClass(nodes.diagBadge, healthy ? "quality-chip good" : "quality-chip warn");
   setText(nodes.linkBadge, state.source === "ble" ? "实时 BLE" : state.source === "demo" ? "模拟" : "未连接");
@@ -236,7 +250,8 @@ function applyTelemetry(sample) {
 
   if (state.source === "ble" && state.packetsSeen > 1) {
     const total = state.packetsSeen + state.packetsDropped;
-    setText(nodes.packetLoss, `${((state.packetsDropped / total) * 100).toFixed(2)}%`);
+    // 主动读快照会自然跳过生产序号，不能把这些间隔声称为空口丢包率。
+    setText(nodes.packetLoss, state.ble.spmTelemetry ? "--" : `${((state.packetsDropped / total) * 100).toFixed(2)}%`);
   }
 
   drawChart();
@@ -270,7 +285,7 @@ function simulateTelemetry() {
     batteryPercent,
     rawAdc: Math.round(100000 + torque * 520),
     channelCount: 2,
-    usedChannels: 2,
+    usedChannels: 3,
     flags: decodeFlags(FLAG_ADC_ONLINE | FLAG_CALIBRATED | FLAG_MOVING | FLAG_STORAGE_ONLINE),
   });
 
@@ -405,8 +420,22 @@ async function setupSpmTelemetry(server) {
   const telemetry = await service.getCharacteristic(SPM_TELEMETRY);
   const initialValue = await telemetry.readValue();
   applyTelemetry(parseSpmTelemetry(initialValue));
-  telemetry.addEventListener("characteristicvaluechanged", handleSpmTelemetry);
-  await telemetry.startNotifications();
+  /* 与固件的 READ 模式匹配；BLE 服务发现完成后再启动，避免并发 GATT 操作。 */
+  const link = state.ble;
+  link.startTelemetryPolling = () => {
+    link.stopTelemetryPolling = SpmBleReadLoop.start({
+      read: () => telemetry.readValue(),
+      onValue: (value) => {
+        if (state.ble === link && state.source === "ble") applyTelemetry(parseSpmTelemetry(value));
+      },
+      onError: () => {
+        if (state.ble !== link) return;
+        markEvent("诊断读取中断，请重新连接");
+        link.device?.gatt?.disconnect();
+        setConnected(false);
+      }
+    });
+  };
   state.ble.spmTelemetry = true;
 
   try {
@@ -489,9 +518,11 @@ async function connectBle() {
   if (!linked) {
     throw new Error("未找到可订阅的功率或诊断服务");
   }
+  state.ble.startTelemetryPolling?.();
 }
 
 async function disconnectBle(updateUi = true) {
+  state.ble.stopTelemetryPolling?.();
   if (state.ble.device?.gatt?.connected) {
     state.ble.device.gatt.disconnect();
   }
@@ -510,7 +541,9 @@ async function disconnectBle(updateUi = true) {
   }
 }
 
-function onBleDisconnected() {
+function onBleDisconnected(event) {
+  if (event && event.target !== state.ble.device) return;
+  state.ble.stopTelemetryPolling?.();
   if (state.source === "ble") {
     setConnected(false);
     markEvent("BLE 链路已断开");
@@ -544,6 +577,7 @@ async function sendZeroCalibration() {
 }
 
 function startDemo() {
+  state.ble.stopTelemetryPolling?.();
   if (state.ble.device?.gatt?.connected) {
     state.ble.device.gatt.disconnect();
   }
@@ -556,7 +590,7 @@ function startDemo() {
 function togglePrecision() {
   state.precision = !state.precision;
   setText(nodes.precisionMode, state.precision ? "开启" : "关闭");
-  setText(nodes.samplingBadge, state.precision ? "160 Hz 高精度采样" : "80 Hz 标准采样");
+  setText(nodes.samplingBadge, "25 Hz 低功耗采样");
   setText(nodes.togglePrecision.querySelector("span"), state.precision ? "关闭高精度" : "开启高精度");
   setText(nodes.ackState, state.precision ? "前端高精度显示" : "标准显示");
   markEvent(state.precision ? "已切换到高精度显示" : "已切换到标准显示");
@@ -566,7 +600,7 @@ function toggleMode() {
   state.engineeringMode = !state.engineeringMode;
   setText(nodes.modeBadge, state.engineeringMode ? "工程模式" : "专业模式");
   setText(nodes.modeButton.querySelector("span"), state.engineeringMode ? "切换专业模式" : "切换工程模式");
-  setText(nodes.outputMode, state.engineeringMode ? "秒均输出" : "圈均输出");
+  setText(nodes.outputMode, "待读取");
   setText(nodes.accessState, state.engineeringMode ? "工程" : "专业");
   markEvent(state.engineeringMode ? "已进入工程模式" : "已回到专业模式");
 }
@@ -622,6 +656,11 @@ function bindEvents() {
 }
 
 function boot() {
+  // 这些按钮没有对应固件操作，禁止仅改页面文字冒充设备已生效。
+  [nodes.togglePrecision, nodes.applyTrim].forEach((button) => {
+    button.disabled = true;
+    button.title = "当前未实现设备控制";
+  });
   bindEvents();
   setConnected(false);
   markEvent("等待连接设备");

@@ -7,7 +7,7 @@
 - 主控：裸芯片 `nRF52840-QIAA-R`，BLE + ANT+。
 - 8 个应变片：组成 **2 个独立四元件全桥**，每桥 4 片；每桥占 ADS1220 的一个差分通道。
 - ADC：`ADS1220IRTER` ×1，使用 `AIN0/AIN1` 与 `AIN2/AIN3`；它不是 4 路独立差分 ADC。
-- 供电：可换式 CR2450 一次锂锰纽扣电池；桥路由 MOSFET 脉冲激励，不能常通。
+- 供电：Type-C 5 V 输入、`BQ24074` power-path、内置带保护 1S LiPo 和 `TPS7A02-3.0`；桥路仍由 MOSFET 脉冲激励。
 - 温度：`TMP117` 贴近 ADC/桥路接线区；它用于温补建模，不能替代温箱标定。
 - 无线：nRF52840 PCB 天线 + π 匹配位 + U.FL 测试位；天线与匹配必须按最终板厂叠层调试。
 - PCB：4 层，外层 1 oz，L2 连续地平面；禁止做双层板和未控阻抗的“蛇形天线”。
@@ -22,27 +22,28 @@
 | U2 | 1 | `ADS1220IRTER` | WQFN-16, 3 × 3 mm | 24 位 ΔΣ ADC，PGA，SPI；采两路全桥差分。AVDD/DVDD 均接 `VBAT_A`。 |
 | U3 | 1 | `LIS2DW12TR` | LGA-12, 2 × 2 mm | 超低功耗加速度计；休眠唤醒与运动判定，I²C。 |
 | U4 | 1 | `TMP117MAIDR` | WSON-6 | 精密温度传感器；I²C，置于 ADC 同侧，远离 RF 与电池。 |
-| U5 | 1 | `DRV5032FADBZR` | SOT-23-3 | 超低功耗霍尔开关；配车架/五通固定磁铁，提供可靠踏频边沿。 |
+| U6 | 1 | `BQ24074RGTR` | VQFN-16, 3 × 3 mm | 单节锂电充电和 power-path；默认 USB100，固件确认后可切 USB500。 |
+| U7 | 1 | `TPS7A0230PDBVR` | SOT-23-5 | 将 `SYS_RAW` 稳压为 3.0 V/200 mA `VDD_3V0`。 |
 | Q1 | 1 | `DMP3098L-7` | SOT-23 | P 沟道 MOS，高侧开关桥路激励 `BRIDGE_EXC+`；由 `BRIDGE_EN` 控制，默认关断。 |
 | D1、D2 | 2 | `TPD4E1U06DCKR` | SOT-23-6 | 低电容 ESD 阵列；放在应变片柔板/线束入口。桥路必须使用低源阻 1 kΩ 级，禁止用在 ADC 输入之后。 |
 | X1 | 1 | `ABM8-272-T3`，32 MHz，CL=8 pF | 3.2 × 2.5 mm | 高频晶振；负载电容由实际晶振 CL 与 Nordic 参考设计复核后定值。 |
 | X2 | 1 | `ABS07-32.768KHZ-9-T` | 3.2 × 1.5 mm | 低频 RTC 晶振；用于低功耗计时，建议保留。 |
 | J1 | 1 | 10 Pin、0.5 mm FPC ZIF，例如 `FH34SRJ-10S-0.5SH(50)` | SMT | 原型用应变片柔板接口；量产可改为柔板直焊/焊盘以提高防水抗振。 |
-| J2 | 1 | 5 个 1.27 mm 测试焊盘 | PCB 测试点 | `SWDIO`、`SWDCLK`、`RESET`、`VBAT`、`GND`；不使用排针。 |
+| J2 | 1 | 5 个 1.27 mm 测试焊盘 | PCB 测试点 | `SWDIO`、`SWDCLK`、`RESET`、`VDD_3V0`、`GND`；不使用排针。 |
 | J3 | 1 | U.FL / I-PEX MHF1 测试位 | SMT，DNI 可选 | RF 调试接口；量产可不贴，必须保留焊盘。 |
-| BT1 | 1 | CR2450 带焊脚电池或防振电池座 | 依结构 | 不建议普通裸弹片座用于骑行样机；优先带焊脚电池 + 独立密封仓。 |
-| M1 | 1 | 直径 5–6 mm 钕铁硼磁铁 | 机械件 | 固定在车架/五通静止侧，对应 U5 每圈一次触发。 |
+| J4 | 1 | 16 Pin USB 2.0 Type-C 母座 | SMT + 外壳固定脚 | USB 数据与 5 V 输入；选型需与防水塞、插拔空间一起冻结。 |
+| J5 | 1 | 三线防反接电池接口或直焊线束 | 依结构 | `BAT+ / GND / NTC`；量产优先直焊并做应力释放。 |
+| BT1 | 1 | 带保护板和 10 kΩ NTC 的 1S LiPo，300–500 mAh | 依结构 | 内置可充电电池；容量、厚度和固定方式随电子仓冻结。 |
 
 ## 无源器件与网络
 
 | 网络 / 位号 | 数量 | 值与精度 | 封装 | 连接要求 |
 |---|---:|---|---|---|
-| R1、R2 | 2 | 1 MΩ、100 Ω | 0402 | Q1 栅极上拉至 VBAT、栅极串联；上电默认关闭桥路。 |
-| R3、R4 | 2 | 4.7 kΩ | 0402 | I²C `SCL/SDA` 上拉到 VBAT。 |
-| R5 | 1 | 100 kΩ | 0402 | 霍尔输出上拉；若 U5 选推挽版本则 DNI。 |
+| R1、R2 | 2 | 1 MΩ、100 Ω | 0402 | Q1 栅极上拉至 `VBAT_A`、栅极串联；上电默认关闭桥路。 |
+| R3、R4 | 2 | 4.7 kΩ | 0402 | I²C `SCL/SDA` 上拉到 `VDD_3V0`。 |
 | R6–R9 | 4 | 100 Ω，0.1%，薄膜 | 0402 | 每个 ADC 差分输入串联；成对同批次、同走线长度。 |
 | C1、C2 | 2 | 1 nF，C0G/NP0，2% | 0402 | 分别跨接两组 ADC 差分输入，紧贴 U2。 |
-| C3–C6 | 4 | 100 nF，X7R | 0402 | U2/U3/U4/U5 本地去耦，距电源脚 <2 mm。 |
+| C3–C5 | 3 | 100 nF，X7R | 0402 | U2/U3/U4 本地去耦，距电源脚 <2 mm。 |
 | C7、C8 | 2 | 1 µF，X7R | 0603 | ADC 与数字/传感器局部储能。 |
 | C9 | 1 | 4.7 µF，X7R，≥6.3 V | 0603 | `VBAT_A` 入口储能。 |
 | C10、C11 | 2 | 按 X1 CL 计算，初值 6.8 pF，C0G | 0402 | 高频晶振负载；必须在首板频偏测试后确认，不要盲目改大。 |
@@ -50,10 +51,16 @@
 | C14–C20 | 7 | 100 nF，X7R | 0402 | nRF 各 VDD/DEC 去耦；数量、节点和额外电容以 Nordic QIAA 参考设计为准。 |
 | C21–C24 | 4 | 1 µF，X7R | 0603 | nRF 电源/DEC 网络；以 Nordic 参考设计网络名逐项对应。 |
 | L1 | 1 | 10 µH，低 DCR，例如 `LQM2MPN100MG0L` | 0805/1008 | nRF DC/DC 网络；按 Nordic 参考图接法，不可省略。 |
-| FB1 | 1 | 600 Ω @100 MHz 铁氧体珠 | 0603 | `VBAT → VBAT_A`；后接 C9，ADC 与桥路从 `VBAT_A` 取电。 |
-| R10、R11 | 2 | 2.2 MΩ、680 kΩ，1% | 0402 | 电池分压至 `BAT_SENSE`；软件低频采样，C25 需留足稳定时间。 |
+| FB1 | 1 | 600 Ω @100 MHz 铁氧体珠 | 0603 | `VDD_3V0 → VBAT_A`；后接 C9，ADC 与桥路从 `VBAT_A` 取电。 |
+| R10、R11 | 2 | 2.2 MΩ、680 kΩ，1% | 0402 | `PACK_BAT` 分压至 `BAT_SENSE`；软件低频采样，C25 需留足稳定时间。 |
 | C25 | 1 | 100 nF，X7R | 0402 | `BAT_SENSE` 滤波。 |
-| D3 | 1 | `ESD9B3.3ST5G` 或同级低漏电 TVS | SOD-523 | 电池入口 ESD；若结构完全内置且测试证明无瞬态，可 DNI。 |
+| R13、R14 | 2 | 5.1 kΩ，1% | 0402 | Type-C `CC1/CC2` 分别下拉到 GND。 |
+| R15、R16 | 2 | 8.87 kΩ、46.4 kΩ，1% | 0402 | BQ24074 约 100 mA 充电电流和约 6.25 h 安全计时。 |
+| R18–R20 | 3 | 100 kΩ | 0402 | EN1 默认下拉及 CHG/PGOOD 上拉；复位保持 USB100。 |
+| C26–C30 | 5 | 1–4.7 µF，X7R | 0603 | 充电器 IN/OUT/BAT 和 LDO IN/OUT 去耦储能。 |
+| C31 | 1 | 4.7 µF，X7R | 0603 | nRF52840 `DECUSB` 有效去耦，紧贴芯片。 |
+| D3 | 1 | `TPD2EUSB30ADRTR` 或同级 ≤1 pF 双路 ESD | SOT-9X3 | 保护 D+/D−，紧贴 J4。 |
+| D4 | 1 | `TPD1E10B06DPYR` 或同级 5.5 V ESD | X1SON-2 | 保护 VBUS，紧贴 J4。 |
 | LED1、R12 | 1+1 | 绿 0603 + 3.3 kΩ | 0603/0402 | 仅调试；量产设 DNI，避免待机损耗。 |
 | RF π 网络 | 3 | 0402 焊盘：`C_RF1`、`L_RF`、`C_RF2` | 0402 | 首板均以 DNP/0 Ω 可配置方式保留；根据天线、叠层和 VNA 调试定值。 |
 
@@ -72,8 +79,9 @@
 2. ADS1220 的 `REFP0` 接 **Q1 后、桥前的实际 `BRIDGE_EXC+`**，`REFN0` 接 `AGND`，形成比率测量；不要改成只用内部参考。
 3. 两桥信号分别接 `AIN0/AIN1`、`AIN2/AIN3`；四条输入均经过 R6–R9，再在 ADC 端跨差分电容。
 4. `AGND` 只在 ADC 下方的安静区域与 L2 连续地平面单点汇接；RF 天线和 nRF 的回流地不能被模拟地分割切断。
-5. U3/U4 共用 I²C；U3 的 `INT1`、U5 的 `OUT` 各接一个可中断 GPIO；ADS1220 的 `DRDY` 必须独占可中断 GPIO。
-6. 为 `ADC_CS`、`ADC_DRDY`、`BRIDGE_EN`、`BAT_SENSE`、`I²C_SCL/SDA`、`HALL_OUT`、`IMU_INT1`、`SWDIO/SWDCLK/RESET` 建网络名；实际 nRF 引脚在 QIAA 封装与天线布局完成后统一填入 `spm_board_profile.h`。
+5. U3/U4 共用 I²C；U3 的 `INT1` 接可中断 GPIO；ADS1220 的 `DRDY` 必须独占可中断 GPIO。
+6. Type-C 的 D+/D− 接 nRF 专用 USB 球，CC1/CC2 各自 5.1 kΩ 下拉；`VBUS_PROT` 只进入 U6 和 nRF VBUS，不得接 3.0 V 系统电源。
+7. 为 `ADC_CS`、`ADC_DRDY`、`BRIDGE_EN`、`BAT_SENSE`、`CHARGE_EN1`、`CHARGE_STATUS`、`USB_POWER_GOOD`、`I²C_SCL/SDA`、`IMU_INT1`、`SWDIO/SWDCLK/RESET` 建网络名；实际 nRF 引脚在 QIAA 封装与天线布局完成后统一填入 `spm_board_profile.h`。
 
 ## PCB 规则（不能省）
 
@@ -81,7 +89,7 @@
 - PCB 天线区四层全部禁铜、禁走线、禁过孔、禁电池和金属螺钉；严格复制 Nordic nRF52840 QIAA 天线参考几何，π 网络留调试位。
 - `U2 + J1 + Q1` 放在同一安静角落；SPI 走线远离 AIN 与桥路，RF 区与 ADC 输入之间至少隔连续地和物理距离。
 - 应变桥输入成对同层、等长、紧耦合，不跨分割；FPC 入口先 ESD，再到输入 RC，再进 ADC。
-- 预留 `VBAT`、`VBAT_A`、`BRIDGE_EXC+`、每路 `SIG±`、`DRDY`、`SWD` 测试点；没有这些点，标定和排障会非常痛苦。
+- 预留 `VBUS_PROT`、`PACK_BAT`、`SYS_RAW`、`VDD_3V0`、`VBAT_A`、`BRIDGE_EXC+`、每路 `SIG±`、`DRDY`、`SWD` 测试点。
 
 ## 精度不降的成本控制
 
@@ -93,15 +101,15 @@
 | 温度与零漂 | 保留 TMP117 直到温箱数据证明可移除或替换 | 温度传感器仅 1 颗、与 IMU 共用 I²C | 没有温箱拟合和 SRM 复核，不以低价温度器件替换。 |
 | 调试/射频 | 保留 RF π 焊盘、SWD 与关键测试点 | U.FL（J3）和调试 LED（LED1/R12）量产可 DNI；只保留焊盘 | RF 匹配焊盘、SWD、桥路与 ADC 测试点不得删除。 |
 | 连接与密封 | 原型使用 FPC，量产优先柔板直焊或定制柔板 | 减少连接器和人工装配，提升防水与抗振 | 必须先完成弯折、盐雾/汗液和振动验证。 |
-| 唤醒器件 | Rev A 保留 LIS2DW12 | 仅当霍尔唤醒和整机待机/唤醒测试全部通过后，Rev B 才评估去除 IMU | 不允许为了省一颗 IMU 牺牲自动唤醒和低功耗指标。 |
-| ESD | FPC 外接桥路保留 D1/D2 | 完全内置、无外露接口的结构可在 ESD 验证后评估 D3 DNI | D1/D2 不作为成本优化项。 |
+| 唤醒器件 | Rev A 保留 LIS2DW12 | 踏频依赖陀螺仪 IMU，不得删除；低功耗唤醒方案另行验证 | 不允许为了省一颗 IMU 牺牲自动唤醒和低功耗指标。 |
+| ESD | FPC 保留 D1/D2，Type-C 保留 D3/D4 | 只能在正式 ESD 数据支持后更换同等级器件 | 外露 Type-C 的数据和 VBUS 保护不可 DNI。 |
 
 成本以“合格成品单台成本”衡量，而非裸 BOM：报价必须同时记录器件、PCB、贴装、应变片贴装/固化、校准工时、良率和返工率。未给出年需求与目标良率前，本 BOM 不填写易失真的单价；下单前应由至少三家 PCB/贴装供应商按同一 Gerber、板厚和测试要求报价。
 
 ## 下单前的 6 个硬性确认
 
 1. FEA 确认 8 片的位置、方向、栅长及每桥的四片组合。
-2. 结构确认 CR2450 电池仓、密封方式、磁铁位置与 PCB 可用区域。
+2. 结构确认内置 LiPo 外形、固定/膨胀余量、Type-C 防水塞、IMU 安装方向与 PCB 可用区域。
 3. 板厂给出 4 层叠层与天线区禁布尺寸；未拿到前不能冻结 RF 物料值。
 4. 从 Nordic 当前 QIAA 官方参考图逐项复核 DEC/DCC、32 MHz 晶振与 RF 网络；本 BOM 不替代该参考图。
 5. ADS1220 的 PGA、数据率、桥路开通后的模拟稳定时间与 `BRIDGE_EN` 时序要在首板测量后写入固件。
@@ -112,5 +120,6 @@
 - [nRF52840 Product Specification](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/nrf52840.html)
 - [ADS1220 数据手册](https://www.ti.com/lit/ds/symlink/ads1220.pdf)
 - [TMP117 数据手册](https://www.ti.com/lit/ds/symlink/tmp117.pdf)
-- [DRV5032 数据手册](https://www.ti.com/lit/ds/symlink/drv5032.pdf)
 - [LIS2DW12 数据手册](https://www.st.com/resource/en/datasheet/lis2dw12.pdf)
+- [BQ24074 数据手册](https://www.ti.com/lit/ds/symlink/bq24074.pdf)
+- [TPS7A02 数据手册](https://www.ti.com/lit/ds/symlink/tps7a02.pdf)

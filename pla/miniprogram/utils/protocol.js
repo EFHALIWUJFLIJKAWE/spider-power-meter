@@ -8,6 +8,7 @@ const MESSAGE = {
   CAPABILITIES: 0x01,
   STATUS: 0x02,
   CHANNEL: 0x03,
+  RUNTIME: 0x04,
   CONTROL_REQUEST: 0x10,
   CONTROL_RESPONSE: 0x11
 };
@@ -48,7 +49,23 @@ const FLAG = {
   OVERRANGE: 1 << 7,
   CANDIDATE_ACTIVE: 1 << 8,
   TEMPERATURE_ONLINE: 1 << 9,
-  MEASUREMENT_INVALID: 1 << 10
+  MEASUREMENT_INVALID: 1 << 10,
+  VIBRATION_SUPPRESSED: 1 << 11,
+  SHOCK_REJECTED: 1 << 12,
+  TEMPERATURE_DEGRADED: 1 << 13,
+  CADENCE_LOW_CONFIDENCE: 1 << 14,
+  SAMPLING_OVERRUN: 0x8000
+};
+
+const IMU_STATUS = {
+  AVAILABLE: 1 << 0,
+  CALIBRATED: 1 << 1,
+  MOVING: 1 << 2,
+  SHOCK: 1 << 3,
+  LOW_CONFIDENCE: 1 << 4,
+  SAMPLE_FRESH: 1 << 5,
+  ROTATION_AXIS_LEARNED: 1 << 6,
+  ACCEL_FUSION_ACTIVE: 1 << 7
 };
 
 function bytesFromBuffer(buffer) {
@@ -110,7 +127,12 @@ function decodeFlags(value = 0) {
     overrange: Boolean(value & FLAG.OVERRANGE),
     candidateActive: Boolean(value & FLAG.CANDIDATE_ACTIVE),
     temperatureOnline: Boolean(value & FLAG.TEMPERATURE_ONLINE),
-    measurementInvalid: Boolean(value & FLAG.MEASUREMENT_INVALID)
+    measurementInvalid: Boolean(value & FLAG.MEASUREMENT_INVALID),
+    vibrationSuppressed: Boolean(value & FLAG.VIBRATION_SUPPRESSED),
+    shockRejected: Boolean(value & FLAG.SHOCK_REJECTED),
+    temperatureDegraded: Boolean(value & FLAG.TEMPERATURE_DEGRADED),
+    cadenceLowConfidence: Boolean(value & FLAG.CADENCE_LOW_CONFIDENCE),
+    samplingOverrun: Boolean(value & FLAG.SAMPLING_OVERRUN)
   };
 }
 
@@ -156,6 +178,8 @@ function decodeV2Frame(buffer) {
 
   if (frame.type === MESSAGE.STATUS && payload.length >= 30) {
     const flagsValue = view.getUint16(0, true);
+    const imuFlags = payload.length >= 48 ? payload[30] : 0;
+    const sampleAgeMs = payload.length >= 48 ? view.getUint16(42, true) : 0xffff;
     return {
       kind: "status",
       ...frame,
@@ -173,7 +197,33 @@ function decodeV2Frame(buffer) {
       zeroCaptureActive: Boolean(payload[20]),
       candidateActive: Boolean(payload[21]),
       rawAdc: view.getInt32(22, true),
-      filteredAdc: view.getInt32(26, true)
+      filteredAdc: view.getInt32(26, true),
+      sensor: payload.length >= 48 ? {
+        online: Boolean(imuFlags & IMU_STATUS.AVAILABLE),
+        calibrated: Boolean(imuFlags & IMU_STATUS.CALIBRATED),
+        moving: Boolean(imuFlags & IMU_STATUS.MOVING),
+        shock: Boolean(imuFlags & IMU_STATUS.SHOCK),
+        lowConfidence: Boolean(imuFlags & IMU_STATUS.LOW_CONFIDENCE),
+        sampleFresh: Boolean(imuFlags & IMU_STATUS.SAMPLE_FRESH),
+        rotationAxisLearned: Boolean(imuFlags & IMU_STATUS.ROTATION_AXIS_LEARNED),
+        accelFusionActive: Boolean(imuFlags & IMU_STATUS.ACCEL_FUSION_ACTIVE),
+        // 0.3.4 只追加尾部；旧 48 字节帧返回 null，不能伪装为实测 200 Hz。
+        angleDeg: payload.length >= 54 && view.getUint16(48, true) !== 0xffff
+          ? view.getUint16(48, true) / 10 : null,
+        observedRateHz: payload.length >= 54 ? view.getUint16(50, true) / 10 : null,
+        missedImuSlots: payload.length >= 54 ? view.getUint16(52, true) : null,
+        activeAxis: payload[31],
+        gyroDps: {
+          x: view.getInt16(32, true) / 10,
+          y: view.getInt16(34, true) / 10,
+          z: view.getInt16(36, true) / 10
+        },
+        vibrationG: view.getUint16(38, true) / 1000,
+        gyroBiasDps: view.getInt16(40, true) / 100,
+        sampleAgeMs: sampleAgeMs === 0xffff ? null : sampleAgeMs,
+        revolutions: view.getUint16(44, true),
+        lastEventTime: view.getUint16(46, true)
+      } : null
     };
   }
 
@@ -191,6 +241,30 @@ function decodeV2Frame(buffer) {
       zeroSpan: view.getInt16(22, true),
       zeroStddev: view.getUint16(24, true) / 10,
       torque: view.getInt16(26, true) / 100
+    };
+  }
+
+  if (frame.type === MESSAGE.RUNTIME && payload.length === 54 && payload[0] === 1) {
+    return {
+      kind: "runtime", ...frame,
+      watchdogEnabled: Boolean(payload[1] & 1),
+      watchdogConflict: Boolean(payload[1] & 2),
+      batteryAdcConfigured: Boolean(payload[1] & 4),
+      batterySocValidated: Boolean(payload[1] & 8),
+      batteryReadingValid: Boolean(payload[1] & 16),
+      missedBridgeSlots: view.getUint32(2, true),
+      maxMissedBridgeBurst: view.getUint32(6, true),
+      maxImuServiceGapUs: view.getUint32(10, true),
+      maxAcquisitionUs: view.getUint32(14, true),
+      maxLoopUs: view.getUint32(18, true),
+      maxControlServiceUs: view.getUint32(22, true),
+      rejectedControlRequests: view.getUint32(26, true),
+      responseQueueOverflows: view.getUint32(30, true),
+      indicationTimeouts: view.getUint32(34, true),
+      droppedCpsNotifications: view.getUint32(38, true),
+      resetReason: view.getUint32(42, true),
+      adcFailures: view.getUint32(46, true),
+      missedImuSlots: view.getUint32(50, true)
     };
   }
 
@@ -244,6 +318,39 @@ function decodeCpsMeasurement(buffer, previous = {}) {
   return sample;
 }
 
+function decodeCadenceDiagnostics(buffer) {
+  const bytes = bytesFromBuffer(buffer);
+  if (bytes.length !== 20 || bytes[0] !== 1) return null;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const status = bytes[2];
+  const sampleAgeMs = view.getUint16(14, true);
+  return {
+    kind: "cadenceSensor",
+    sequence: bytes[1],
+    cadence: view.getUint16(18, true) / 10,
+    sensor: {
+      online: Boolean(status & IMU_STATUS.AVAILABLE),
+      calibrated: Boolean(status & IMU_STATUS.CALIBRATED),
+      moving: Boolean(status & IMU_STATUS.MOVING),
+      shock: Boolean(status & IMU_STATUS.SHOCK),
+      lowConfidence: Boolean(status & IMU_STATUS.LOW_CONFIDENCE),
+      sampleFresh: Boolean(status & IMU_STATUS.SAMPLE_FRESH),
+      rotationAxisLearned: Boolean(status & IMU_STATUS.ROTATION_AXIS_LEARNED),
+      accelFusionActive: Boolean(status & IMU_STATUS.ACCEL_FUSION_ACTIVE),
+      activeAxis: bytes[3],
+      gyroDps: {
+        x: view.getInt16(4, true) / 10,
+        y: view.getInt16(6, true) / 10,
+        z: view.getInt16(8, true) / 10
+      },
+      vibrationG: view.getUint16(10, true) / 1000,
+      gyroBiasDps: view.getInt16(12, true) / 100,
+      sampleAgeMs: sampleAgeMs === 0xffff ? null : sampleAgeMs,
+      revolutions: view.getUint16(16, true)
+    }
+  };
+}
+
 function floatBytes(value) {
   const bytes = new Uint8Array(4);
   new DataView(bytes.buffer).setFloat32(0, Number(value), true);
@@ -274,6 +381,7 @@ module.exports = {
   CONTROL,
   RESULT,
   FLAG,
+  IMU_STATUS,
   crc16,
   buildFrame,
   parseFrame,
@@ -281,6 +389,7 @@ module.exports = {
   decodeLegacyTelemetry,
   decodeV2Frame,
   decodeCpsMeasurement,
+  decodeCadenceDiagnostics,
   buildControlFrame,
   floatBytes,
   int32Bytes,

@@ -10,8 +10,9 @@
 #define ADS1220_COMMAND_WREG 0x40u
 
 #define ADS1220_REG0_MUX_AIN0_AIN1 0x00u
-#define ADS1220_REG0_MUX_AIN2_AIN3 0x60u
-#define ADS1220_REG1_REFERENCE_EXTERNAL 0x02u
+/* TI 表 8-10：0101 为 AIN2-AIN3；0110 实际是 AIN1-AIN0。 */
+#define ADS1220_REG0_MUX_AIN2_AIN3 0x50u
+#define ADS1220_REG2_REFERENCE_REFP0_REFN0 0x40u
 
 static bool gain_to_register(spm_ads1220_gain_t gain, uint8_t *register_bits)
 {
@@ -53,18 +54,20 @@ static spm_ads1220_status_t write_registers(
     const uint8_t *values,
     size_t count)
 {
-    uint8_t tx[6] = {0u};
-    uint8_t rx[6] = {0u};
+    uint8_t tx[5] = {0u};
+    uint8_t rx[5] = {0u};
 
     if (start_register >= 4u || values == 0 || count == 0u ||
         count > 4u || (size_t)start_register + count > 4u) {
         return SPM_ADS1220_INVALID_ARGUMENT;
     }
 
-    tx[0] = (uint8_t)(ADS1220_COMMAND_WREG | (start_register << 2));
-    tx[1] = (uint8_t)(count - 1u);
-    memcpy(&tx[2], values, count);
-    if (!adc->transport.transfer(adc->transport.context, tx, rx, count + 2u)) {
+    /* ADS1220 把寄存器地址 rr 和数量 nn 都编码在同一个命令字节中。 */
+    tx[0] = (uint8_t)(ADS1220_COMMAND_WREG |
+                      (start_register << 2) |
+                      (uint8_t)(count - 1u));
+    memcpy(&tx[1], values, count);
+    if (!adc->transport.transfer(adc->transport.context, tx, rx, count + 1u)) {
         return SPM_ADS1220_TRANSPORT_ERROR;
     }
     return SPM_ADS1220_OK;
@@ -76,20 +79,21 @@ static spm_ads1220_status_t read_registers(
     uint8_t *values,
     size_t count)
 {
-    uint8_t tx[6] = {0u};
-    uint8_t rx[6] = {0u};
+    uint8_t tx[5] = {0u};
+    uint8_t rx[5] = {0u};
 
     if (start_register >= 4u || values == 0 || count == 0u ||
         count > 4u || (size_t)start_register + count > 4u) {
         return SPM_ADS1220_INVALID_ARGUMENT;
     }
 
-    tx[0] = (uint8_t)(ADS1220_COMMAND_RREG | (start_register << 2));
-    tx[1] = (uint8_t)(count - 1u);
-    if (!adc->transport.transfer(adc->transport.context, tx, rx, count + 2u)) {
+    tx[0] = (uint8_t)(ADS1220_COMMAND_RREG |
+                      (start_register << 2) |
+                      (uint8_t)(count - 1u));
+    if (!adc->transport.transfer(adc->transport.context, tx, rx, count + 1u)) {
         return SPM_ADS1220_TRANSPORT_ERROR;
     }
-    memcpy(values, &rx[2], count);
+    memcpy(values, &rx[1], count);
     return SPM_ADS1220_OK;
 }
 
@@ -97,15 +101,23 @@ static spm_ads1220_status_t wait_for_data_ready(spm_ads1220_t *adc)
 {
     uint32_t waited_us = 0u;
     const uint32_t poll_us = 50u;
+    const uint32_t started_us = adc->transport.now_us != 0
+        ? adc->transport.now_us(adc->transport.context) : 0u;
 
-    while (!adc->transport.drdy_low(adc->transport.context)) {
+    for (;;) {
+        /* 无符号相减兼容 micros 回卷；抢占期间也计入预算。回调本身仍须有界。 */
+        if (adc->transport.now_us != 0) {
+            waited_us = adc->transport.now_us(adc->transport.context) - started_us;
+        }
         if (waited_us >= adc->config.drdy_timeout_us) {
             return SPM_ADS1220_TIMEOUT;
         }
-        adc->transport.delay_us(adc->transport.context, poll_us);
-        waited_us += poll_us;
+        if (adc->transport.drdy_low(adc->transport.context)) return SPM_ADS1220_OK;
+        const uint32_t remaining_us = adc->config.drdy_timeout_us - waited_us;
+        const uint32_t step_us = remaining_us < poll_us ? remaining_us : poll_us;
+        adc->transport.delay_us(adc->transport.context, step_us);
+        waited_us += step_us;
     }
-    return SPM_ADS1220_OK;
 }
 
 static spm_ads1220_status_t configure_channel(spm_ads1220_t *adc, uint8_t channel)
@@ -135,9 +147,12 @@ spm_ads1220_status_t spm_ads1220_init(
     uint8_t readback[4] = {0u};
     spm_ads1220_status_t status;
 
+    /* 重初始化失败时也必须关闭读取，不能沿用上一次成功的状态。 */
+    if (adc != 0) adc->initialized = false;
     if (adc == 0 || !transport_ready(transport) || config == 0 ||
-        config->data_rate > SPM_ADS1220_DATA_RATE_2000_SPS ||
-        config->drdy_timeout_us == 0u || !gain_to_register(config->gain, &gain_bits)) {
+        (unsigned)config->data_rate > SPM_ADS1220_DATA_RATE_1000_SPS ||
+        config->drdy_timeout_us == 0u || config->drdy_timeout_us > INT32_MAX ||
+        !gain_to_register(config->gain, &gain_bits)) {
         return SPM_ADS1220_INVALID_ARGUMENT;
     }
 
@@ -149,14 +164,14 @@ spm_ads1220_status_t spm_ads1220_init(
     if (status != SPM_ADS1220_OK) {
         return status;
     }
-    adc->transport.delay_us(adc->transport.context, 50u);
+    /* 数据手册要求 RESET 后至少等待 50 us + 32 个系统时钟周期。 */
+    adc->transport.delay_us(adc->transport.context, 100u);
 
     adc->registers[0] = (uint8_t)(ADS1220_REG0_MUX_AIN0_AIN1 | gain_bits);
     adc->registers[1] = (uint8_t)((uint8_t)config->data_rate << 5);
-    if (config->use_external_reference) {
-        adc->registers[1] |= ADS1220_REG1_REFERENCE_EXTERNAL;
-    }
-    adc->registers[2] = 0u;
+    adc->registers[2] = config->use_external_reference
+                            ? ADS1220_REG2_REFERENCE_REFP0_REFN0
+                            : 0u;
     adc->registers[3] = 0u;
 
     status = write_registers(adc, 0u, adc->registers, sizeof(adc->registers));
@@ -171,8 +186,9 @@ spm_ads1220_status_t spm_ads1220_init(
         return SPM_ADS1220_CONFIGURATION_ERROR;
     }
 
-    adc->initialized = true;
-    return configure_channel(adc, 0u);
+    status = configure_channel(adc, 0u);
+    adc->initialized = status == SPM_ADS1220_OK;
+    return status;
 }
 
 spm_ads1220_status_t spm_ads1220_read_channel(

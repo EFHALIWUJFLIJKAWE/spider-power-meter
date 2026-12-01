@@ -32,6 +32,7 @@ const state = {
   lastSpmSeq: null,
   packetsSeen: 0,
   packetsDropped: 0,
+  busy: false,
   ble: {
     device: null,
     server: null,
@@ -81,7 +82,13 @@ const nodes = {
   applyTrim: $("#applyTrim"),
   noiseState: $("#noiseState"),
   chart: $("#powerChart"),
+  heroStatus: $("#heroStatus"),
+  slopeInput: $("#slopeInput"),
+  trimInput: $("#trimInput"),
+  toast: $("#toast"),
 };
+
+let toastTimer = null;
 
 function setText(node, value) {
   if (node) node.textContent = value;
@@ -95,6 +102,30 @@ function markEvent(text) {
   const now = new Date();
   setText(nodes.logTime, `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`);
   setText(nodes.lastEvent, text);
+}
+
+function showToast(text) {
+  setText(nodes.toast, text);
+  nodes.toast?.classList.add("is-visible");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => nodes.toast?.classList.remove("is-visible"), 2600);
+}
+
+function setBusy(busy) {
+  state.busy = busy;
+  nodes.connectButton.disabled = busy || state.connected;
+  nodes.connectButton.classList.toggle("is-loading", busy);
+  const icon = nodes.connectButton.querySelector("svg");
+  if (icon) icon.setAttribute("data-lucide", busy ? "loader-circle" : "bluetooth-connected");
+  setText(nodes.connectButton.querySelector("span"), busy ? "正在连接" : "连接设备");
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function updateControls() {
+  nodes.connectButton.disabled = state.busy || state.connected;
+  nodes.disconnectButton.disabled = !state.connected;
+  nodes.zeroButton.disabled = !state.connected;
+  document.body.dataset.source = state.source;
 }
 
 function movingAverage(values, count) {
@@ -127,6 +158,10 @@ function decodeFlags(flagsValue = 0) {
     channelSaturated: Boolean(flagsValue & FLAG_CHANNEL_SATURATED),
     noValidChannel: Boolean(flagsValue & FLAG_NO_VALID_CHANNEL),
     overrange: Boolean(flagsValue & FLAG_OVERRANGE),
+    measurementInvalid: Boolean(flagsValue & 0x0400),
+    temperatureDegraded: Boolean(flagsValue & 0x2000),
+    cadenceLowConfidence: Boolean(flagsValue & 0x4000),
+    samplingOverrun: Boolean(flagsValue & 0x8000),
   };
 }
 
@@ -147,8 +182,19 @@ function noteSpmPacket(seq) {
 
 function drawChart() {
   const canvas = nodes.chart;
+  if (!canvas) return;
   const ctx = canvas.getContext("2d");
-  const { width, height } = canvas;
+  const rect = canvas.getBoundingClientRect();
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  const displayWidth = Math.max(320, Math.round(rect.width));
+  const displayHeight = Math.max(180, Math.round(rect.height));
+  if (canvas.width !== displayWidth * ratio || canvas.height !== displayHeight * ratio) {
+    canvas.width = displayWidth * ratio;
+    canvas.height = displayHeight * ratio;
+  }
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  const width = displayWidth;
+  const height = displayHeight;
   const values = state.powerHistory;
   const max = Math.max(320, ...values);
 
@@ -171,8 +217,11 @@ function drawChart() {
     if (index === 0) ctx.moveTo(x, y);
     else ctx.lineTo(x, y);
   });
-  ctx.strokeStyle = "#0a84ff";
-  ctx.lineWidth = 4;
+  const gradient = ctx.createLinearGradient(0, 0, width, 0);
+  gradient.addColorStop(0, "#176bff");
+  gradient.addColorStop(1, "#13b8d4");
+  ctx.strokeStyle = gradient;
+  ctx.lineWidth = 3;
   ctx.lineJoin = "round";
   ctx.lineCap = "round";
   ctx.stroke();
@@ -180,7 +229,10 @@ function drawChart() {
   ctx.lineTo(width, height);
   ctx.lineTo(0, height);
   ctx.closePath();
-  ctx.fillStyle = "rgba(10, 132, 255, 0.08)";
+  const fill = ctx.createLinearGradient(0, 0, 0, height);
+  fill.addColorStop(0, "rgba(23, 107, 255, 0.16)");
+  fill.addColorStop(1, "rgba(23, 107, 255, 0.01)");
+  ctx.fillStyle = fill;
   ctx.fill();
 }
 
@@ -207,7 +259,14 @@ function applyTelemetry(sample) {
   setText(nodes.batteryState, batteryText(sample));
   setText(nodes.batteryDetail, batteryText(sample));
   setText(nodes.tempDrift, Number.isFinite(sample.temperature) ? `${sample.temperature.toFixed(1)} °C` : "--");
-  setText(nodes.channelBalance, sample.usedChannels && sample.channelCount ? `${sample.usedChannels}/${sample.channelCount}` : "--");
+  // Byte 19 是有效桥路位掩码；0b0011 表示两路，而不是三路。
+  let activeChannels = 0;
+  for (let channel = 0; channel < Math.min(4, sample.channelCount || 0); channel += 1) {
+    if (sample.usedChannels & (1 << channel)) activeChannels += 1;
+  }
+  setText(nodes.channelBalance, sample.channelCount ? `${activeChannels}/${sample.channelCount}` : "--");
+  setText($("#deviceCalibration"), flags.calibrated ? "固件标定有效" : "未标定");
+  setClass($("#deviceCalibration"), flags.calibrated ? "quality-chip good" : "quality-chip warn");
   setText(nodes.noiseState, Number.isFinite(sample.rawAdc) ? `原始 ADC ${sample.rawAdc}` : "等待诊断数据");
 
   if (flags.zeroCapture) {
@@ -227,7 +286,10 @@ function applyTelemetry(sample) {
         : "离线";
   setText(nodes.adcSaturation, adcText);
 
-  const healthy = flags.adcOnline && flags.calibrated && !flags.channelSaturated && !flags.noValidChannel && !flags.overrange;
+  const healthy = flags.adcOnline && flags.calibrated && !flags.zeroCapture &&
+    !flags.channelSaturated && !flags.noValidChannel && !flags.overrange &&
+    !flags.measurementInvalid && !flags.temperatureDegraded &&
+    !flags.cadenceLowConfidence && !flags.samplingOverrun;
   setText(nodes.diagBadge, healthy ? "正常" : "待处理");
   setClass(nodes.diagBadge, healthy ? "quality-chip good" : "quality-chip warn");
   setText(nodes.linkBadge, state.source === "ble" ? "实时 BLE" : state.source === "demo" ? "模拟" : "未连接");
@@ -236,7 +298,8 @@ function applyTelemetry(sample) {
 
   if (state.source === "ble" && state.packetsSeen > 1) {
     const total = state.packetsSeen + state.packetsDropped;
-    setText(nodes.packetLoss, `${((state.packetsDropped / total) * 100).toFixed(2)}%`);
+    // 主动读快照会自然跳过生产序号，不能把这些间隔声称为空口丢包率。
+    setText(nodes.packetLoss, state.ble.spmTelemetry ? "--" : `${((state.packetsDropped / total) * 100).toFixed(2)}%`);
   }
 
   drawChart();
@@ -270,7 +333,7 @@ function simulateTelemetry() {
     batteryPercent,
     rawAdc: Math.round(100000 + torque * 520),
     channelCount: 2,
-    usedChannels: 2,
+    usedChannels: 3,
     flags: decodeFlags(FLAG_ADC_ONLINE | FLAG_CALIBRATED | FLAG_MOVING | FLAG_STORAGE_ONLINE),
   });
 
@@ -289,6 +352,8 @@ function setConnected(connected, source = connected ? "ble" : "idle") {
   setText(nodes.linkBadge, connected ? (source === "demo" ? "模拟" : "BLE") : "未连接");
   setClass(nodes.linkBadge, connected ? "quality-chip good" : "quality-chip warn");
   setText(nodes.ackState, connected ? "链路建立" : "等待连接");
+  setText(nodes.heroStatus, connected ? (source === "demo" ? "演示运行中" : "设备在线") : "等待设备");
+  updateControls();
 
   if (!connected) {
     state.lastCrank = null;
@@ -405,8 +470,22 @@ async function setupSpmTelemetry(server) {
   const telemetry = await service.getCharacteristic(SPM_TELEMETRY);
   const initialValue = await telemetry.readValue();
   applyTelemetry(parseSpmTelemetry(initialValue));
-  telemetry.addEventListener("characteristicvaluechanged", handleSpmTelemetry);
-  await telemetry.startNotifications();
+  /* 与固件的 READ 模式匹配；BLE 服务发现完成后再启动，避免并发 GATT 操作。 */
+  const link = state.ble;
+  link.startTelemetryPolling = () => {
+    link.stopTelemetryPolling = SpmBleReadLoop.start({
+      read: () => telemetry.readValue(),
+      onValue: (value) => {
+        if (state.ble === link && state.source === "ble") applyTelemetry(parseSpmTelemetry(value));
+      },
+      onError: () => {
+        if (state.ble !== link) return;
+        markEvent("诊断读取中断，请重新连接");
+        link.device?.gatt?.disconnect();
+        setConnected(false);
+      }
+    });
+  };
   state.ble.spmTelemetry = true;
 
   try {
@@ -443,6 +522,7 @@ async function connectBle() {
   if (!navigator.bluetooth) {
     markEvent("当前浏览器不支持 Web Bluetooth");
     setText(nodes.ackState, "浏览器不支持");
+    showToast("当前浏览器不支持 Web Bluetooth，请使用桌面版 Chrome 或 Edge");
     return;
   }
 
@@ -489,9 +569,11 @@ async function connectBle() {
   if (!linked) {
     throw new Error("未找到可订阅的功率或诊断服务");
   }
+  state.ble.startTelemetryPolling?.();
 }
 
 async function disconnectBle(updateUi = true) {
+  state.ble.stopTelemetryPolling?.();
   if (state.ble.device?.gatt?.connected) {
     state.ble.device.gatt.disconnect();
   }
@@ -510,7 +592,9 @@ async function disconnectBle(updateUi = true) {
   }
 }
 
-function onBleDisconnected() {
+function onBleDisconnected(event) {
+  if (event && event.target !== state.ble.device) return;
+  state.ble.stopTelemetryPolling?.();
   if (state.source === "ble") {
     setConnected(false);
     markEvent("BLE 链路已断开");
@@ -544,6 +628,7 @@ async function sendZeroCalibration() {
 }
 
 function startDemo() {
+  state.ble.stopTelemetryPolling?.();
   if (state.ble.device?.gatt?.connected) {
     state.ble.device.gatt.disconnect();
   }
@@ -551,34 +636,51 @@ function startDemo() {
   state.peakTorque = 0;
   setConnected(true, "demo");
   markEvent("已进入模拟数据模式");
+  showToast("演示数据已启动");
 }
 
 function togglePrecision() {
   state.precision = !state.precision;
   setText(nodes.precisionMode, state.precision ? "开启" : "关闭");
   setText(nodes.samplingBadge, state.precision ? "160 Hz 高精度采样" : "80 Hz 标准采样");
-  setText(nodes.togglePrecision.querySelector("span"), state.precision ? "关闭高精度" : "开启高精度");
+  setText(nodes.togglePrecision.querySelector("strong"), state.precision ? "关闭高精度采样" : "高精度采样");
   setText(nodes.ackState, state.precision ? "前端高精度显示" : "标准显示");
   markEvent(state.precision ? "已切换到高精度显示" : "已切换到标准显示");
+  showToast(state.precision ? "160 Hz 高精度视图已开启" : "已恢复标准采样视图");
 }
 
 function toggleMode() {
   state.engineeringMode = !state.engineeringMode;
   setText(nodes.modeBadge, state.engineeringMode ? "工程模式" : "专业模式");
-  setText(nodes.modeButton.querySelector("span"), state.engineeringMode ? "切换专业模式" : "切换工程模式");
-  setText(nodes.outputMode, state.engineeringMode ? "秒均输出" : "圈均输出");
+  setText(nodes.modeButton.querySelector("strong"), state.engineeringMode ? "返回专业模式" : "工程模式");
+  setText(nodes.outputMode, "待读取");
   setText(nodes.accessState, state.engineeringMode ? "工程" : "专业");
   markEvent(state.engineeringMode ? "已进入工程模式" : "已回到专业模式");
+  showToast(state.engineeringMode ? "工程诊断模式已开启" : "已返回专业模式");
+}
+
+function validateNumber(input, min, max) {
+  const value = Number(input.value.trim());
+  const valid = Number.isFinite(value) && value >= min && value <= max;
+  input.classList.toggle("is-invalid", !valid);
+  input.setAttribute("aria-invalid", String(!valid));
+  return valid ? value : null;
 }
 
 function bindEvents() {
   nodes.connectButton.addEventListener("click", async () => {
+    setBusy(true);
     try {
       await connectBle();
+      if (state.connected) showToast("设备连接成功");
     } catch (error) {
       setConnected(false);
       setText(nodes.ackState, "连接失败");
       markEvent(error.message || "连接失败");
+      showToast(error.message || "连接失败，请检查设备与蓝牙状态");
+    } finally {
+      setBusy(false);
+      updateControls();
     }
   });
 
@@ -592,25 +694,41 @@ function bindEvents() {
     } catch (error) {
       setText(nodes.ackState, "命令失败");
       markEvent(error.message || "零点命令失败");
+      showToast(error.message || "零点校准失败");
     }
   });
 
   nodes.sendSlope.addEventListener("click", () => {
+    const value = validateNumber(nodes.slopeInput, -50000, 50000);
+    if (value === null) {
+      showToast("请输入 -50000 至 50000 之间的有效斜率");
+      nodes.slopeInput.focus();
+      return;
+    }
     nodes.sendSlope.blur();
     setText(nodes.diagBadge, "未写入");
     setClass(nodes.diagBadge, "quality-chip warn");
     setText(nodes.ackState, "固件未开放");
     markEvent("斜率写入暂未开放，请使用出厂标定流程");
+    showToast("当前固件未开放斜率写入");
   });
 
   nodes.applyTrim.addEventListener("click", () => {
+    const value = validateNumber(nodes.trimInput, -10, 10);
+    if (value === null) {
+      showToast("请输入 -10 至 +10 之间的微调百分比");
+      nodes.trimInput.focus();
+      return;
+    }
     setText(nodes.ackState, "本地微调");
-    markEvent("功率微调已应用到当前前端会话");
+    markEvent(`功率微调 ${value > 0 ? "+" : ""}${value}% 已应用到当前会话`);
+    showToast("微调参数已应用到当前会话");
   });
 
   nodes.accelButton.addEventListener("click", () => {
     setText(nodes.ackState, "固件未开放");
     markEvent("加速度计校准命令暂未开放");
+    showToast("当前固件未开放姿态校准");
   });
 
   document.querySelectorAll(".tab").forEach((tab) => {
@@ -619,12 +737,28 @@ function bindEvents() {
       tab.classList.add("is-active");
     });
   });
+
+  const sections = [...document.querySelectorAll("#realtime, #device, #calibration, #diagnostics")];
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+    document.querySelectorAll(".tab").forEach((tab) => tab.classList.toggle("is-active", tab.hash === `#${visible.target.id}`));
+  }, { rootMargin: "-20% 0px -65%", threshold: [0.1, 0.4] });
+  sections.forEach((section) => observer.observe(section));
+
+  window.addEventListener("resize", drawChart, { passive: true });
 }
 
 function boot() {
+  // 这些按钮没有对应固件操作，禁止仅改页面文字冒充设备已生效。
+  [nodes.togglePrecision, nodes.applyTrim].forEach((button) => {
+    button.disabled = true;
+    button.title = "当前未实现设备控制";
+  });
   bindEvents();
   setConnected(false);
   markEvent("等待连接设备");
+  updateControls();
   drawChart();
   window.setInterval(simulateTelemetry, 600);
 

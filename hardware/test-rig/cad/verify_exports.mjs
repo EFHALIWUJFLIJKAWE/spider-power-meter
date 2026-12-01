@@ -1,0 +1,25 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const buffer = fs.readFileSync(path.join(root, 'exports/Spider_Torque_Rig.glb'));
+assert.equal(buffer.toString('ascii', 0, 4), 'glTF');
+assert.equal(buffer.readUInt32LE(4), 2);
+assert.equal(buffer.readUInt32LE(8), buffer.length);
+const size = buffer.readUInt32LE(12);
+const json = JSON.parse(buffer.subarray(20, 20 + size).toString('utf8'));
+const clips = json.animations.map(a => ({ name: a.name, channels: a.channels.length }));
+assert.deepEqual(clips.map(c => c.name).sort(), ['shaft_slow_motion', 'load_reaction_micro_motion', 'assembly_exploded'].sort());
+assert.ok(clips.every(c => c.channels > 0));
+const geom = JSON.parse(fs.readFileSync(path.join(root, 'geometry-verification.json'), 'utf8'));
+assert.ok(geom.poses.every(p => p.collisions.length === 0));
+assert.ok(geom.witnessMotionMmAt90Degrees > 100);
+assert.equal(geom.measuredEffectiveArmMm, 300);
+const step = fs.readFileSync(path.join(root, 'exports/Spider_Torque_Rig.step'), 'utf8');
+assert.ok(step.startsWith('ISO-10303-21;'));
+assert.ok(step.includes('MANIFOLD_SOLID_BREP'));
+const report = { date: '2026-11-07', glbBytes: buffer.length, meshes: json.meshes.length, animations: clips, crossGroupCollisionFreeDiscretePoses: geom.poses.length, stationaryMotorVerified: geom.stationaryMotorDeltaMm < 1e-6, nativeSolidWorksGenerated: false, nativeBlocker: 'SolidWorks license error -8,544,0', physicalValidation: false };
+fs.writeFileSync(path.join(root, 'delivery-verification.json'), JSON.stringify(report, null, 2));
+console.log(JSON.stringify(report, null, 2));

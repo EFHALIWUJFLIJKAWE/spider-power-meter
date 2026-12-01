@@ -4,7 +4,8 @@
 
 #define SPM_GRAVITY_MPS2 9.80665f
 #define SPM_CALIBRATION_MAGIC 0x53504D43u
-#define SPM_CALIBRATION_VERSION 2u
+/* v3 对应已修正的 AIN2-AIN3 通道。拒绝 v2 的旧零点/斜率，必须重新标定。 */
+#define SPM_CALIBRATION_VERSION 3u
 
 static uint8_t default_channel_count(void)
 {
@@ -145,13 +146,28 @@ spm_calibration_status_t spm_calibration_update_zero_channel(
     size_t count,
     spm_zero_quality_t *quality)
 {
+    return spm_calibration_update_zero_channel_at_temperature(
+        calibration, channel, samples, count,
+        calibration != 0 ? calibration->temperature_ref_c : NAN, quality);
+}
+
+spm_calibration_status_t spm_calibration_update_zero_channel_at_temperature(
+    spm_calibration_t *calibration,
+    uint8_t channel,
+    const int32_t *samples,
+    size_t count,
+    float capture_temperature_c,
+    spm_zero_quality_t *quality)
+{
     const spm_zero_quality_t local_quality = calculate_zero_quality(samples, count);
 
     if (quality != 0) {
         *quality = local_quality;
     }
 
-    if (calibration == 0 || samples == 0 || count == 0u) {
+    if (calibration == 0 || samples == 0 || count == 0u ||
+        !spm_calibration_is_sane(calibration) || !isfinite(capture_temperature_c) ||
+        capture_temperature_c < -40.0f || capture_temperature_c > 100.0f) {
         return SPM_CALIBRATION_INVALID_ARGUMENT;
     }
 
@@ -159,11 +175,22 @@ spm_calibration_status_t spm_calibration_update_zero_channel(
         return SPM_CALIBRATION_INVALID_CHANNEL;
     }
 
-    if (!zero_quality_is_stable(&local_quality)) {
+    if (!zero_quality_is_stable(&local_quality) ||
+        local_quality.min_sample <= SPM_ADC_RAW_MIN_COUNTS + SPM_ADC_SATURATION_MARGIN_COUNTS ||
+        local_quality.max_sample >= SPM_ADC_RAW_MAX_COUNTS - SPM_ADC_SATURATION_MARGIN_COUNTS) {
         return SPM_CALIBRATION_UNSTABLE_ZERO;
     }
 
-    calibration->zero_offset[channel] = (int32_t)lroundf(local_quality.mean);
+    /* raw(T) 的均值先还原到 Tref；否则下一帧会再次减去同一温漂项。 */
+    const double reference_zero = (double)local_quality.mean -
+        (double)calibration->zero_temp_coeff_count_per_c[channel] *
+        ((double)capture_temperature_c - (double)calibration->temperature_ref_c);
+    const double rounded_zero = round(reference_zero);
+    if (!isfinite(rounded_zero) || rounded_zero < SPM_ADC_RAW_MIN_COUNTS ||
+        rounded_zero > SPM_ADC_RAW_MAX_COUNTS) {
+        return SPM_CALIBRATION_INVALID_ARGUMENT;
+    }
+    calibration->zero_offset[channel] = (int32_t)rounded_zero;
     calibration->calibration_counter++;
     return SPM_CALIBRATION_OK;
 }
@@ -173,6 +200,19 @@ spm_calibration_status_t spm_calibration_update_zero_multi(
     const int32_t *interleaved_samples,
     size_t sample_count,
     size_t channel_count,
+    spm_zero_quality_t *qualities)
+{
+    return spm_calibration_update_zero_multi_at_temperature(
+        calibration, interleaved_samples, sample_count, channel_count,
+        calibration != 0 ? calibration->temperature_ref_c : NAN, qualities);
+}
+
+spm_calibration_status_t spm_calibration_update_zero_multi_at_temperature(
+    spm_calibration_t *calibration,
+    const int32_t *interleaved_samples,
+    size_t sample_count,
+    size_t channel_count,
+    float capture_temperature_c,
     spm_zero_quality_t *qualities)
 {
     int32_t channel_samples[SPM_ZERO_CALIBRATION_SAMPLES];
@@ -193,11 +233,12 @@ spm_calibration_status_t spm_calibration_update_zero_multi(
         }
 
         const spm_calibration_status_t status =
-            spm_calibration_update_zero_channel(
+            spm_calibration_update_zero_channel_at_temperature(
                 &draft,
                 channel,
                 channel_samples,
                 sample_count,
+                capture_temperature_c,
                 qualities == 0 ? 0 : &qualities[channel]);
 
         if (status != SPM_CALIBRATION_OK) {

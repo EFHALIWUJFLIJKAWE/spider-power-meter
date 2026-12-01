@@ -4,12 +4,13 @@
   ],
   "window": {
     "navigationBarTitleText": "Spider Power Meter",
-    "navigationBarBackgroundColor": "#f5f7fb",
+    "navigationBarBackgroundColor": "#f7f8fa",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#f5f7fb",
+    "backgroundColor": "#f7f8fa",
     "backgroundTextStyle": "dark"
   },
   "style": "v2",
+  "darkmode": true,
   "sitemapLocation": "sitemap.json",
   "permission": {
     "scope.bluetooth": {

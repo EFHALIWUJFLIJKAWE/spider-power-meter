@@ -1,47 +1,44 @@
 # Rev A 电路与 PCB 设计说明
 
-本文是当前 nRF52840 + ADS1220 + CR2450 路线的电路设计基线。它用于指导正式原理图和 PCB，不等于已经完成的生产设计。
+本文是当前 nRF52840 + ADS1220 + Type-C + 内置 1S LiPo 路线的电路设计基线。它用于指导正式原理图和 PCB，不等于已经完成的生产设计；充电细节同时见 `23_Type-C调试与充电设计.md`。
+
+2026-10-21 用户再次确认保留 Type-C + 锂电池。本轮 ADC 选用真实 ADS1220IPWR/PW0016A，运动芯片主线统一为 MPU6050 无磁铁方案；新的脚位映射与封装源不代表历史 EDA 工程已同步。详见 `hardware/review/20261021_PCB续作与ADC封装修正.md`。
 
 ## 1. 电气分块
 
 | 分块 | 主要器件 | 输入 | 输出 |
 |---|---|---|---|
-| 电源 | CR2450、FB1、去耦 | 电池 | VBAT、VBAT_A |
+| USB/充电 | Type-C、BQ24074、ESD | USB 5 V、内置 LiPo | VBUS_PROT、PACK_BAT、SYS_RAW |
+| 系统电源 | TPS7A02-3.0、FB1、去耦 | SYS_RAW | VDD_3V0、VBAT_A |
 | 桥路激励 | Q1、R1、R2 | VBAT_A、BRIDGE_EN | BRIDGE_EXC+ |
 | 应变桥 | SG1-SG8 | BRIDGE_EXC+、AGND | 两组 SIG+/- |
 | 模拟采集 | ADS1220、R6-R9、C1-C2 | 两组差分信号 | SPI raw count、DRDY |
-| 主控 | nRF52840-QIAA | ADC、传感器、霍尔、电池 | BLE、ANT+、控制 |
-| 运动 | LIS2DW12 | I2C、电源 | INT1、加速度数据 |
+| 主控 | nRF52840-QIAA | ADC、IMU、电池 | BLE、ANT+、控制 |
+| 运动/踏频 | MPU6050 | I2C、电源、规定外围 | 角速度/加速度、INT；外围和低功耗待复核 |
 | 温度 | TMP117 | I2C、电源 | 温度数据 |
-| 踏频 | DRV5032 + 磁铁 | 磁场 | 每圈边沿 |
+| 踏频 | MPU6050/6500 | 有符号角速度 | 积分圈事件与踏频 |
 | 射频 | pi 网络、PCB 天线、U.FL | nRF RF | 2.4 GHz |
 | 调试 | SWD 测试点 | 调试器 | 烧录、调试、量产测试 |
 
 ## 2. 电源树
 
 ```text
-CR2450 +
-  |
-  +---------------------------> VBAT -----------------> nRF52840 / I2C sensors
-  |                               |
-  |                               +-> R10 2.2M
-  |                                     |
-  |                                  BAT_SENSE -> C25 -> nRF SAADC
-  |                                     |
-  |                                  R11 680k
-  |                                     |
-  |                                    GND
-  |
-  +-> FB1 600R@100MHz -> VBAT_A -> C9 4.7uF -> ADS1220
-                                |
-                                +-> Q1 P-MOS -> BRIDGE_EXC+
+Type-C VBUS -> ESD/F1 -> VBUS_PROT -> BQ24074 IN
+                                  +-> nRF52840 VBUS
+Internal protected 1S LiPo -------> BQ24074 BAT/TS
+BQ24074 OUT -> SYS_RAW -> TPS7A02-3.0 -> VDD_3V0 -> nRF52840 / I2C sensors
+                                             |
+PACK_BAT -> R10/R11 -> BAT_SENSE -> SAADC    +-> FB1 -> VBAT_A -> ADS1220
+                                                                  |
+                                                                  +-> Q1 -> BRIDGE_EXC+
 ```
 
 设计要求：
 
-- VBAT 和 VBAT_A 不是两个独立地系统，L2 保持连续地。
+- `VBUS_PROT`、`PACK_BAT`、`SYS_RAW`、`VDD_3V0` 和 `VBAT_A` 是不同电源域，但共用连续 L2 GND；禁止用分割地破坏回流。
 - FB1 用于抑制数字/RF 高频噪声进入模拟电源，不允许形成无回流的分割地。
-- CR2450 内阻会随温度和剩余容量上升；桥路开通瞬间必须检查 VBAT_A 下陷。
+- BQ24074 和 TPS7A02 必须远离 TMP117、ADS1220 与桥路入口；充电热量不能污染温漂测量。
+- 插拔 USB、BLE 发射和桥路开通瞬间都必须检查 `SYS_RAW/VDD_3V0/VBAT_A` 下陷和恢复。
 - Q1 关闭时桥路不得通过 ADC 引脚、ESD 或参考引脚反向供电。
 - 高阻电池分压的 RC 时间常数需在 SAADC 采样前等待；量产时用两点电压标定换算。
 
@@ -100,7 +97,7 @@ ADS1220 REFP0 <---------- BRIDGE_EXC+ 实际节点
 ADS1220 REFN0 <---------- AGND
 ```
 
-这样 ADC 读数主要取决于桥路输出与激励的比例。CR2450 电压变化和 Q1 压降在一阶近似下会被抵消。若把参考改成内部固定电压，桥路激励变化会直接进入扭矩误差。
+这样 ADC 读数主要取决于桥路输出与激励的比例。3.0 V 电源变化和 Q1 压降在一阶近似下会被抵消。若把参考改成内部固定电压，桥路激励变化会直接进入扭矩误差。
 
 ### 4.3 数字接口
 
@@ -111,7 +108,9 @@ ADS1220 REFN0 <---------- AGND
 | DOUT | `SPM_PIN_ADC_MISO` | SPI 数据输出 |
 | CS | `SPM_PIN_ADC_CS` | 独立 GPIO |
 | DRDY | `SPM_PIN_ADC_DRDY` | 专用可中断 GPIO |
-| RESET（若使用） | `SPM_PIN_ADC_RESET` | 可选，需明确上拉/时序 |
+| CLK（PW pin 3） | GND | 内部振荡器模式；不是 SPI SCLK |
+
+ADS1220 没有独立的 RESET 或 START 引脚，复位/启动用 SPI 命令。不得照旧导出的 `ADC_RESET`、`ADC_START` 假网络接线。PW 的 SCLK=1、CS=2、CLK=3、DGND=4、AVSS=5、AIN3=6、AIN2=7、REFN0=8、REFP0=9、AIN1=10、AIN0=11、AVDD=12、DVDD=13、DRDY=14、DOUT=15、DIN=16；RVA 封装编号不同。
 
 当前固件配置流程：复位、写 4 个寄存器、完整读回比较、选择通道、START/SYNC、等待 DRDY、RDATA、24 位符号扩展。任一步失败都锁住本帧功率。
 
@@ -126,32 +125,31 @@ ADS1220 REFN0 <---------- AGND
 - SWDIO、SWDCLK、RESET 测试点。
 - RF 输出、匹配网络、参考地过孔和天线净空。
 - 未使用 GPIO、NFC 引脚和调试状态的明确处理。
+- nRF 专用 `D+ / D- / VBUS / DECUSB`，其中 `DECUSB` 紧贴 4.7 µF 有效电容；USB 数据脚不是 P0.24/P0.25。
 
 生产 GPIO 尚未冻结，`pla/include/spm_board_profile.h` 中真实引脚保持 `-1`。这是一项安全机制，不是遗漏。
 
 ## 6. I2C 传感器
 
 ```text
-VBAT -- R3 4.7k -- I2C_SCL --+-- LIS2DW12 SCL
+VDD_3V0 -- R3 4.7k -- I2C_SCL --+-- MPU6050 SCL
                              +-- TMP117 SCL
 
-VBAT -- R4 4.7k -- I2C_SDA --+-- LIS2DW12 SDA
+VDD_3V0 -- R4 4.7k -- I2C_SDA --+-- MPU6050 SDA
                              +-- TMP117 SDA
 ```
 
-- LIS2DW12 INT1 接可唤醒中断 GPIO。
+- MPU6050 INT 预留可唤醒中断 GPIO。MPU6050 不是 LIS2DW12 的同封装替换；其 REGOUT/CPOUT/VLOGIC 规定外围、保留脚和上电顺序必须另按官方图复核。
 - TMP117 放在 ADC/桥路接线区附近，但避开 nRF、DC/DC、电池和 RF 热源。
 - I2C 地址选择脚必须在原理图上明确，避免冲突。
 - 传感器去耦距离电源脚不超过约 2 mm。
 - 当前固件只预留接口，真实驱动与功耗模式仍待实现。
 
-## 7. 霍尔踏频
+## 7. IMU 踏频
 
-- U5 使用低功耗 DRV5032 系列，磁铁固定在车架或五通静止侧。
-- 每圈只产生一个有效边沿。
-- 若器件为开漏输出，R5 100 kOhm 上拉；推挽版本则 R5 DNI。
-- 磁铁方向、气隙、温度和高速转动必须实测。
-- GPIO 需支持中断与低功耗唤醒。
+- 仅使用 MPU6050/6500 陀螺仪的有符号角速度积分生成圈事件。
+- 必须验证安装轴、静止零偏、往复振动抑制和动态踏频。
+- 当前验证接线见 platformio.ini；量产 IMU 接口及低功耗唤醒仍需硬件验证。
 
 ## 8. 射频网络
 
@@ -165,7 +163,7 @@ nRF RF -- C_RF1(shunt) -- L_RF(series) -- C_RF2(shunt) -- PCB antenna
 
 - RF 线短、直、同层、连续参考地。
 - RF 两侧布地过孔围栏，但天线辐射区按参考设计禁铜。
-- 环形金属盘爪、电池、螺钉、灌封和外壳都会改变匹配，VNA 必须在最终装配状态测。
+- 环形金属盘爪、内置电池、Type-C 外壳、螺钉、灌封和外壳都会改变匹配，VNA 必须在最终装配状态测。
 - U.FL 仅调试，可在量产设 DNI；焊盘保留。
 
 ## 9. PCB 叠层与布局
@@ -176,7 +174,7 @@ nRF RF -- C_RF1(shunt) -- L_RF(series) -- C_RF2(shunt) -- PCB antenna
 |---|---|
 | L1 | 器件、短模拟信号、RF、关键高速信号 |
 | L2 | 完整连续 GND |
-| L3 | VBAT/VBAT_A 与低速电源分配 |
+| L3 | VBUS_PROT/PACK_BAT/SYS_RAW/VDD_3V0/VBAT_A 电源分配 |
 | L4 | 低速数字、测试与辅助信号 |
 
 布局顺序：
@@ -184,7 +182,7 @@ nRF RF -- C_RF1(shunt) -- L_RF(series) -- C_RF2(shunt) -- PCB antenna
 1. 固定盘爪机械孔、PCB 外形、电池仓、螺钉和天线禁布区。
 2. 放置 nRF、晶振、DC/DC、RF 匹配和天线。
 3. 放置 J1、ESD、ADC、输入 RC 和 Q1，形成模拟安静区。
-4. 放置 TMP117、LIS2DW12、DRV5032 接口、电池检测和测试点。
+4. 放置 TMP117、IMU 接口、电池检测和测试点。
 5. 先布差分输入和 RF，再布时钟/SPI/I2C，最后铺电源与地。
 6. 做回流审查、串扰审查、阻抗审查、ERC/DRC 与制造审查。
 
@@ -192,22 +190,22 @@ nRF RF -- C_RF1(shunt) -- L_RF(series) -- C_RF2(shunt) -- PCB antenna
 
 至少保留：
 
-- `VBAT`、`VBAT_A`、`GND`。
+- `VBUS_PROT`、`PACK_BAT`、`SYS_RAW`、`VDD_3V0`、`VBAT_A`、`GND`。
 - `BRIDGE_EN`、`BRIDGE_EXC+`。
 - `BR1_SIG_P/N`、`BR2_SIG_P/N`。
 - `ADC_CS`、`ADC_SCK`、`ADC_DIN`、`ADC_DOUT`、`ADC_DRDY`。
-- `I2C_SCL/SDA`、`IMU_INT1`、`HALL_OUT`、`BAT_SENSE`。
+- `I2C_SCL/SDA`、`IMU_INT1`、`BAT_SENSE`。
 - `SWDIO/SWDCLK/RESET`。
 - RF U.FL 或可探测匹配节点。
 
 ## 11. 首板上电流程
 
 1. 目检、阻值检查和电源对地短路检查。
-2. 限流电源 3.0 V 上电，不装应变片，检查 VBAT/VBAT_A 和 nRF 电流。
+2. 不装电池和应变片，限流 USB 5 V 上电，检查 `VBUS_PROT/SYS_RAW/VDD_3V0/VBAT_A` 和 nRF 电流。
 3. 通过 SWD 识别芯片，验证 32 MHz/32.768 kHz 和 BLE 广播。
 4. 读写 ADS1220 寄存器，确认 SPI mode、DRDY 和符号扩展。
 5. 接精密电阻桥模拟器，测 Q1、桥路上升时间、纹波和两通道噪声。
-6. 验证 TMP117、LIS2DW12、DRV5032 和 BAT_SENSE。
+6. 验证 TMP117、IMU 和 BAT_SENSE。
 7. 做天线回波损耗、发射功率、连接距离与金属装配影响测试。
 8. 最后接真实应变片，做零点、挂重、侧向载荷、温箱和 SRM 对标。
 
@@ -220,11 +218,11 @@ nRF RF -- C_RF1(shunt) -- L_RF(series) -- C_RF2(shunt) -- PCB antenna
 - nRF52832-QFAA。
 - ADS1220IPW。
 - LIS2DH12TR。
-- MCP73831 充电器。
+- MCP73831 充电器（当前主线已改为 BQ24074，不能复用该电源页）。
 - TPS7A02-3.3。
 - 1S LiPo、充电接口和旧电源网络。
 
-这与当前 Rev A 不一致，禁止作为生产文件。
+虽然旧工程同样出现 LiPo/TPS7A02，但 MCU、充电器、USB、电源路径和传感器均与当前 Rev A 不一致，禁止作为生产文件。
 
 ### 12.2 新路线过程截图
 
@@ -250,4 +248,3 @@ nRF RF -- C_RF1(shunt) -- L_RF(series) -- C_RF2(shunt) -- PCB antenna
 - 天线净空、50 Ohm 计算与 RF 调试方案。
 - 应变片贴片图、柔板图、胶和防潮工艺卡。
 - 硬件版本、固件版本和生产测试程序对应关系。
-

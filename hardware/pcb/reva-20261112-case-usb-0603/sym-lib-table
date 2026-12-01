@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "Spider") (type "KiCad") (uri "${KIPRJMOD}/Spider.kicad_sym") (options "") (descr "RevA pin/net review symbols")))

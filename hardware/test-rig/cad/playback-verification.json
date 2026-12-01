@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-07",
+  "model": "torque_calibration_rig",
+  "clip": "shaft_slow_motion",
+  "testedInBrowser": true,
+  "beforeSeconds": 0.85,
+  "duringSeconds": 1.67,
+  "pauseControlVisibleWhilePlaying": true,
+  "geometryRotationMeasuredSeparately": true,
+  "nativeSolidWorksPlaybackTested": false,
+  "nativeBlocker": "License error -8,544,0"
+}

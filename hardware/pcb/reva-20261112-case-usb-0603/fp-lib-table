@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "SPM") (type "KiCad") (uri "${KIPRJMOD}/SPM.pretty") (options "") (descr "RevA project footprints")))

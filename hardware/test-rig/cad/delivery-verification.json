@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-07",
+  "glbBytes": 1009716,
+  "meshes": 92,
+  "animations": [
+    {
+      "name": "load_reaction_micro_motion",
+      "channels": 146
+    },
+    {
+      "name": "shaft_slow_motion",
+      "channels": 100
+    },
+    {
+      "name": "assembly_exploded",
+      "channels": 73
+    }
+  ],
+  "crossGroupCollisionFreeDiscretePoses": 10,
+  "stationaryMotorVerified": true,
+  "nativeSolidWorksGenerated": false,
+  "nativeBlocker": "SolidWorks license error -8,544,0",
+  "physicalValidation": false
+}

@@ -13,6 +13,8 @@ $required = @(
     "pla/platformio.ini",
     "pla/include/spm_board_profile.h",
     "pla/src/main.cpp",
+    "pla/src/power_meter/signal_pipeline.h",
+    "pla/src/power_meter/signal_pipeline.c",
     "pla/test/test_power_meter_core.c",
     "firmware/CMakeLists.txt",
     "firmware/platformio.ini",
@@ -20,6 +22,8 @@ $required = @(
     "firmware/drivers/board_pins.h",
     "firmware/power_meter/calibration.h",
     "firmware/power_meter/torque_calc.h",
+    "firmware/power_meter/signal_pipeline.h",
+    "firmware/power_meter/signal_pipeline.c",
     "firmware/power_meter/factory_calibration.h",
     "firmware/storage/settings_storage.h",
     "firmware/wireless/ble_cps.h",
@@ -108,7 +112,6 @@ Get-Content -LiteralPath (Join-Path $root "project_context.json") -Raw -Encoding
     ConvertFrom-Json | Out-Null
 
 $mirrorPairs = @(
-    @("pla/src/main.cpp", "firmware/platformio/src/main.cpp"),
     @("pla/include/spm_board_profile.h", "firmware/platformio/src/spm_board_profile.h"),
     @("pla/test/test_power_meter_core.c", "firmware/tests/test_power_meter_core.c")
 )

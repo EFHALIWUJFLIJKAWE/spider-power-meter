@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-07-29",
+  "updated_at": "2026-08-02",
   "project": {
     "name": "Spider Power Meter",
     "name_zh": "盘爪式自行车功率计",
@@ -20,7 +20,7 @@
     "hardware_networks": "hardware/interfaces/RevA_Net_Mapping.csv"
   },
   "hardware": {
-    "revision": "Rev A design baseline",
+    "revision": "Rev A USB-C LiPo design baseline",
     "status": "BOM 与网络规则已建立；当前没有可直接下单的冻结原理图、Gerber、坐标文件或 DRC 放行记录",
     "mcu": "nRF52840-QIAA-R",
     "adc": "ADS1220IRTER",
@@ -28,7 +28,9 @@
     "motion_sensor": "LIS2DW12TR",
     "temperature_sensor": "TMP117MAIDR",
     "cadence_sensor": "DRV5032FADBZR + 磁铁",
-    "battery": "CR2450 一次锂锰纽扣电池",
+    "battery": "内置带保护 1S LiPo 300-500 mAh + 10 kOhm NTC",
+    "charging": "USB 2.0 Type-C + BQ24074 power-path，默认 100 mA，固件授权后可切换 500 mA",
+    "system_power": "TPS7A02-3.0 输出 VDD_3V0；PACK_BAT 不直接给测量电路供电",
     "pcb": "4 层环形板基线，外径 86 mm、内径 54 mm 仅为当前布局草案，机械尺寸仍需结构确认",
     "eda_audit": "eda-audit 中的 epru 是 nRF52832 + 锂电充电旧验证版，只能审计，禁止直接生产"
   },

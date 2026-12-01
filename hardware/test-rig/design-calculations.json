@@ -1,0 +1,32 @@
+{
+  "budgetTarget": 990,
+  "pricesConfirmed": false,
+  "physicalValidation": false,
+  "rpmScope": "approximately 90-100 rpm single-speed",
+  "points": [
+    {
+      "rpm": 95,
+      "power": 1000,
+      "torque": 100.5189114264602,
+      "forceN": 335.0630380882007,
+      "forceKgf": 34.166921230817934
+    },
+    {
+      "rpm": 95,
+      "power": 1100,
+      "torque": 110.57080256910622,
+      "forceN": 368.56934189702076,
+      "forceKgf": 37.58361335389973
+    }
+  ],
+  "referenceFullScaleNm": 147.09975,
+  "sensorOnlyCombinedErrorExampleNm": 0.033832942500000004,
+  "heatPerHourAt1000W_J": 3600000,
+  "noCoolingSteelRise_4kg_10min_K": 326.0869565217391,
+  "idealAirHeatTransport_180m3h_20K_W": 1206,
+  "warnings": [
+    "Target budget is conditional, not a quote",
+    "Air heat capacity is not validated brake cooling",
+    "No system accuracy claim"
+  ]
+}

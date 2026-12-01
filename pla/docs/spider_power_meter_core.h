@@ -29,15 +29,12 @@
     ]
   },
   "firmware_modules": [
-    "strain_adc",
     "filters",
     "calibration",
     "cadence_calc",
     "power_calc",
     "ble_cps",
     "ant_bpwr",
-    "accel",
-    "battery",
     "settings_storage"
   ]
 }

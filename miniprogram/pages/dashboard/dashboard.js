@@ -2,16 +2,19 @@ const { createInitialTelemetry, nextTelemetry } = require("../../utils/telemetry
 const { DEFAULT_DEVICE_NAME, createBleManager } = require("../../utils/ble");
 const { CONTROL, RESULT, floatBytes, int32Bytes, uint16Bytes } = require("../../utils/protocol");
 const { compareSeries, parseCsv } = require("../../utils/comparison");
+const { initialExperience, experienceMethods } = require("../../utils/experience");
 
 const HISTORY_SIZE = 42;
 const CONTROL_TIMEOUT_MS = 12000;
+const { buildRuntimeRows } = require("../../utils/runtime_diagnostics");
 const CHANNEL_TONES = ["orange", "teal", "green", "red"];
 
 const tabs = [
-  { key: "realtime", label: "实时", icon: "◉" },
-  { key: "device", label: "设备", icon: "◌" },
-  { key: "calibration", label: "标定", icon: "≋" },
-  { key: "diagnostics", label: "诊断", icon: "◈" }
+  { key: "realtime", label: "仪表", icon: "activity" },
+  { key: "device", label: "设备", icon: "bluetooth" },
+  { key: "records", label: "记录", icon: "history" },
+  { key: "diagnostics", label: "诊断", icon: "stethoscope" },
+  { key: "settings", label: "设置", icon: "sliders" }
 ];
 
 function average(values) {
@@ -20,6 +23,32 @@ function average(values) {
 
 function format(value, digits = 2, fallback = "--") {
   return Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : fallback;
+}
+
+function axisName(axis) {
+  return ["X", "Y", "Z"][axis] || "--";
+}
+
+function assessCadence(sensor, cadence, flags) {
+  if (!sensor?.online) return { text: "传感器离线", tone: "warn-badge" };
+  if (!sensor.calibrated) return { text: "静止校准中", tone: "warn-badge" };
+  if (!sensor.sampleFresh) return { text: "采样超时", tone: "danger-badge" };
+  if (!sensor.rotationAxisLearned) return { text: "旋转轴学习中 · 请稳定转动", tone: "warn-badge" };
+  if (sensor.shock || flags?.shockRejected) return { text: "冲击抑制中", tone: "danger-badge" };
+  if (!sensor.moving && cadence <= 0) return { text: "已就绪 · 静止", tone: "neutral-badge" };
+  if (sensor.lowConfidence || flags?.cadenceLowConfidence) return { text: "低置信度", tone: "warn-badge" };
+  if (sensor.moving && cadence > 0) return { text: "稳定跟踪", tone: "good-badge" };
+  return { text: "等待稳定转动", tone: "warn-badge" };
+}
+
+function buildAxisBars(sensor) {
+  const gyro = sensor?.gyroDps || {};
+  return ["x", "y", "z"].map((key, axis) => ({
+    axis: key.toUpperCase(),
+    value: format(gyro[key], 1),
+    percent: Math.min(100, Math.max(2, Math.abs(Number(gyro[key]) || 0) / 7.2)),
+    active: sensor?.activeAxis === axis
+  }));
 }
 
 function friendlyResult(result) {
@@ -38,6 +67,7 @@ function friendlyResult(result) {
 
 Page({
   data: {
+    ...initialExperience,
     tabs,
     currentTab: "realtime",
     connected: false,
@@ -64,6 +94,10 @@ Page({
     monitorRows: [],
     deviceRows: [],
     diagnosticRows: [],
+    sensorRows: [],
+    runtimeDiagnostics: null,
+    runtimeRows: [],
+    axisBars: buildAxisBars(null),
     channels: [],
     calibration: {
       sessionActive: false,
@@ -104,18 +138,28 @@ Page({
       onSpiderCps: (sample) => this.onSpiderCps(sample),
       onReferenceSample: (sample) => this.onReferenceSample(sample)
     });
+    this.initializeExperience();
     this.refreshRows();
   },
 
   onReady() {
     this.drawPowerChart();
+    this.drawCadenceChart();
+    this.drawPhaseChart();
+  },
+
+  onHide() {
+    // 微信切后台后 BLE/定时器可能被暂停，显式暂停记录，不把后台缺口算成有效测量。
+    try { this.recorder?.pause(); this.refreshExperience(); } catch (error) { wx.showToast({ title: error.message, icon: "none" }); }
+    clearInterval(this.powerMotionTimer);
   },
 
   onUnload() {
+    this.disposeExperience();
     this.allowReconnect = false;
     if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
     this.stopDemoTimer();
-    this.pendingControls.forEach((pending) => clearTimeout(pending.timer));
+    this.pendingControls.forEach((pending) => { clearTimeout(pending.timer); pending.reject(new Error("页面已关闭")); });
     this.pendingControls.clear();
     if (this.manager) {
       this.manager.disconnect("all");
@@ -125,8 +169,15 @@ Page({
 
   switchTab(event) {
     const key = event.currentTarget.dataset.key;
-    this.setData({ currentTab: key }, () => {
-      if (key === "realtime") this.drawPowerChart();
+    if (![...tabs.map((tab) => tab.key), "calibration"].includes(key)) return;
+    this.feedback();
+    this.setData({ currentTab: key, navIndex: key === "calibration" ? 1 : tabs.findIndex((tab) => tab.key === key), viewTitle: tabs.find((tab) => tab.key === key)?.label || "工程标定" }, () => {
+      wx.pageScrollTo?.({ scrollTop: 0, duration: this.data.preferences.reduceMotion ? 0 : 180 });
+      if (key === "realtime") {
+        this.drawPowerChart();
+        this.drawCadenceChart();
+        this.drawPhaseChart();
+      }
     });
   },
 
@@ -148,11 +199,18 @@ Page({
       ? `${event.kind === "reference" ? "参考设备" : "Spider"} 已连接`
       : event.status === "connecting" ? "正在连接…" : "连接已断开";
     const patch = { connectionState: stateText, statusMessage: event.detail || stateText };
+    if (event.kind !== "reference" && event.status !== "connected") patch.runtimeDiagnostics = null;
     if (event.kind === "spider" && event.status === "lost") {
       patch.connected = false;
+      this.invalidateLiveData("设备连接已断开");
+      patch["telemetry.sensor.sampleFresh"] = false;
       if (this.allowReconnect) this.scheduleReconnect();
     }
-    if (event.kind === "reference" && event.status === "lost") patch.referenceConnected = false;
+    if (event.kind === "reference" && event.status === "lost") {
+      patch.referenceConnected = false;
+      patch["reference.power"] = "--";
+      patch["reference.cadence"] = "--";
+    }
     if (event.kind === "spider" && event.status === "connected" && this.data.source === "ble") {
       patch.connected = true;
       this.reconnectAttempts = 0;
@@ -175,20 +233,22 @@ Page({
   },
 
   async scanDevice() {
+    if (this.data.scanning) return;
+    this.setData({ scanning: true, scanKind: "spider", scanResults: [] });
+    this.openSheet("devices");
     const result = await this.manager.scan(this.data.deviceSearch);
+    this.setData({ scanning: false });
     if (!result.ok) {
       this.setData({ statusMessage: result.reason || "搜索失败" });
       wx.showToast({ title: "搜索失败", icon: "none" });
       return;
     }
-    const device = result.devices[0];
     this.discoveredDevices = result.devices;
     this.setData({
       discoveredCount: result.devices.length,
-      statusMessage: device ? `已选择 ${device.name || device.localName || device.deviceId}` : "未发现匹配设备",
-      device: device ? { ...this.data.device, name: device.name || device.localName || DEFAULT_DEVICE_NAME, id: device.deviceId } : this.data.device
+      scanResults: result.devices.map((d) => ({ ...d, displayName: d.name || d.localName || "未命名设备", rssi: Number.isFinite(d.RSSI) ? `${d.RSSI} dBm` : "--" })),
+      statusMessage: result.devices.length ? `发现 ${result.devices.length} 台设备，请选择` : "未发现匹配设备"
     }, () => this.refreshRows());
-    wx.showToast({ title: device ? `发现 ${result.devices.length} 台` : "未发现设备", icon: "none" });
   },
 
   async connectDevice() {
@@ -199,15 +259,23 @@ Page({
       return;
     }
     try {
+      if (this.recorder?.active?.state === "recording") this.recorder.pause();
+      this.capabilities = null;
+      this.lastPowerAt = 0;
+      this.lastSensorAt = 0;
+      this.invalidateLiveData("正在连接设备");
+      this.setData({ channels: [], "device.battery": "--", "device.firmware": "等待能力上报" });
       const link = await this.manager.connectSpider(selected);
-      this.allowReconnect = true;
+      this.allowReconnect = this.data.preferences.reconnect;
       this.stopDemoTimer();
       this.setData({
         connected: true,
         source: "ble",
         device: { ...this.data.device, name: link.name, id: link.deviceId },
-        statusMessage: "已订阅 Spider 标准功率和诊断流"
+        statusMessage: "已订阅 Spider 标准功率和诊断流",
+        connectionState: "已连接"
       }, () => this.refreshRows());
+      this.refreshExperience();
     } catch (error) {
       this.setData({ connected: false, source: "idle", statusMessage: error.message }, () => this.refreshRows());
       wx.showToast({ title: "连接失败", icon: "none" });
@@ -215,45 +283,45 @@ Page({
   },
 
   async connectReference() {
+    if (this.data.scanning) return;
+    this.setData({ scanKind: "reference", scanning: true, scanResults: [] });
+    this.openSheet("devices");
     const result = await this.manager.scan("");
-    const candidate = (result.devices || []).find((device) => {
-      const name = `${device.name || ""} ${device.localName || ""}`.toLowerCase();
-      return device.deviceId !== this.data.device.id && (name.includes("srm") || name.includes("power"));
-    });
-    if (!candidate) {
-      wx.showToast({ title: "未发现 SRM / 参考功率计", icon: "none" });
-      return;
-    }
-    try {
-      const link = await this.manager.connectReference(candidate);
-      this.setData({
-        referenceConnected: true,
-        reference: { ...this.data.reference, name: link.name },
-        statusMessage: "SRM / 参考功率计 CPS 已订阅"
-      }, () => this.refreshRows());
-    } catch (error) {
-      this.setData({ referenceConnected: false, statusMessage: error.message }, () => this.refreshRows());
-      wx.showToast({ title: "参考设备连接失败", icon: "none" });
-    }
+    this.discoveredDevices = (result.devices || []).filter((device) => device.deviceId !== this.data.device.id);
+    this.setData({ scanning: false, scanResults: this.discoveredDevices.map((d) => ({ ...d,
+      displayName: d.name || d.localName || "未命名设备", rssi: Number.isFinite(d.RSSI) ? `${d.RSSI} dBm` : "--" })),
+      statusMessage: result.ok ? "请选择标准 CPS 参考功率计" : result.reason });
   },
 
   async disconnectDevice() {
     this.allowReconnect = false;
     if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
     this.stopDemoTimer();
+    this.invalidateLiveData("未连接");
+    try { this.recorder?.pause(); } catch (error) { wx.showToast({ title: error.message, icon: "none" }); }
     await this.manager.disconnect("all");
     this.setData({
       connected: false,
       referenceConnected: false,
       source: "idle",
       connectionState: "未连接",
-      statusMessage: "已断开所有 BLE 连接"
+      statusMessage: "已断开所有 BLE 连接",
+      "telemetry.sensor.sampleFresh": false,
+      "reference.power": "--", "reference.cadence": "--"
     }, () => this.refreshRows());
   },
 
-  startDemo() {
+  async startDemo() {
+    if (this.data.zeroBusy || this.pendingControls.size || this.data.calibration.sessionActive) {
+      wx.showToast({ title: "请先结束校准操作", icon: "none" }); return;
+    }
     this.allowReconnect = false;
-    this.manager.disconnect("all");
+    clearTimeout(this.reconnectTimer); this.reconnectTimer = null;
+    try { this.recorder?.pause(); } catch (error) { wx.showToast({ title: error.message, icon: "none" }); return; }
+    await this.manager.disconnect("all");
+    this.capabilities = null;
+    this.setData({ telemetry: createInitialTelemetry() });
+    this.invalidateLiveData("演示数据");
     this.setData({
       connected: true,
       referenceConnected: false,
@@ -270,7 +338,7 @@ Page({
     this.stopDemoTimer();
     this.demoTimer = setInterval(() => {
       const telemetry = nextTelemetry(this.data.telemetry, true, false);
-      this.applyTelemetry({ ...telemetry, flags: { calibrated: true, adcOnline: false } }, false);
+      this.applyTelemetry({ ...telemetry, flags: { calibrated: true, adcOnline: false, temperatureOnline: true, measurementInvalid: false } }, false);
     }, 600);
   },
 
@@ -282,6 +350,20 @@ Page({
   },
 
   onSpiderMessage(message) {
+    if (message.kind === "runtime") {
+      const patch = { runtimeDiagnostics: { ...message, receivedAt: Date.now() } };
+      if (!message.batterySocValidated || !message.batteryReadingValid) patch["device.battery"] = "--";
+      this.setData(patch, () => this.refreshRows());
+      return;
+    }
+    if (message.kind === "metadata") {
+      this.setData({ device: { ...this.data.device, ...message.fields } }, () => this.refreshRows());
+      return;
+    }
+    if (message.kind === "cadenceSensor") {
+      this.applyTelemetry(message, true);
+      return;
+    }
     if (message.kind === "capabilities") {
       this.capabilities = message;
       this.setData({
@@ -299,6 +381,7 @@ Page({
       return;
     }
     if (message.kind === "channel") {
+      this.rawChannels[message.channel] = message;
       const channels = [...this.data.channels];
       const name = `桥路 ${String.fromCharCode(65 + message.channel)}`;
       channels[message.channel] = {
@@ -343,12 +426,13 @@ Page({
 
   onReferenceSample(sample) {
     const time = Date.now();
+    this.lastReferenceAt = time;
     const reference = {
       ...this.data.reference,
       power: Math.round(sample.power),
       cadence: Number.isFinite(sample.cadence) ? format(sample.cadence, 1) : this.data.reference.cadence
     };
-    const liveDelta = Number.isFinite(this.data.telemetry.power) && Number.isFinite(sample.power)
+    const liveDelta = this.data.telemetry.powerDisplay !== "--" && Number.isFinite(this.data.telemetry.power) && Number.isFinite(sample.power)
       ? `${format(this.data.telemetry.power - sample.power, 0)} W` : "--";
     if (this.data.comparison.recording) this.sessionLog.reference.push({ time, power: sample.power, cadence: sample.cadence });
     this.setData({ reference, "comparison.liveDelta": liveDelta }, () => this.refreshRows());
@@ -356,12 +440,17 @@ Page({
 
   applyTelemetry(message, shouldLog) {
     const previous = this.data.telemetry;
-    const flags = message.flags || previous.flags || {};
+    const flags = { ...previous.flags, ...message.flags };
     const measurementInvalid = Boolean(flags.measurementInvalid);
     const hasFreshValidPower = !measurementInvalid && Number.isFinite(message.power);
     const power = hasFreshValidPower ? message.power : previous.power;
     const cadence = Number.isFinite(message.cadence) ? message.cadence : previous.cadence;
     const torque = Number.isFinite(message.torque) ? message.torque : previous.torque;
+    const sensor = message.sensor
+      ? { ...previous.sensor, ...message.sensor, gyroDps: { ...previous.sensor.gyroDps, ...message.sensor.gyroDps } }
+      : { ...previous.sensor, moving: Boolean(flags.moving), lowConfidence: Boolean(flags.cadenceLowConfidence) };
+    sensor.axisLabel = axisName(sensor.activeAxis);
+    const cadenceAssessment = assessCadence(sensor, cadence, flags);
     const history = hasFreshValidPower
       ? [...(previous.history || []).slice(-(HISTORY_SIZE - 1)), Math.max(0, power)]
       : previous.history || [];
@@ -369,13 +458,17 @@ Page({
       ...previous,
       tick: previous.tick + 1,
       power: Math.round(power),
-      powerDisplay: measurementInvalid ? "--" : Math.round(power),
+      powerDisplay: measurementInvalid ? "--" : hasFreshValidPower ? Math.round(power) : previous.powerDisplay,
       powerAvg3s: Math.round(average(history.slice(-12))),
       cadence: Number(cadence.toFixed ? cadence.toFixed(1) : cadence),
       cadenceEventMs: cadence > 0 ? Math.round(60000 / cadence) : "--",
+      cadenceHistory: [...(previous.cadenceHistory || []).slice(-(HISTORY_SIZE - 1)), cadence],
+      cadenceQuality: cadenceAssessment.text,
+      cadenceTone: cadenceAssessment.tone,
       torque: Number(torque.toFixed ? torque.toFixed(2) : torque),
       torquePeak: Number(Math.max(Number(previous.torquePeak) * 0.996 || 0, Math.abs(torque)).toFixed(2)),
       temperature: Number.isFinite(message.temperature) ? message.temperature : previous.temperature,
+      batteryVoltage: Number.isFinite(message.batteryVoltage) ? message.batteryVoltage : previous.batteryVoltage,
       rawAdc: Number.isFinite(message.rawAdc) ? message.rawAdc : previous.rawAdc,
       filteredAdc: Number.isFinite(message.filteredAdc) ? message.filteredAdc : previous.filteredAdc,
       zeroSigma: flags.zeroCapture ? "正在采集" : previous.zeroSigma,
@@ -386,6 +479,7 @@ Page({
       tempDrift: flags.temperatureOnline ? `${format(message.temperature, 1)} °C` : "温度传感器未接入",
       measurementState: measurementInvalid ? "无效：不记录为 0 W" : "有效",
       flags,
+      sensor,
       history
     };
     if (shouldLog && hasFreshValidPower && this.data.comparison.recording) {
@@ -393,12 +487,17 @@ Page({
     }
     this.setData({ telemetry }, () => {
       this.refreshRows();
-      if (this.data.currentTab === "realtime") this.drawPowerChart();
+      if (this.data.currentTab === "realtime") {
+        this.drawPowerChart();
+        this.drawCadenceChart();
+      }
     });
+    this.consumeExperience(message, hasFreshValidPower);
   },
 
   async requestControl(opcode, args = [], timeout = CONTROL_TIMEOUT_MS) {
-    if (this.data.source !== "ble") throw new Error("请先连接真实 Spider 设备");
+    if (this.data.source !== "ble" || !this.data.connected) throw new Error("请先连接真实 Spider 设备");
+    if (this.data.zeroBusy || this.pendingControls.size) throw new Error("正在执行校准操作，请等待设备确认");
     return new Promise((resolve, reject) => {
       let registeredSequence = null;
       this.manager.sendControl(opcode, args, (sequence) => {
@@ -421,6 +520,7 @@ Page({
 
   async ensureCandidate() {
     if (this.data.calibration.sessionActive) return;
+    if (this.recorder?.active?.state === "recording") this.recorder.pause();
     await this.requestControl(CONTROL.BEGIN_CANDIDATE);
     this.setData({
       "calibration.zeroReady": false,
@@ -444,7 +544,11 @@ Page({
       await this.ensureCandidate();
       const { channel, zero, scale, weight, zeroTemp, gainTemp, temperatureRef } = this.data.candidate;
       const index = Number(channel);
-      if (!Number.isInteger(index) || index < 0) throw new Error("通道必须是从 0 开始的整数");
+      if (!Number.isInteger(index) || index < 0 || index >= (this.capabilities?.channelCount || 4)) throw new Error("通道编号超出设备范围");
+      for (const value of [zero, scale, weight, zeroTemp, gainTemp, temperatureRef]) {
+        if (value !== "" && !Number.isFinite(Number(value))) throw new Error("参数必须是有限数值");
+      }
+      if (zero !== "" && (!Number.isInteger(Number(zero)) || Number(zero) < -2147483648 || Number(zero) > 2147483647)) throw new Error("零点必须是有符号 32 位整数");
       if (zero !== "") await this.requestControl(CONTROL.SET_ZERO, [index, ...int32Bytes(zero)]);
       if (scale !== "") await this.requestControl(CONTROL.SET_SCALE, [index, ...floatBytes(scale)]);
       if (weight !== "") await this.requestControl(CONTROL.SET_WEIGHT, [index, ...floatBytes(weight)]);
@@ -487,7 +591,7 @@ Page({
   },
 
   startComparison() {
-    if (!this.data.connected || !this.data.referenceConnected) {
+    if (this.data.source !== "ble" || !this.data.connected || !this.data.referenceConnected) {
       wx.showToast({ title: "请先同时连接 Spider 和 SRM / 参考功率计", icon: "none" });
       return;
     }
@@ -583,15 +687,19 @@ Page({
     this.sessionLog.spider.forEach((row) => rows.push(`spider,${row.time},${row.power},${row.cadence || ""},${row.temperature || ""},${row.flags || ""}`));
     this.sessionLog.reference.forEach((row) => rows.push(`reference,${row.time},${row.power},${row.cadence || ""},,`));
     const csv = rows.join("\n");
-    if (typeof wx.setClipboardData === "function") {
-      wx.setClipboardData({ data: csv, success: () => wx.showToast({ title: "CSV 已复制，可保存为文件", icon: "none" }) });
-    }
+    this.shareTextFile(`spider-comparison-${Date.now()}.csv`, csv);
   },
 
   refreshRows() {
     const { device, telemetry, connected, referenceConnected, comparison, calibration } = this.data;
     const flags = telemetry.flags || {};
+    const sensor = telemetry.sensor || {};
+    const axis = axisName(sensor.activeAxis);
+    const sensorUsable = connected && sensor.online && sensor.calibrated &&
+      sensor.sampleFresh && sensor.rotationAxisLearned;
     this.setData({
+      axisBars: buildAxisBars(sensor),
+      runtimeRows: buildRuntimeRows(this.data.runtimeDiagnostics, connected && this.data.source === "ble"),
       monitorRows: [
         { label: "协议状态", value: this.capabilities ? `SPM V${this.capabilities.protocolVersion}` : "兼容遥测" },
         { label: "原始 / 滤波 ADC", value: `${telemetry.rawAdc} / ${telemetry.filteredAdc}` },
@@ -618,16 +726,36 @@ Page({
         { label: "SRM 对标", value: calibration.referenceReady ? "通过设备门控" : "待验证", tone: calibration.referenceReady ? "ok-text" : "warn-text" },
         { label: "参考连接", value: referenceConnected ? "已连接" : "未连接", tone: referenceConnected ? "ok-text" : "warn-text" },
         { label: "传感器温度", value: flags.temperatureOnline ? "在线" : "未接入（不宣称温补）", tone: flags.temperatureOnline ? "ok-text" : "warn-text" },
+        { label: "踏频可信度", value: telemetry.cadenceQuality, tone: telemetry.cadenceTone === "good-badge" ? "ok-text" : "warn-text" },
+        { label: "采样调度", value: flags.samplingOverrun ? "发生超时" : "正常", tone: flags.samplingOverrun ? "warn-text" : "ok-text" },
         { label: "校准 ACK", value: calibration.lastAck },
         { label: "整体状态", value: connected && flags.adcOnline && flags.calibrated && !flags.measurementInvalid ? "可用" : "安全限制中", tone: connected && flags.adcOnline && flags.calibrated && !flags.measurementInvalid ? "ok-text" : "warn-text" }
+      ],
+      sensorRows: [
+        { label: "MPU 状态", value: sensor.online ? "在线" : "离线", tone: sensor.online ? "ok-text" : "warn-text" },
+        { label: "零偏校准", value: sensor.calibrated ? "完成" : "请保持静止", tone: sensor.calibrated ? "ok-text" : "warn-text" },
+        { label: "采样新鲜度", value: sensor.sampleFresh ? `${sensor.sampleAgeMs} ms` : "超时 / 无数据", tone: sensor.sampleFresh ? "ok-text" : "warn-text" },
+        { label: "当前主轴", value: `${axis} 轴 · ${format(sensor.gyroDps?.[axis.toLowerCase()], 1)} °/s` },
+        { label: "三轴角速度", value: `${format(sensor.gyroDps?.x, 1)} / ${format(sensor.gyroDps?.y, 1)} / ${format(sensor.gyroDps?.z, 1)} °/s` },
+        { label: "陀螺仪零偏", value: `${format(sensor.gyroBiasDps, 2)} °/s` },
+        { label: "旋转轴学习", value: sensor.rotationAxisLearned ? "完成" : "请稳定转动", tone: sensor.rotationAxisLearned ? "ok-text" : "warn-text" },
+        { label: "角度修正", value: !sensor.sampleFresh ? "无新鲜数据" : sensor.accelFusionActive ? "重力融合" : "陀螺仪跟踪" },
+        { label: "相对相位", value: sensor.sampleFresh && sensor.rotationAxisLearned && !sensor.shock && Number.isFinite(sensor.angleDeg) ? `${format(sensor.angleDeg, 1)} °` : "--" },
+        { label: "IMU 实测速率", value: sensor.sampleFresh && sensor.observedRateHz > 0 ? `${format(sensor.observedRateHz, 1)} Hz` : "--" },
+        { label: "IMU 漏调度累计", value: Number.isFinite(sensor.missedImuSlots) ? `${sensor.missedImuSlots}` : "--", tone: sensor.missedImuSlots > 0 ? "warn-text" : "" },
+        { label: "振动强度", value: `${format(sensor.vibrationG, 3)} g`, tone: sensor.vibrationG < 0.1 ? "ok-text" : "warn-text" },
+        { label: "冲击检测", value: sensor.shock ? "检测到冲击" : "正常", tone: sensor.shock ? "warn-text" : "ok-text" },
+        { label: "累计曲柄圈数", value: Number.isFinite(sensor.revolutions) ? `${sensor.revolutions}` : "--" },
+        { label: "踏频链路", value: sensorUsable ? "可用" : "等待恢复", tone: sensorUsable ? "ok-text" : "warn-text" }
       ]
     });
   },
 
   drawPowerChart() {
     const history = this.data.telemetry.history || [];
+    if (typeof wx.createCanvasContext !== "function") return;
     const ctx = wx.createCanvasContext("powerChart", this);
-    const width = 320;
+    const width = this.data.chartWidth;
     const height = 128;
     const max = Math.max(320, ...history);
     ctx.clearRect(0, 0, width, height);
@@ -650,5 +778,36 @@ Page({
     ctx.setLineWidth(3);
     ctx.stroke();
     ctx.draw();
-  }
+  },
+
+  drawCadenceChart() {
+    const history = this.data.telemetry.cadenceHistory || [];
+    if (typeof wx.createCanvasContext !== "function") return;
+    const ctx = wx.createCanvasContext("cadenceChart", this);
+    const width = this.data.chartWidth;
+    const height = 112;
+    const max = Math.max(120, ...history);
+    ctx.clearRect(0, 0, width, height);
+    ctx.setStrokeStyle("rgba(104, 115, 134, 0.15)");
+    ctx.setLineWidth(1);
+    [40, 80, 120].forEach((rpm) => {
+      const y = height - (rpm / max) * (height - 12) - 6;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+      ctx.stroke();
+    });
+    ctx.beginPath();
+    history.forEach((value, index) => {
+      const x = history.length <= 1 ? 0 : (index / (history.length - 1)) * width;
+      const y = height - (value / max) * (height - 12) - 6;
+      index === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.setStrokeStyle("#00a7a7");
+    ctx.setLineWidth(3);
+    ctx.stroke();
+    ctx.draw();
+  },
+
+  ...experienceMethods
 });

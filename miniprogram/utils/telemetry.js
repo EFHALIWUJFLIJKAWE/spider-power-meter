@@ -10,6 +10,9 @@ function createInitialTelemetry() {
     powerAvg3s: 0,
     cadence: 0,
     cadenceEventMs: "--",
+    cadenceHistory: Array.from({ length: HISTORY_SIZE }, () => 0),
+    cadenceQuality: "等待传感器",
+    cadenceTone: "warn-badge",
     torque: 0,
     torquePeak: 0,
     temperature: 25.2,
@@ -23,6 +26,27 @@ function createInitialTelemetry() {
     measurementState: "等待有效测量",
     adcSaturation: "未触发",
     tempDrift: "0.0 °C",
+    sensor: {
+      online: false,
+      calibrated: false,
+      moving: false,
+      shock: false,
+      lowConfidence: true,
+      sampleFresh: false,
+      activeAxis: 2,
+      axisLabel: "Z",
+      gyroDps: { x: 0, y: 0, z: 0 },
+      vibrationG: 0,
+      gyroBiasDps: 0,
+      sampleAgeMs: null,
+      revolutions: 0,
+      lastEventTime: 0,
+      rotationAxisLearned: false,
+      accelFusionActive: false,
+      angleDeg: null,
+      observedRateHz: null,
+      missedImuSlots: null
+    },
     history: Array.from({ length: HISTORY_SIZE }, () => 0)
   };
 }
@@ -47,6 +71,10 @@ function nextTelemetry(previous, connected, precisionMode) {
     next.powerAvg3s = 0;
     next.cadence = 0;
     next.cadenceEventMs = "--";
+    next.cadenceHistory = previous.cadenceHistory.slice(1).concat(0);
+    next.cadenceQuality = "等待传感器";
+    next.cadenceTone = "warn-badge";
+    next.sensor = { ...previous.sensor, online: false, moving: false, sampleFresh: false };
     next.torque = 0;
     next.history = previous.history.slice(1).concat(0);
     next.measurementState = "演示未连接";
@@ -64,6 +92,9 @@ function nextTelemetry(previous, connected, precisionMode) {
   next.powerAvg3s = average(history.slice(-18));
   next.cadence = cadence;
   next.cadenceEventMs = Math.round(60000 / cadence);
+  next.cadenceHistory = previous.cadenceHistory.slice(1).concat(cadence);
+  next.cadenceQuality = "演示跟踪";
+  next.cadenceTone = "good-badge";
   next.torque = Number(torque.toFixed(1));
   next.torquePeak = Number(Math.max(previous.torquePeak * 0.996, torque).toFixed(1));
   next.temperature = Number((25.2 + Math.sin(t / 37) * 0.6).toFixed(1));
@@ -75,6 +106,23 @@ function nextTelemetry(previous, connected, precisionMode) {
   next.zeroSpan = precisionMode ? "74 count" : "186 count";
   next.channelBalance = `${Math.round(95 + Math.sin(t / 16) * 2)}%`;
   next.tempDrift = `${Math.abs(next.temperature - 25.0).toFixed(1)} °C`;
+  next.sensor = {
+    online: true,
+    calibrated: true,
+    moving: true,
+    shock: false,
+    lowConfidence: false,
+    sampleFresh: true,
+    rotationAxisLearned: true,
+    activeAxis: 2,
+    axisLabel: "Z",
+    gyroDps: { x: 1.2, y: -0.8, z: Number((cadence * 6).toFixed(1)) },
+    vibrationG: 0.018,
+    gyroBiasDps: -0.2,
+    sampleAgeMs: 8,
+    revolutions: Math.floor(t / 8),
+    lastEventTime: Math.floor((t * 128) % 65536)
+  };
   next.history = history;
   next.measurementState = "演示数据（非真实测量）";
 

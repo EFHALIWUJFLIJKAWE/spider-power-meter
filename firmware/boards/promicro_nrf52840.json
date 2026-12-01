@@ -1,0 +1,64 @@
+{
+  "build": {
+    "arduino": {
+      "ldscript": "nrf52840_s140_v6.ld"
+    },
+    "bsp": {
+      "name": "adafruit"
+    },
+    "bootloader": {
+      "settings_addr": "0xFF000"
+    },
+    "core": "nRF5",
+    "cpu": "cortex-m4",
+    "extra_flags": "-DARDUINO_NRF52840_PROMICRO -DNRF52840_XXAA",
+    "f_cpu": "64000000L",
+    "hwids": [
+      [
+        "0x239A",
+        "0x8029"
+      ],
+      [
+        "0x239A",
+        "0x0029"
+      ]
+    ],
+    "mcu": "nrf52840",
+    "softdevice": {
+      "sd_flags": "-DS140",
+      "sd_fwid": "0x00B6",
+      "sd_name": "s140",
+      "sd_version": "6.1.1"
+    },
+    "usb_product": "ProMicro nRF52840",
+    "variant": "nice_nano"
+  },
+  "connectivity": [
+    "bluetooth"
+  ],
+  "debug": {
+    "jlink_device": "nRF52840_xxAA",
+    "svd_path": "nrf52840.svd"
+  },
+  "frameworks": [
+    "arduino"
+  ],
+  "name": "ProMicro nRF52840 (nice!nano compatible)",
+  "upload": {
+    "maximum_ram_size": 248832,
+    "maximum_size": 815104,
+    "protocol": "nrfutil",
+    "protocols": [
+      "nrfutil",
+      "jlink",
+      "nrfjprog",
+      "cmsis-dap"
+    ],
+    "require_upload_port": true,
+    "speed": 115200,
+    "use_1200bps_touch": true,
+    "wait_for_upload_port": true
+  },
+  "url": "https://github.com/adafruit/Adafruit_nRF52_Arduino",
+  "vendor": "Generic"
+}

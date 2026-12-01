@@ -1,0 +1,14 @@
+{
+  "status": "EDITABLE_PLACEMENT_AND_PARTIAL_ROUTING_NOT_FOR_FAB",
+  "sha256": "abb2b360a2f98c4a0aadea61113ad998c760c379399896f9ac2285c7917d5ad0",
+  "footprints": 81,
+  "tracks": 155,
+  "groundVias": 70,
+  "drcViolations": 5,
+  "drcErrors": 4,
+  "unconnectedItems": 100,
+  "schematicParityIssues": 0,
+  "schematicErcFindings": 0,
+  "nativeEasyEdaImportVerified": false,
+  "fabricationApproved": false
+}

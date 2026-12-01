@@ -3,8 +3,11 @@ const {
   MESSAGE,
   CONTROL,
   buildControlFrame,
+  buildFrame,
   parseFrame,
   decodeLegacyTelemetry,
+  decodeV2Frame,
+  decodeCadenceDiagnostics,
   MAX_PAYLOAD_SIZE
 } = require("../utils/protocol");
 const { compareSeries, parseCsv } = require("../utils/comparison");
@@ -65,6 +68,65 @@ function testInvalidMeasurementFlag() {
   assert(decoded.flags.measurementInvalid);
 }
 
+function testExtendedImuDiagnostics() {
+  const payload = new Uint8Array(48);
+  const view = new DataView(payload.buffer);
+  view.setUint16(0, (1 << 14) | 0x8000, true);
+  view.setUint16(12, 875, true);
+  payload[30] = 0x67; // 在线、已校准、转动、采样新鲜、旋转轴已学习
+  payload[31] = 1;
+  view.setInt16(32, 31, true);
+  view.setInt16(34, 5250, true);
+  view.setInt16(36, -12, true);
+  view.setUint16(38, 24, true);
+  view.setInt16(40, 135, true);
+  view.setUint16(42, 8, true);
+  view.setUint16(44, 123, true);
+  view.setUint16(46, 4096, true);
+
+  const decoded = decodeV2Frame(buildFrame(MESSAGE.STATUS, 9, 1000, payload));
+  assert(decoded?.sensor);
+  assert.strictEqual(decoded.cadence, 87.5);
+  assert.strictEqual(decoded.sensor.online, true);
+  assert.strictEqual(decoded.sensor.calibrated, true);
+  assert.strictEqual(decoded.sensor.moving, true);
+  assert.strictEqual(decoded.sensor.sampleFresh, true);
+  assert.strictEqual(decoded.sensor.rotationAxisLearned, true);
+  assert.strictEqual(decoded.sensor.activeAxis, 1);
+  assert.strictEqual(decoded.sensor.gyroDps.y, 525);
+  assert.strictEqual(decoded.sensor.vibrationG, 0.024);
+  assert.strictEqual(decoded.sensor.gyroBiasDps, 1.35);
+  assert.strictEqual(decoded.sensor.revolutions, 123);
+  assert.strictEqual(decoded.flags.cadenceLowConfidence, true);
+  assert.strictEqual(decoded.flags.samplingOverrun, true);
+}
+
+function testCompactCadenceDiagnostics() {
+  const bytes = new Uint8Array(20);
+  const view = new DataView(bytes.buffer);
+  bytes[0] = 1;
+  bytes[1] = 17;
+  bytes[2] = 0x67;
+  bytes[3] = 2;
+  view.setInt16(4, 12, true);
+  view.setInt16(6, -8, true);
+  view.setInt16(8, 5400, true);
+  view.setUint16(10, 18, true);
+  view.setInt16(12, -25, true);
+  view.setUint16(14, 9, true);
+  view.setUint16(16, 44, true);
+  view.setUint16(18, 900, true);
+  const decoded = decodeCadenceDiagnostics(bytes.buffer);
+  assert(decoded?.sensor);
+  assert.strictEqual(decoded.sequence, 17);
+  assert.strictEqual(decoded.cadence, 90);
+  assert.strictEqual(decoded.sensor.activeAxis, 2);
+  assert.strictEqual(decoded.sensor.gyroDps.z, 540);
+  assert.strictEqual(decoded.sensor.sampleAgeMs, 9);
+  assert.strictEqual(decoded.sensor.rotationAxisLearned, true);
+  assert.strictEqual(decoded.sensor.revolutions, 44);
+}
+
 function testStableComparison() {
   const spider = [];
   const reference = [];
@@ -112,6 +174,8 @@ testProtocolRoundTrip();
 testLegacyTelemetry();
 testCpsCrankFlag();
 testInvalidMeasurementFlag();
+testExtendedImuDiagnostics();
+testCompactCadenceDiagnostics();
 testStableComparison();
 testComparisonQualityGateMatchesFirmware();
 testProtocolFrameSizeGate();

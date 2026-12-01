@@ -1,0 +1,173 @@
+{
+  "auditedAt": "2026-10-21T09:43:18.256Z",
+  "source": "<LOCAL_HOME>\\Documents\\Codex\\2026-06-19\\new-chat\\spider-power-meter\\eda-audit\\RouteChamfer45\\PM_Claw_PowerMeter_V1_Validation_RouteChamfer45_86OD54ID.epru",
+  "sha256": "f0c6fab1ad921a4efcc7ca80432cf2a22b3c35e8efd6d481341af1006586b21e",
+  "authority": "https://www.ti.com/lit/ds/symlink/ads1220.pdf - SBAS501D table 5-1 PW column and PW0016A land drawing",
+  "scope": "Local export reconstruction and exact selected PW pin map only; NOT live EDA/ERC/DRC, full net connectivity, clearance, impedance or manufacture approval.",
+  "manufacturingRelease": "BLOCKED",
+  "findings": [
+    {
+      "pcb": "52caa9452ee66dee",
+      "componentId": "ie410",
+      "name": "ADS1220IPW",
+      "footprintUuid": "4ee42137ec565186",
+      "physicalPads": 16,
+      "uniquePadNumbers": 8,
+      "nativeNets": [
+        {
+          "number": "1",
+          "padId": "ie6",
+          "net": "3V3_A",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"1\",\"ie6\"]"
+        },
+        {
+          "number": "2",
+          "padId": "ie7",
+          "net": "GND",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"2\",\"ie7\"]"
+        },
+        {
+          "number": "3",
+          "padId": "ie8",
+          "net": "BRIDGE1_S+",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"3\",\"ie8\"]"
+        },
+        {
+          "number": "4",
+          "padId": "ie9",
+          "net": "BRIDGE1_S-",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"4\",\"ie9\"]"
+        },
+        {
+          "number": "5",
+          "padId": "ie10",
+          "net": "BRIDGE2_S+",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"5\",\"ie10\"]"
+        },
+        {
+          "number": "6",
+          "padId": "ie11",
+          "net": "BRIDGE2_S-",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"6\",\"ie11\"]"
+        },
+        {
+          "number": "7",
+          "padId": "ie12",
+          "net": "BRIDGE_E+",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"7\",\"ie12\"]"
+        },
+        {
+          "number": "8",
+          "padId": "ie13",
+          "net": "BRIDGE_E-",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"8\",\"ie13\"]"
+        },
+        {
+          "number": "1",
+          "padId": "ie14",
+          "net": "GND",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"1\",\"ie14\"]"
+        },
+        {
+          "number": "2",
+          "padId": "ie15",
+          "net": "ADC_RESET",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"2\",\"ie15\"]"
+        },
+        {
+          "number": "3",
+          "padId": "ie16",
+          "net": "ADC_START",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"3\",\"ie16\"]"
+        },
+        {
+          "number": "4",
+          "padId": "ie17",
+          "net": "ADC_MISO_DRDY",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"4\",\"ie17\"]"
+        },
+        {
+          "number": "5",
+          "padId": "ie18",
+          "net": "ADC_MOSI",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"5\",\"ie18\"]"
+        },
+        {
+          "number": "6",
+          "padId": "ie19",
+          "net": "ADC_SCLK",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"6\",\"ie19\"]"
+        },
+        {
+          "number": "7",
+          "padId": "ie20",
+          "net": "ADC_CS",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"7\",\"ie20\"]"
+        },
+        {
+          "number": "8",
+          "padId": "ie21",
+          "net": "3V3_A",
+          "recordId": "[\"PAD_NET\",\"ie410\",\"8\",\"ie21\"]"
+        }
+      ],
+      "errors": [
+        "Duplicate physical pad number 1",
+        "Duplicate physical pad number 2",
+        "Duplicate physical pad number 3",
+        "Duplicate physical pad number 4",
+        "Duplicate physical pad number 5",
+        "Duplicate physical pad number 6",
+        "Duplicate physical pad number 7",
+        "Duplicate physical pad number 8",
+        "Pad 1: wrong PW row/pitch/number position",
+        "Pad 1: wrong TI PW0016A land size",
+        "Pad 2: wrong PW row/pitch/number position",
+        "Pad 2: wrong TI PW0016A land size",
+        "Pad 3: wrong PW row/pitch/number position",
+        "Pad 3: wrong TI PW0016A land size",
+        "Pad 4: wrong PW row/pitch/number position",
+        "Pad 4: wrong TI PW0016A land size",
+        "Pad 5: wrong PW row/pitch/number position",
+        "Pad 5: wrong TI PW0016A land size",
+        "Pad 6: wrong PW row/pitch/number position",
+        "Pad 6: wrong TI PW0016A land size",
+        "Pad 7: wrong PW row/pitch/number position",
+        "Pad 7: wrong TI PW0016A land size",
+        "Pad 8: wrong PW row/pitch/number position",
+        "Pad 8: wrong TI PW0016A land size",
+        "Missing pad 9",
+        "Missing pad 10",
+        "Missing pad 11",
+        "Missing pad 12",
+        "Missing pad 13",
+        "Missing pad 14",
+        "Missing pad 15",
+        "Missing pad 16",
+        "PW pin 1 (SCLK): expected one mapped physical pad, found 2",
+        "PW pin 2 (CS): expected one mapped physical pad, found 2",
+        "PW pin 3 (CLK): expected one mapped physical pad, found 2",
+        "PW pin 4 (DGND): expected one mapped physical pad, found 2",
+        "PW pin 5 (AVSS): expected one mapped physical pad, found 2",
+        "PW pin 6 (AIN3/REFN1): expected one mapped physical pad, found 2",
+        "PW pin 7 (AIN2): expected one mapped physical pad, found 2",
+        "PW pin 8 (REFN0): expected one mapped physical pad, found 2",
+        "PW pin 9 (REFP0): expected one mapped physical pad, found 0",
+        "PW pin 10 (AIN1): expected one mapped physical pad, found 0",
+        "PW pin 11 (AIN0/REFP1): expected one mapped physical pad, found 0",
+        "PW pin 12 (AVDD): expected one mapped physical pad, found 0",
+        "PW pin 13 (DVDD): expected one mapped physical pad, found 0",
+        "PW pin 14 (DRDY): expected one mapped physical pad, found 0",
+        "PW pin 15 (DOUT/DRDY): expected one mapped physical pad, found 0",
+        "PW pin 16 (DIN): expected one mapped physical pad, found 0"
+      ]
+    }
+  ],
+  "missingEvidence": [
+    "Current live EDA project state",
+    "Correct nRF52840/MPU6050/BQ24074 libraries and synchronized schematic",
+    "Full-board ERC/DRC/connectivity",
+    "Final stack-up and RF tuning",
+    "Assembly and bench validation"
+  ]
+}

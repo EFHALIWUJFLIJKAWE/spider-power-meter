@@ -5,7 +5,13 @@
 #include <stddef.h>
 #include <stdint.h>
 
-/* ADS1220 的总线操作由板级层实现，算法与寄存器逻辑可在主机端测试。 */
+/*
+ * ADS1220 驱动接口：板级层负责 SPI、片选、DRDY 和时钟；本模块负责寄存器和转换。
+ * CH0 = AIN0-AIN1，CH1 = AIN2-AIN3；输出为带符号原始 ADC 计数，不是瓦数。
+ * 每次 read_channel 都切换输入并启动单次转换，等待 DRDY 后读取 24 位结果。
+ * 该接口是有超时的同步接口，不是 DMA 或异步采集任务。
+ * SPI 本身没有从机应答；transfer 返回 true 不等于模拟前端正常。
+ */
 typedef bool (*spm_ads1220_transfer_fn)(
     void *context,
     const uint8_t *tx,
@@ -13,12 +19,15 @@ typedef bool (*spm_ads1220_transfer_fn)(
     size_t length);
 typedef bool (*spm_ads1220_drdy_low_fn)(void *context);
 typedef void (*spm_ads1220_delay_us_fn)(void *context, uint32_t delay_us);
+typedef uint32_t (*spm_ads1220_now_us_fn)(void *context);
 
 typedef struct {
     void *context;
     spm_ads1220_transfer_fn transfer;
     spm_ads1220_drdy_low_fn drdy_low;
     spm_ads1220_delay_us_fn delay_us;
+    /* 板级传入 micros；为空时仅按请求延时计预算，不保证真实墙钟超时。 */
+    spm_ads1220_now_us_fn now_us;
 } spm_ads1220_transport_t;
 
 typedef enum {
@@ -40,6 +49,8 @@ typedef enum {
     SPM_ADS1220_DATA_RATE_330_SPS = 4u,
     SPM_ADS1220_DATA_RATE_600_SPS = 5u,
     SPM_ADS1220_DATA_RATE_1000_SPS = 6u,
+    /* 仅保留旧源码兼容名；码 7 为保留值，init 会拒绝。
+     * 2000 SPS 需要 turbo 模式加码 6，本驱动目前仅支持 normal 模式。 */
     SPM_ADS1220_DATA_RATE_2000_SPS = 7u
 } spm_ads1220_data_rate_t;
 

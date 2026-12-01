@@ -1,10 +1,31 @@
 #include "cadence_calc.h"
 
+#include <math.h>
+
 #include "app_config.h"
 
-static uint16_t to_ant_ble_event_time(uint32_t timestamp_ms)
+static void advance_event_time(spm_cadence_tracker_t *tracker, uint32_t elapsed_ms)
 {
-    return (uint16_t)((timestamp_ms * 1024u / 1000u) & 0xFFFFu);
+    /* 用相邻事件的无符号毫秒差推进时钟，跨 millis 回卷仍保持连续。
+     * 64 位乘法避免约 70 分钟溢出；保留千分之一 tick 的余数，避免每圈
+     * 截断使长骑累计漂移。最终 uint16_t 自然实现协议要求的 64 秒回卷。 */
+    const uint64_t scaled = (uint64_t)elapsed_ms * 1024u +
+                            tracker->event_time_remainder_1000;
+    tracker->last_event_time_1_1024s = (uint16_t)(
+        tracker->last_event_time_1_1024s + scaled / 1000u);
+    tracker->event_time_remainder_1000 = (uint16_t)(scaled % 1000u);
+}
+
+float spm_cadence_resolve_rpm(float instantaneous_rpm, float revolution_rpm)
+{
+    /* 整圈周期保留给码表累计事件；加速时优先使用当前连续角速度。
+     * 仅有霍尔事件的旧调用者仍可以传 0，使用整圈周期作为后备。 */
+    float cadence_rpm = isfinite(instantaneous_rpm) && instantaneous_rpm > 0.0f
+                            ? instantaneous_rpm : revolution_rpm;
+    /* 单精度滤波收敛可能产生 4.999999 rpm；仅容忍数值舍入，不放宽低速门限。 */
+    if (!isfinite(cadence_rpm) || cadence_rpm + 0.0001f < SPM_CADENCE_MIN_RPM) return 0.0f;
+    if (cadence_rpm > SPM_CADENCE_MAX_RPM) cadence_rpm = SPM_CADENCE_MAX_RPM;
+    return floorf(cadence_rpm + 0.5f);
 }
 
 void spm_cadence_init(spm_cadence_tracker_t *tracker)
@@ -16,6 +37,7 @@ void spm_cadence_init(spm_cadence_tracker_t *tracker)
     tracker->last_revolution_ms = 0u;
     tracker->cumulative_revolutions = 0u;
     tracker->last_event_time_1_1024s = 0u;
+    tracker->event_time_remainder_1000 = 0u;
     tracker->cadence_rpm = 0.0f;
     tracker->has_revolution = false;
 }
@@ -32,7 +54,7 @@ bool spm_cadence_on_revolution(spm_cadence_tracker_t *tracker, uint32_t timestam
         tracker->has_revolution = true;
         tracker->last_revolution_ms = timestamp_ms;
         tracker->cumulative_revolutions++;
-        tracker->last_event_time_1_1024s = to_ant_ble_event_time(timestamp_ms);
+        advance_event_time(tracker, timestamp_ms);
         tracker->cadence_rpm = 0.0f;
         return true;
     }
@@ -49,7 +71,7 @@ bool spm_cadence_on_revolution(spm_cadence_tracker_t *tracker, uint32_t timestam
 
     tracker->last_revolution_ms = timestamp_ms;
     tracker->cumulative_revolutions++;
-    tracker->last_event_time_1_1024s = to_ant_ble_event_time(timestamp_ms);
+    advance_event_time(tracker, period_ms);
 
     /*
      * 停踩后重新出现的第一圈只用于恢复时间基准，不输出一个虚假的超低踏频；

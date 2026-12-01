@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07111f" />
+    <meta name="description" content="Spider Power Meter 专业设备控制、实时功率监测与生产校准平台。" />
+    <title>Spider Power Meter | 设备控制台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">跳到主要内容</a>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#realtime" aria-label="Spider Power Meter 首页">
+          <span class="brand-mark" aria-hidden="true"><span>SP</span></span>
+          <span class="brand-copy">
+            <span class="brand-name">Spider Power Meter</span>
+            <span class="brand-meta">PRO CONTROL CENTER</span>
+          </span>
+        </a>
+
+        <nav class="tabs" aria-label="页面分区">
+          <a href="#realtime" class="tab is-active"><i data-lucide="activity"></i><span>实时</span></a>
+          <a href="#device" class="tab"><i data-lucide="cpu"></i><span>设备</span></a>
+          <a href="#calibration" class="tab"><i data-lucide="sliders-horizontal"></i><span>校准</span></a>
+          <a href="#diagnostics" class="tab"><i data-lucide="shield-check"></i><span>诊断</span></a>
+        </nav>
+
+        <div class="status-strip" aria-label="设备状态">
+          <span class="pill pill-warn" id="linkState"><i data-lucide="circle"></i>未连接</span>
+          <span class="pill protocol-pill">BLE + ANT+</span>
+          <span class="pill" id="batteryState"><i data-lucide="battery-medium"></i>86%</span>
+        </div>
+      </header>
+
+      <main id="mainContent">
+        <section class="hero" aria-labelledby="heroTitle">
+          <div class="hero-copy">
+            <span class="overline"><i data-lucide="badge-check"></i> 工程验证平台</span>
+            <h1 id="heroTitle">每一次踩踏，<br /><em>都可量化。</em></h1>
+            <p>面向 Spider 功率计研发、生产与售后的统一控制台。实时监控功率输出，完成设备校准，并追踪每一项质量指标。</p>
+          </div>
+          <div class="hero-summary" aria-label="当前设备摘要">
+            <div><span>设备型号</span><strong>待读取</strong></div>
+            <div><span>固件通道</span><strong>未验证</strong></div>
+            <div><span>当前状态</span><strong id="heroStatus">等待设备</strong></div>
+          </div>
+        </section>
+
+        <section class="toolbar" aria-label="设备连接">
+          <div class="toolbar-copy">
+            <span class="toolbar-label">目标设备</span>
+            <label class="search-box">
+              <i data-lucide="search"></i>
+              <input id="deviceSearch" type="search" value="Spider" aria-label="设备搜索" autocomplete="off" />
+            </label>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn btn-primary" id="connectButton"><i data-lucide="bluetooth-connected"></i><span>连接设备</span></button>
+            <button class="btn btn-secondary" id="disconnectButton"><i data-lucide="unlink"></i><span>断开</span></button>
+            <button class="btn btn-ghost" id="demoButton"><i data-lucide="play"></i><span>体验演示</span></button>
+          </div>
+        </section>
+
+        <div class="workbench-grid">
+          <div class="primary-column">
+            <section id="realtime" class="panel realtime-panel">
+              <div class="section-title">
+                <div><span class="eyebrow">LIVE TELEMETRY</span><h2>实时功率</h2></div>
+                <span class="sampling-badge" id="samplingBadge"><i data-lucide="waves"></i>采样率待读取</span>
+              </div>
+
+              <div class="meter-grid">
+                <article class="metric-card metric-power">
+                  <div class="metric-head"><span class="metric-label">当前功率</span><i data-lucide="zap"></i></div>
+                  <div class="metric-value"><span id="powerValue">0</span><small>W</small></div>
+                  <div class="metric-sub"><span>3 秒均值</span><strong><span id="powerAvg">0</span> W</strong></div>
+                </article>
+                <article class="metric-card metric-cadence">
+                  <div class="metric-head"><span class="metric-label">踏频</span><i data-lucide="rotate-cw"></i></div>
+                  <div class="metric-value"><span id="cadenceValue">0</span><small>rpm</small></div>
+                  <div class="metric-sub"><span>事件间隔</span><strong><span id="eventGap">--</span> ms</strong></div>
+                </article>
+                <article class="metric-card metric-torque">
+                  <div class="metric-head"><span class="metric-label">输出扭矩</span><i data-lucide="gauge"></i></div>
+                  <div class="metric-value"><span id="torqueValue">0.0</span><small>Nm</small></div>
+                  <div class="metric-sub"><span>峰值扭矩</span><strong><span id="torquePeak">0.0</span> Nm</strong></div>
+                </article>
+              </div>
+
+              <div class="chart-band">
+                <div class="chart-head"><div><strong>功率趋势</strong><span>最近 43 秒实时采样</span></div><span id="noiseState">等待诊断数据</span></div>
+                <div class="chart-wrap"><canvas id="powerChart" width="960" height="280" aria-label="功率曲线"></canvas></div>
+              </div>
+            </section>
+
+            <section id="calibration" class="panel">
+              <div class="section-title">
+                <div><span class="eyebrow">CALIBRATION SUITE</span><h2>专业标定</h2></div>
+                <span class="quality-chip" id="modeBadge">专业模式</span>
+              </div>
+              <p class="section-lead">生产校准参数只在设备建立可信连接后写入。建议操作前保持曲柄静止并确认零点稳定。</p>
+
+              <div class="control-stack">
+                <div class="field-action">
+                  <label for="slopeInput"><span>斜率校准</span><small>单位：ADC count</small></label>
+                  <div class="input-action"><input id="slopeInput" inputmode="numeric" placeholder="例如 -6350" /><button class="btn btn-secondary" id="sendSlope"><i data-lucide="send"></i><span>发送</span></button></div>
+                </div>
+                <div class="field-action">
+                  <label for="trimInput"><span>功率微调</span><small>允许范围：-10% 至 +10%</small></label>
+                  <div class="input-action"><input id="trimInput" inputmode="decimal" placeholder="例如 1.5" /><button class="btn btn-secondary" id="applyTrim"><i data-lucide="check"></i><span>应用</span></button></div>
+                </div>
+
+                <div class="button-grid">
+                  <button class="action-card" id="togglePrecision"><i data-lucide="scan-line"></i><span><strong>高精度采样</strong><small>暂不可用</small></span><i data-lucide="chevron-right"></i></button>
+                  <button class="action-card" id="zeroButton"><i data-lucide="crosshair"></i><span><strong>零点校准</strong><small>静止状态下采集零点偏移</small></span><i data-lucide="chevron-right"></i></button>
+                  <button class="action-card" id="accelButton"><i data-lucide="compass"></i><span><strong>姿态校准</strong><small>校准加速度计安装方向</small></span><i data-lucide="chevron-right"></i></button>
+                  <button class="action-card" id="modeButton"><i data-lucide="terminal-square"></i><span><strong>工程模式</strong><small>显示底层诊断与秒均输出</small></span><i data-lucide="chevron-right"></i></button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="side-column" aria-label="设备状态侧栏">
+            <section id="device" class="panel device-panel">
+              <div class="section-title"><div><span class="eyebrow">DEVICE PROFILE</span><h2>设备档案</h2></div><span class="quality-chip warn" id="deviceCalibration">等待数据</span></div>
+              <div class="device-identity"><span class="device-icon"><i data-lucide="cpu"></i></span><div><strong>待读取</strong><span>工程验证设备</span></div></div>
+              <div class="info-grid">
+                <div class="info-row"><span>固件版本</span><strong>待读取</strong></div>
+                <div class="info-row"><span>电池电量</span><strong id="batteryDetail">--</strong></div>
+                <div class="info-row"><span>输出模式</span><strong id="outputMode">待读取</strong></div>
+                <div class="info-row"><span>高精度采样</span><strong id="precisionMode">暂不可用</strong></div>
+                <div class="info-row"><span>温补参考点</span><strong>待读取</strong></div>
+                <div class="info-row"><span>标定斜率</span><strong>待读取</strong></div>
+                <div class="info-row"><span>质保状态</span><strong>未提供</strong></div>
+              </div>
+            </section>
+
+            <section class="panel side-panel">
+              <div class="section-title"><div><span class="eyebrow">CONNECTION</span><h2>链路质量</h2></div><span class="quality-chip warn" id="linkBadge">未连接</span></div>
+              <div class="link-grid">
+                <div class="link-card"><i data-lucide="signal"></i><span>信号强度</span><strong id="signalState">-- dBm</strong></div>
+                <div class="link-card"><i data-lucide="package-x"></i><span>丢包率</span><strong id="packetLoss">--</strong></div>
+                <div class="link-card"><i data-lucide="message-square-check"></i><span>命令确认</span><strong id="ackState">等待连接</strong></div>
+                <div class="link-card"><i data-lucide="key-round"></i><span>权限模式</span><strong id="accessState">专业</strong></div>
+              </div>
+            </section>
+
+            <section id="diagnostics" class="panel">
+              <div class="section-title"><div><span class="eyebrow">SYSTEM HEALTH</span><h2>状态诊断</h2></div><span class="quality-chip warn" id="diagBadge">等待连接</span></div>
+              <div class="diagnostic-grid">
+                <div class="diagnostic-item"><span>零点稳定性</span><strong id="zeroQuality">--</strong></div>
+                <div class="diagnostic-item"><span>ADC 状态</span><strong id="adcSaturation">未触发</strong></div>
+                <div class="diagnostic-item"><span>温度</span><strong id="tempDrift">--</strong></div>
+                <div class="diagnostic-item"><span>通道可用</span><strong id="channelBalance">--</strong></div>
+              </div>
+              <div class="channel-list" aria-label="桥路通道">
+                <div class="channel-row"><span>桥路 A</span><div class="bar"><i style="width:0%"></i></div><strong>待读取</strong></div>
+                <div class="channel-row"><span>桥路 B</span><div class="bar cyan"><i style="width:0%"></i></div><strong>待读取</strong></div>
+                <div class="channel-row"><span>桥路 C</span><div class="bar green"><i style="width:0%"></i></div><strong>待读取</strong></div>
+                <div class="channel-row"><span>桥路 D</span><div class="bar rose"><i style="width:0%"></i></div><strong>待读取</strong></div>
+              </div>
+            </section>
+
+            <section class="panel side-panel quality-panel">
+              <div class="section-title"><div><span class="eyebrow">QUALITY GATE</span><h2>出厂检查</h2></div><span class="score">--</span></div>
+              <div class="progress"><i style="width:0%"></i></div>
+              <div class="check-list">
+                <div class="check-row pending"><i data-lucide="clock-3"></i><span>多点挂重标定</span><strong>未验证</strong></div>
+                <div class="check-row pending"><i data-lucide="clock-3"></i><span>BLE CPS 数据页</span><strong>未验证</strong></div>
+                <div class="check-row pending"><i data-lucide="clock-3"></i><span>ANT+ BPWR 数据页</span><strong>未验证</strong></div>
+                <div class="check-row pending"><i data-lucide="clock-3"></i><span>温度补偿表</span><strong>未验证</strong></div>
+                <div class="check-row pending"><i data-lucide="clock-3"></i><span>真机长时漂移</span><strong>待测</strong></div>
+              </div>
+            </section>
+
+            <section class="panel side-panel">
+              <div class="section-title"><div><span class="eyebrow">ACTIVITY LOG</span><h2>最近操作</h2></div></div>
+              <div class="log-list">
+                <div class="log-row is-latest"><time id="logTime">--:--</time><span id="lastEvent">等待连接设备</span></div>
+                <div class="log-row"><time>规范</time><span>零点窗口：静止 3 秒，峰峰值低于 120 count</span></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+
+      <footer><span>Spider Power Meter Platform</span><span>Engineering Prototype · Rev A</span></footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./lucide.min.js"></script>
+    <script src="./ble-read-loop.js"></script>
+    <script src="./app.js"></script>
+  <script src="./desktop-picker.js"></script></body>
+</html>

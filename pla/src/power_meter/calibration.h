@@ -23,7 +23,7 @@ typedef enum {
 typedef struct {
     /* 参与零点统计的样本数量。 */
     size_t sample_count;
-    /* 零点样本均值，最终会写入 zero_offset。 */
+    /* 原始零点样本均值；温度感知接口会换算到参考温度后再写入 zero_offset。 */
     float mean;
     /* 零点样本标准差，用于判断静止稳定性。 */
     float stddev;
@@ -105,6 +105,22 @@ spm_calibration_status_t spm_calibration_update_zero_multi(
     const int32_t *interleaved_samples,
     size_t sample_count,
     size_t channel_count,
+    spm_zero_quality_t *qualities);
+
+/* 样本在 capture_temperature_c 下采集；只更新参考温度零点，不改变温补/斜率。 */
+spm_calibration_status_t spm_calibration_update_zero_channel_at_temperature(
+    spm_calibration_t *calibration,
+    uint8_t channel,
+    const int32_t *samples,
+    size_t count,
+    float capture_temperature_c,
+    spm_zero_quality_t *quality);
+spm_calibration_status_t spm_calibration_update_zero_multi_at_temperature(
+    spm_calibration_t *calibration,
+    const int32_t *interleaved_samples,
+    size_t sample_count,
+    size_t channel_count,
+    float capture_temperature_c,
     spm_zero_quality_t *qualities);
 bool spm_calibration_update_scale_from_hanging_weight(
     spm_calibration_t *calibration,

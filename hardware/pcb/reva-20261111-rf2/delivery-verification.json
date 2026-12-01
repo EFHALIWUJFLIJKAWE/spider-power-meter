@@ -1,0 +1,63 @@
+{
+  "board": "Spider_RevA_Ring_REVIEW.kicad_pcb",
+  "sha256": "2277cc15eb12c8623101000634126429922eb4c670b936c9dad6132c64cfc674",
+  "kicadBoardVersion": 20240108,
+  "components": 81,
+  "layers": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "B.Cu"
+  ],
+  "segments": 772,
+  "throughVias": 170,
+  "microvias": 39,
+  "refillSaved": [
+    "In1.Cu",
+    "In2.Cu"
+  ],
+  "usbPlanarLengthMm": {
+    "dp": 63.197,
+    "dm": 63.294,
+    "skew": 0.097
+  },
+  "usbBottomReferenceSamples": {
+    "stepMm": 0.025,
+    "dp": {
+      "bottomLengthMm": 60.06,
+      "noGroundAtCenterlineMm": 3.35
+    },
+    "dm": {
+      "bottomLengthMm": 59.66,
+      "noGroundAtCenterlineMm": 3.19
+    }
+  },
+  "rfPlanarLengthMm": {
+    "chipToMatch": 3.523,
+    "matchToConnector": 3.217,
+    "matchToOutputShunt": 1.055
+  },
+  "unconnected": 0,
+  "schematicParity": 0,
+  "errors": [
+    {
+      "type": "hole_clearance",
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)"
+    },
+    {
+      "type": "hole_clearance",
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)"
+    },
+    {
+      "type": "hole_clearance",
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)"
+    },
+    {
+      "type": "hole_clearance",
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)"
+    }
+  ],
+  "warnings": [],
+  "nativeEasyEdaImportVerified": false,
+  "fabricationApproved": false
+}
