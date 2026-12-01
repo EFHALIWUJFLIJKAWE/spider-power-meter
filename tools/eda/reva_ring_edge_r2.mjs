@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {parse, print, child, children, q, value} from './kicad_sexpr.mjs';
 
 const [mode, input, output, refilled] = process.argv.slice(2);
-assert(['audit', 'apply', 'merge-fill'].includes(mode) && input, 'Use audit, apply or merge-fill');
+assert(['audit', 'apply', 'apply-r3', 'merge-fill'].includes(mode) && input, 'Use audit, apply, apply-r3 or merge-fill');
 assert(mode !== 'audit' || (!output && !refilled), 'Audit writes JSON to stdout only');
 const read = file => parse(fs.readFileSync(file, 'utf8'));
 const board = read(input);
@@ -66,7 +66,7 @@ function cutRoute(name, layer, old, next) {
     assert(!eq(a, b));
     const d = a.map((x, j) => Math.abs(x - b[j]));
     assert(d.some(x => x < 1e-7) || Math.abs(d[0] - d[1]) < 1e-7, `Non-45-degree trace: ${name} ${a} ${b}`);
-    const id = createHash('sha256').update(JSON.stringify(['SPM-R2', name, layer, a, b]))
+    const id = createHash('sha256').update(JSON.stringify([mode === 'apply-r3' ? 'SPM-R3' : 'SPM-R2', name, layer, a, b]))
       .digest('hex').slice(0, 32).replace(/^(........)(....)(....)(....)/, '$1-$2-$3-$4-');
     board.push(template.map(n => !Array.isArray(n) ? n :
       ({start: point('start', a), end: point('end', b), uuid: ['uuid', q(id)]})[n[0]] ?? n));
@@ -145,17 +145,32 @@ function apply() {
   cutRoute('I2C_SDA', F, [[75.95,104.37],[78.12,102.2],[86.52,102.2],[104.44,84.28],[104.44,83.58]],
     [[75.95,104.37],[77.84,102.48],[86.52,102.48],[104.44,84.56],[104.44,83.58]]);
 
+}
+
+function applyR3() {
+  const L3 = 'In2.Cu';
+  cutRoute('BRIDGE_EN', L3, [[89,99.02],[89.91,99.02],[98.98,89.95],[98.98,89.04]],
+    [[89,99.02],[90.05,99.02],[98.98,90.09],[98.98,89.04]]);
+  // The two parallel neighbors must move with BRIDGE_EN to retain their clearance.
+  cutRoute('I2C_SCL', L3, [[74.02,105.82],[83.54,105.82],[101.08,88.28],[101.08,83.93],[104.72,80.29]],
+    [[74.02,105.82],[83.68,105.82],[101.22,88.28],[101.22,83.79],[104.72,80.29]]);
+  cutRoute('VDD_3V0', L3, [[74.9,106.19],[83.62,106.19],[102.97,86.84],[102.97,85.05]],
+    [[74.9,106.19],[83.76,106.19],[102.97,86.98],[102.97,85.05]]);
+}
+
+if (mode === 'apply' || mode === 'apply-r3') {
+  assert(output && !refilled);
+  if (mode === 'apply') apply(); else applyR3();
   for (const zone of children(board, 'zone')) {
     for (const n of children(zone, 'filled_polygon')) zone.splice(zone.indexOf(n), 1);
   }
-}
-
-if (mode === 'apply') {
-  assert(output && !refilled);
-  apply();
-  const {minima} = edgeReport();
+  const {minima, tightRoutes} = edgeReport();
   assert(Math.min(...Object.values(minima.segment)) >= 0.44, 'Trace setback regression');
   assert(Math.min(...Object.values(minima.via)) >= 0.50, 'Via setback regression');
+  if (mode === 'apply-r3') {
+    assert(!tightRoutes.some(r => r.gapMm < 0.50 && r.layer === 'In2.Cu' &&
+      ['/BRIDGE_EN', '/I2C_SCL', '/VDD_3V0'].includes(r.net)), 'Edited lane must clear 0.50 mm');
+  }
 } else if (mode === 'merge-fill') {
   assert(output && refilled);
   const zones = children(read(refilled), 'zone');

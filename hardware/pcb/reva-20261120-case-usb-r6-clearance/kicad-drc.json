@@ -1,0 +1,607 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-20T00:43:06",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.99.0",
+    "schematic_parity": [],
+    "source": "Spider_RevA_Ring_REVIEW.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/ADC_CS] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 105.85,
+                        "y": 76.0
+                    },
+                    "uuid": "4a61a199-9320-4055-b9f6-02f046a70b04"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/ADC_CS] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 104.45,
+                        "y": 76.0
+                    },
+                    "uuid": "f508c890-7130-47b3-9115-764e7f0ec4cd"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/BRIDGE_EN] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 107.3,
+                        "y": 78.25
+                    },
+                    "uuid": "7012f804-4d0d-4fc2-a2dc-6fb5d5a3bc99"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/BRIDGE_EN] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 104.35,
+                        "y": 76.5
+                    },
+                    "uuid": "f0ff740c-4a52-45a1-88d2-4bb6bdf8476f"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/CHARGE_EN1] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 107.47,
+                        "y": 80.12
+                    },
+                    "uuid": "3857cf36-f7da-40e7-b779-a2a0c03a4b2b"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/CHARGE_EN1] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 107.6,
+                        "y": 77.75
+                    },
+                    "uuid": "7ebd5275-578c-4443-9844-321d8bf2a8fe"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/DEBUG_LED] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 105.85,
+                        "y": 75.0
+                    },
+                    "uuid": "2c89f162-71bc-4527-b207-c7cb514d9d4d"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/DEBUG_LED] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 104.45,
+                        "y": 75.0
+                    },
+                    "uuid": "6032e0ac-d89f-471b-8fb0-a35e7a714b81"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/DEC3] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 111.35,
+                        "y": 73.0
+                    },
+                    "uuid": "9546ada2-7fe5-430c-855e-3c2bc3652ae1"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/DEC3] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 112.4,
+                        "y": 72.75
+                    },
+                    "uuid": "fd5c069c-0b74-418a-a593-dcaddaa51188"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/DEC46] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 112.9,
+                        "y": 73.25
+                    },
+                    "uuid": "0d138fae-feb9-462c-a3a2-c005fa7e8967"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/DEC46] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 111.85,
+                        "y": 73.25
+                    },
+                    "uuid": "2244ec31-205a-465f-a85a-df90ead7232c"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/DECUSB] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 106.6,
+                        "y": 77.75
+                    },
+                    "uuid": "82f84abc-e585-499b-9b52-3353daf706aa"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/DECUSB] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 106.6,
+                        "y": 80.4
+                    },
+                    "uuid": "9e0ccd73-49d6-4745-8da8-c91edfec6490"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 106.65,
+                        "y": 82.975
+                    },
+                    "uuid": "1dddfb7b-2b0b-4060-8976-c5d0767ddbee"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 103.25,
+                        "y": 77.525
+                    },
+                    "uuid": "267df8b1-7590-4058-a147-1fc6eb45d02a"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 108.0,
+                        "y": 66.025
+                    },
+                    "uuid": "2d0ec855-aec2-4880-b023-b93f2df79f99"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 74.75,
+                        "y": 111.96
+                    },
+                    "uuid": "482c4e7e-d029-4361-ac36-5f48719775af"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 103.55,
+                        "y": 71.88
+                    },
+                    "uuid": "5cfc204f-a4fd-4fcc-9172-96584e9f29c8"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 106.08,
+                        "y": 69.5
+                    },
+                    "uuid": "6e4edb69-b2a7-4cac-818e-8e460f47f1f5"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 103.8,
+                        "y": 80.625
+                    },
+                    "uuid": "986bc2a6-b954-4896-a449-f6b5c87f9708"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 108.8,
+                        "y": 81.02
+                    },
+                    "uuid": "a2f15a35-3709-4823-893b-78a3409e959b"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 107.0,
+                        "y": 69.02
+                    },
+                    "uuid": "a4d778c2-632d-495f-9b18-241cc5b5c338"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 105.25,
+                        "y": 65.975
+                    },
+                    "uuid": "c32d78c5-d127-4bf0-a20b-4b091447129b"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 82.35,
+                        "y": 44.53
+                    },
+                    "uuid": "f6e6c053-915f-4c84-8c66-bd3f829b4b12"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/I2C_SCL] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 74.25,
+                        "y": 107.5
+                    },
+                    "uuid": "ef7796d1-de34-478a-9399-7b2e7f426d85"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/IMU_INT1] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 109.1,
+                        "y": 77.75
+                    },
+                    "uuid": "1cef3ccb-9aba-4bb4-8be8-b3949214a37e"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/IMU_INT1] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 109.48,
+                        "y": 79.75
+                    },
+                    "uuid": "936f48d4-8b9d-4099-a2c1-8158b8b35fe6"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/NRF_VBUS] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 105.85,
+                        "y": 78.25
+                    },
+                    "uuid": "94bb6ff4-bfac-4dab-a938-f043b885bc2a"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/RESET] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 108.6,
+                        "y": 77.75
+                    },
+                    "uuid": "a95e90cf-b7d9-461d-83d2-925b637a7c17"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/SWDCLK] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 111.85,
+                        "y": 77.25
+                    },
+                    "uuid": "84dae7c8-8520-4161-a883-5e57db929430"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/USB_POWER_GOOD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 108.1,
+                        "y": 77.75
+                    },
+                    "uuid": "b3be7f7f-0b4d-4929-84ff-c444cc82e9ec"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/VDD_3V0] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 105.85,
+                        "y": 77.0
+                    },
+                    "uuid": "b5c0e5c1-5d9d-4bbe-ad40-3f50256c7abd"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/VDD_3V0] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 105.35,
+                        "y": 72.25
+                    },
+                    "uuid": "f0c277e2-0194-459c-9f56-ff1f3207d312"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/XL1] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 105.85,
+                        "y": 73.0
+                    },
+                    "uuid": "5b6cc1fb-aa17-48bc-8d6d-83b000b3e2fd"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/XL1] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 104.75,
+                        "y": 73.0
+                    },
+                    "uuid": "83b47290-0753-43c1-b0bd-5a05524badea"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/XL2] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 104.7,
+                        "y": 73.5
+                    },
+                    "uuid": "5209b5d1-8c45-40a7-9219-22d2fef4da91"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Micro via [/XL2] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 105.85,
+                        "y": 73.5
+                    },
+                    "uuid": "b81253d7-b537-4ee9-a4cf-758c02ec9823"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        }
+    ]
+}

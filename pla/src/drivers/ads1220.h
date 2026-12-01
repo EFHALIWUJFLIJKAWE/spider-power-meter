@@ -83,6 +83,15 @@ typedef struct {
 /* 两路全桥：CH0=A0/A1，CH1=A2/A3。 */
 #define SPM_ADS1220_CHANNEL_COUNT 2u
 
+/* 时间来自主控的微秒时钟：started_us 在发送 START/SYNC 前记录，
+ * ready_us 对应轮询发现 DRDY 为低的那一轮。这不是 ADC 的物理采样时刻，
+ * 不能替代数字滤波器群延迟的实测。用 valid 判有效，时间戳为 0 也合法。 */
+typedef struct {
+    uint32_t started_us;
+    uint32_t ready_us;
+    bool valid;
+} spm_ads1220_timing_t;
+
 spm_ads1220_status_t spm_ads1220_init(
     spm_ads1220_t *adc,
     const spm_ads1220_transport_t *transport,
@@ -91,6 +100,11 @@ spm_ads1220_status_t spm_ads1220_read_channel(
     spm_ads1220_t *adc,
     uint8_t channel,
     int32_t *raw_counts);
+spm_ads1220_status_t spm_ads1220_read_channel_timed(
+    spm_ads1220_t *adc,
+    uint8_t channel,
+    int32_t *raw_counts,
+    spm_ads1220_timing_t *timing);
 spm_ads1220_status_t spm_ads1220_sleep(spm_ads1220_t *adc);
 spm_ads1220_status_t spm_ads1220_wakeup(spm_ads1220_t *adc);
 

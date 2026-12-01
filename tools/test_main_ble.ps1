@@ -25,7 +25,7 @@ try {
         }
     }
     $executable = Join-Path $OutputDirectory 'main-ble-tests.exe'
-    & $gxx '-std=c++11' '-Wall' '-Wextra' '-Werror' '-I' (Join-Path $root 'tests/firmware_mocks') @arguments (Join-Path $root 'tests/test_main_ble.cpp') @objects '-o' $executable
+    & $gxx '-std=c++11' '-Wall' '-Wextra' '-Werror' '-DSPM_HAS_MPU6050=1' '-DSPM_PIN_I2C_SDA=17' '-DSPM_PIN_I2C_SCL=47' '-I' (Join-Path $root 'tests/firmware_mocks') @arguments (Join-Path $root 'tests/test_main_ble.cpp') @objects '-o' $executable
     if ($LASTEXITCODE -ne 0) { throw 'Actual main.cpp mock-BLE test compilation failed' }
     $frames = & $executable
     $testExitCode = $LASTEXITCODE

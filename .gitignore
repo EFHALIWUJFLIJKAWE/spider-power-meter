@@ -10,3 +10,5 @@ build/
 *.log
 .vscode/
 .idea/
+/research/vendor-benchmark/artifacts/
+/research/vendor-benchmark/rea-evidence.json

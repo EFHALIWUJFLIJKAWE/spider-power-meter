@@ -181,6 +181,10 @@ struct Runtime {
     int32_t unfiltered_raw_counts[SPM_STRAIN_ADC_MAX_CHANNELS];
     int32_t raw_counts[SPM_STRAIN_ADC_MAX_CHANNELS];
     int32_t history[SPM_STRAIN_ADC_MAX_CHANNELS][kMedianHistoryLength];
+#if SPM_HAS_MPU6050
+    float history_omega_rad_s[kMedianHistoryLength];
+    spm_imu_omega_match_t history_omega_match[kMedianHistoryLength];
+#endif
     uint8_t history_count;
     uint8_t history_index;
     bool adc_available;
@@ -244,6 +248,10 @@ uint32_t g_missed_imu_slots = 0u;
 uint32_t g_imu_rate_window_ms = 0u;
 uint32_t g_imu_rate_window_samples = 0u;
 uint16_t g_imu_observed_rate_tenths_hz = 0u;
+spm_imu_omega_history_t g_imu_omega_history = {};
+uint32_t g_power_alignment_misses = 0u;
+uint32_t g_power_alignment_holds = 0u;
+uint32_t g_max_bridge_skew_us = 0u;
 #endif
 void service_imu_task();
 float g_latest_imu_temperature_c = NAN;
@@ -663,7 +671,7 @@ void try_recover_adc(uint32_t now_ms)
  * - 24 位有符号数正确符号扩展；
  * - 配置寄存器读回校验失败时禁止功率输出。
  */
-bool read_strain_adc(uint8_t channel, int32_t *raw_counts)
+bool read_strain_adc(uint8_t channel, int32_t *raw_counts, spm_ads1220_timing_t *timing)
 {
     if (raw_counts == nullptr || !is_board_adc_configured()) {
         return false;
@@ -671,9 +679,10 @@ bool read_strain_adc(uint8_t channel, int32_t *raw_counts)
 
 #if SPM_ADC_BACKEND == SPM_ADC_BACKEND_ADS1220
     return g_ads1220_ready &&
-           spm_ads1220_read_channel(&g_ads1220, channel, raw_counts) == SPM_ADS1220_OK;
+           spm_ads1220_read_channel_timed(&g_ads1220, channel, raw_counts, timing) == SPM_ADS1220_OK;
 #else
     (void)channel;
+    (void)timing;
     return false;
 #endif
 }
@@ -848,10 +857,26 @@ bool measurement_temperature_ready(const spm_calibration_t &calibration, uint32_
     return !calibration_uses_temperature(calibration) || zero_temperature_available(now_ms);
 }
 
+bool measurement_motion_ready(uint32_t now_ms)
+{
+#if SPM_HAS_MPU6050
+    /* 掉线、陀螺仪零偏未就绪、采样超龄都会使运动证据失效。
+     * 这时清零只是撤销旧值，不代表确认停踩；即使 ADC 自身正常，也不能发有效 0 W。 */
+    return g_mpu6050_available && g_runtime.imu_cadence.calibrated &&
+        g_runtime.imu_rotation_axis.bias_calibrated &&
+        now_ms - g_runtime.imu_cadence.last_sample_ms <= SPM_IMU_MAX_SAMPLE_GAP_MS;
+#else
+    (void)now_ms;
+    return true;
+#endif
+}
+
 bool measurement_output_valid(uint32_t now_ms)
 {
-    // 采样和发布不同步：最后一帧有效不代表发包时温度仍然新鲜。
+    /* 采样和发布不同步：一帧采到时有效，排到发包时可能已经过期。
+     * 送出功率前重查运动证据及所需温度；无效时仍可看私有诊断中的 ADC 数据。 */
     return g_runtime.adc_available && g_runtime.measurement_valid &&
+           measurement_motion_ready(now_ms) &&
            measurement_temperature_ready(measurement_calibration(), now_ms);
 }
 
@@ -1144,6 +1169,9 @@ void update_imu_cadence(uint32_t now_ms)
     } else if ((interrupt_status & 0x01u) == 0u) {
         return;  // 未就绪不刷新采样时间，也不补造过去的样本。
     }
+    /* 用主控观测到 IMU 就绪的时刻来对齐桥路，不用之后 I2C 读完的时刻。
+     * 只有接下来的突发寄存器读取成功，才有观测可写入角速度历史。 */
+    const uint32_t ready_observed_us = micros();
     if (!g_mpu6050_available ||
         !mpu6050_read_registers(0x3Bu, raw_bytes, sizeof(raw_bytes))) {
         g_mpu6050_available = false;
@@ -1221,6 +1249,16 @@ void update_imu_cadence(uint32_t now_ms)
         g_runtime.cadence_estimate.cadence_rpm = 0.0f;
         g_runtime.cadence_estimate.low_confidence = true;
     }
+    /* 只保存新鲜、非冲击的正向旋转估计。停转或不可信时清除配对，
+     * 下次起步不能继续乘停转之前的速度。圈计数仍走独立的踏频状态机。 */
+    const spm_cadence_estimate_t &estimate = g_runtime.cadence_estimate;
+    if (estimate.moving && !estimate.shock_detected &&
+        g_runtime.imu_cadence.last_sample_ms == now_ms && estimate.angular_velocity_rad_s > 0.0f) {
+        spm_imu_omega_push(&g_imu_omega_history, ready_observed_us, estimate.angular_velocity_rad_s);
+    } else if (g_imu_omega_history.count != 0u) {
+        g_imu_omega_history.count = 0u;
+        memset(g_runtime.history_omega_match, 0, sizeof(g_runtime.history_omega_match));
+    }
 }
 #endif
 
@@ -1248,6 +1286,8 @@ void service_imu_task()
         /* 断流后下一段必须重新建立相位，不能跨越缺失样本拼整圈。 */
         g_runtime.imu_cadence.angle_initialized = false;
         g_runtime.imu_cadence.gravity_aligned = false;
+        g_imu_omega_history.count = 0u;
+        memset(g_runtime.history_omega_match, 0, sizeof(g_runtime.history_omega_match));
     }
     /* 运动链路停转/丢失时立即撤销旧功率，不能等下一帧或旧圈周期超时。
      * 只在此前确实运动时清历史，静止预热不反复重置有效扭矩。 */
@@ -2259,6 +2299,29 @@ void record_acquisition_timing(uint32_t started_us)
     g_sampling_overrun = elapsed_us > kSampleIntervalUs;
 }
 
+#if SPM_HAS_MPU6050
+bool select_power_omega(uint8_t newest_index, float &omega)
+{
+    /* 转速为零时这里无需匹配旋转历史；但是否能发有效 0 W，仍由外层的运动时效等门控判定。 */
+    omega = 0.0f;
+    if (g_runtime.state.angular_velocity_rad_s <= 0.0f) return true;
+    /* 预热不满三帧时扭矩用最新读数，角速度也用最新帧的配对。
+     * 之后用三帧中间的时间槽作为名义时刻：中值按读数大小选，实际可能来自别的槽，
+     * 后续扭矩低通的相位也尚未补偿，实际延迟仍需上台架测量。 */
+    const uint8_t aligned_index = g_runtime.history_count == kMedianHistoryLength
+        ? (newest_index + kMedianHistoryLength - 1u) % kMedianHistoryLength
+        : newest_index;
+    const auto match = g_runtime.history_omega_match[aligned_index];
+    if (match == SPM_IMU_OMEGA_UNAVAILABLE) {
+        ++g_power_alignment_misses;
+        return false;
+    }
+    omega = g_runtime.history_omega_rad_s[aligned_index];
+    if (match == SPM_IMU_OMEGA_HELD) ++g_power_alignment_holds;
+    return true;
+}
+#endif
+
 bool sample_and_update_power(uint32_t now_ms)
 {
     const uint32_t acquisition_started_us = micros();
@@ -2283,14 +2346,27 @@ bool sample_and_update_power(uint32_t now_ms)
         }
     }
 
+    const uint8_t newest_index = g_runtime.history_index;
+#if SPM_HAS_MPU6050
+    uint32_t first_bridge_us = 0u;
+    uint32_t last_bridge_us = 0u;
+    bool all_bridges_timed = true;
+#endif
     for (uint8_t channel = 0; channel < calibration.channel_count; ++channel) {
         int32_t raw = 0;
-        if (!read_strain_adc(channel, &raw)) {
+        spm_ads1220_timing_t timing = {};
+        if (!read_strain_adc(channel, &raw, &timing)) {
             frame_valid = false;
             break;
         }
         g_runtime.unfiltered_raw_counts[channel] = raw;
-        g_runtime.history[channel][g_runtime.history_index] = raw;
+        g_runtime.history[channel][newest_index] = raw;
+#if SPM_HAS_MPU6050
+        const uint32_t midpoint = timing.started_us + (timing.ready_us - timing.started_us) / 2u;
+        if (channel == 0u) first_bridge_us = midpoint;
+        last_bridge_us = midpoint;
+        all_bridges_timed = all_bridges_timed && timing.valid;
+#endif
     }
 #if SPM_ADC_BACKEND == SPM_ADC_BACKEND_ADS1220
     /* 寄存器通信正常不代表转换链路正常。双通道采集若超过一个 25 Hz 周期，
@@ -2334,6 +2410,19 @@ bool sample_and_update_power(uint32_t now_ms)
 
     g_runtime.adc_available = true;
     g_runtime.consecutive_adc_failures = 0u;
+#if SPM_HAS_MPU6050
+    auto &match = g_runtime.history_omega_match[newest_index];
+    match = SPM_IMU_OMEGA_UNAVAILABLE;
+    if (all_bridges_timed && calibration.channel_count != 0u) {
+        const uint32_t skew_us = last_bridge_us - first_bridge_us;
+        if (skew_us > g_max_bridge_skew_us) g_max_bridge_skew_us = skew_us;
+        /* ADS1220 先采桥 1、再采桥 2：各自取 START/SYNC 到观测 DRDY 的中点，
+         * 再取两中点的中心查询角速度；单桥时 skew_us 为 0。这样不误用读完 ADC 时的最新速度。
+         * maxBridgeSkewUs 是两桥名义时刻之差，不是传感器群延迟；无符号相减支持计时回卷。 */
+        match = spm_imu_omega_at(&g_imu_omega_history, first_bridge_us + skew_us / 2u,
+                                 &g_runtime.history_omega_rad_s[newest_index]);
+    }
+#endif
     if (g_runtime.history_count < kMedianHistoryLength) {
         ++g_runtime.history_count;
     }
@@ -2365,14 +2454,17 @@ bool sample_and_update_power(uint32_t now_ms)
     pipeline_input.vibration_g = g_runtime.cadence_estimate.vibration_g;
     pipeline_input.moving = g_runtime.state.is_moving;
     pipeline_input.shock_detected = g_runtime.cadence_estimate.shock_detected;
-    pipeline_input.measurement_valid = measurement_temperature_ready(calibration, now_ms);
+    pipeline_input.measurement_valid = measurement_motion_ready(now_ms) &&
+        measurement_temperature_ready(calibration, now_ms);
     pipeline_input.zero_tracking_allowed = !g_zero_capture_active &&
         !g_runtime.calibration_session.active && stationary_motion_verified(millis()) &&
         (!calibration_uses_temperature(calibration) || zero_temperature_available(millis()));
     pipeline_input.timestamp_ms = now_ms;
 #if SPM_HAS_MPU6050
-    pipeline_input.angular_velocity_rad_s = g_runtime.state.angular_velocity_rad_s;
     pipeline_input.angular_velocity_valid = true;
+    const bool omega_ok = select_power_omega(newest_index, pipeline_input.angular_velocity_rad_s);
+    /* 转动中找不到可信配对就判测量无效，不回退到平均踏频，也不把 ADC 标成掉线。 */
+    pipeline_input.measurement_valid = pipeline_input.measurement_valid && omega_ok;
 #endif
 
     g_runtime.measurement_valid = spm_signal_pipeline_update(
@@ -2400,6 +2492,7 @@ bool sample_and_update_power(uint32_t now_ms)
 
 void notify_cycling_power()
 {
+    /* 标准 CPS 测量帧没有本项目的测量无效标志；无效时不发送，别用 0 W 占位。 */
     if (!measurement_output_valid(millis()) ||
         !g_runtime.calibration.valid || g_runtime.calibration_session.active ||
         !g_cps_measurement.notifyEnabled()) {
@@ -2467,6 +2560,12 @@ void emit_periodic_status(uint32_t now_ms)
     Serial.print(g_latest_gyro_magnitude_dps, 1);
     Serial.print(" imuMoving=");
     Serial.print(g_runtime.cadence_estimate.moving ? "yes" : "no");
+    Serial.print(" maxBridgeSkewUs=");
+    Serial.print(g_max_bridge_skew_us);
+    Serial.print(" alignMiss=");
+    Serial.print(g_power_alignment_misses);
+    Serial.print(" alignHold=");
+    Serial.print(g_power_alignment_holds);
 #endif
     Serial.print(" maxAcqUs=");
     Serial.print(g_max_acquisition_us);

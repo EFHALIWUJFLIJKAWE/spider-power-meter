@@ -1,0 +1,102 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SPM: PlatformIO Build",
+      "type": "shell",
+      "command": "pio",
+      "args": [
+        "run",
+        "-d",
+        "${workspaceFolder}/firmware",
+        "-e",
+        "spm_nrf52840_dk"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "SPM: PlatformIO Upload",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/tools/platformio_upload_checked.ps1"
+      ],
+      "group": "build",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "SPM: PlatformIO Monitor",
+      "type": "shell",
+      "command": "pio",
+      "args": [
+        "device",
+        "monitor",
+        "-d",
+        "${workspaceFolder}/firmware",
+        "-e",
+        "spm_nrf52840_dk"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SPM: Project Check",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/tools/check_project.ps1"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "SPM: CMake Configure",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "-S",
+        "${workspaceFolder}/firmware",
+        "-B",
+        "${workspaceFolder}/firmware/build"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "SPM: CMake Build",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "${workspaceFolder}/firmware/build"
+      ],
+      "group": "build",
+      "dependsOn": "SPM: CMake Configure",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "SPM: CMake Test",
+      "type": "shell",
+      "command": "ctest",
+      "args": [
+        "--test-dir",
+        "${workspaceFolder}/firmware/build",
+        "--output-on-failure"
+      ],
+      "group": "test",
+      "dependsOn": "SPM: CMake Build",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "Path": "<LOCAL_HOME>\\Documents\\Codex\\2026-06-19\\new-chat\\spider-power-meter\\pla\\src\\main.cpp",
+    "Hash": "F46DFF5B55B60C20DB3F739967CAC3D038A65CD18C96586046AAA1059FAD2389"
+  },
+  {
+    "Path": "<LOCAL_HOME>\\Documents\\Codex\\2026-06-19\\new-chat\\spider-power-meter\\pla\\src\\app\\app_config.h",
+    "Hash": "EE9F125905BEE98355AD1FB75C8F9240F309205B69570EABFD3A6E167E7AB1E5"
+  },
+  {
+    "Path": "<LOCAL_HOME>\\Documents\\Codex\\2026-06-19\\new-chat\\spider-power-meter\\pla\\platformio.ini",
+    "Hash": "6C7F3B60EB3CDB2DE990FA57DC0C06C8003AEDA10FD6A2E5DC196710AE74E3A7"
+  },
+  {
+    "Path": "<LOCAL_HOME>\\Documents\\Codex\\2026-06-19\\new-chat\\spider-power-meter\\miniprogram\\utils\\ble.js",
+    "Hash": "DB652DD232AA05A3975C4552F044A7CE2777B7D0619D88D56BAA42B9F59FCC99"
+  },
+  {
+    "Path": "<LOCAL_HOME>\\Documents\\Codex\\2026-06-19\\new-chat\\spider-power-meter\\miniprogram\\utils\\protocol.js",
+    "Hash": "E8C296B4E17F59C5EF5935BF66728809780D4409F092E0B90282B2A81308C1F2"
+  },
+  {
+    "Path": "<LOCAL_HOME>\\Documents\\Codex\\2026-06-19\\new-chat\\spider-power-meter\\miniprogram\\pages\\dashboard\\dashboard.js",
+    "Hash": "ECDA2E91485D17D579E2BD6ED7A362FC6D05D87F07727CC400BB3EE8E1444ACF"
+  },
+  {
+    "Path": "<LOCAL_HOME>\\Documents\\Codex\\2026-06-19\\new-chat\\spider-power-meter\\miniprogram\\pages\\dashboard\\dashboard.wxml",
+    "Hash": "0A60DEF25BA1B87044A67D9A266C902E24F05EF132E1CA7F49B5EDB8E89A6FC1"
+  },
+  {
+    "Path": "<LOCAL_HOME>\\Documents\\Codex\\2026-06-19\\new-chat\\spider-power-meter\\miniprogram\\tests\\test_ble_polling.js",
+    "Hash": "4DC398BBE6F35FFE17AC014B17535E028C5150C4969D39152198E2E9112D5E81"
+  },
+  {
+    "Path": "<LOCAL_HOME>\\Documents\\Codex\\2026-06-19\\new-chat\\spider-power-meter\\pla\\miniprogram\\utils\\ble.js",
+    "Hash": "C1A05C9288F962F8901283FA35247FFB8B49056787460E0914D649BF55F36832"
+  },
+  {
+    "Path": "<LOCAL_HOME>\\Documents\\Codex\\2026-06-19\\new-chat\\spider-power-meter\\pla\\miniprogram\\utils\\protocol.js",
+    "Hash": "E8C296B4E17F59C5EF5935BF66728809780D4409F092E0B90282B2A81308C1F2"
+  },
+  {
+    "Path": "<LOCAL_HOME>\\Documents\\Codex\\2026-06-19\\new-chat\\spider-power-meter\\pla\\miniprogram\\pages\\dashboard\\dashboard.js",
+    "Hash": "46DD8777F75D396182AEF0DE108B884A025A64053574DFF5F50714BC3A952B64"
+  },
+  {
+    "Path": "<LOCAL_HOME>\\Documents\\Codex\\2026-06-19\\new-chat\\spider-power-meter\\pla\\miniprogram\\pages\\dashboard\\dashboard.wxml",
+    "Hash": "0B73F8EAAB0998087DEAA93CCB9940EC11FE8EB3425ED50BE63AEE7CD981DDE0"
+  },
+  {
+    "Path": "<LOCAL_HOME>\\Documents\\Codex\\2026-06-19\\new-chat\\spider-power-meter\\pla\\miniprogram\\tests\\test_ble_polling.js",
+    "Hash": "4DC398BBE6F35FFE17AC014B17535E028C5150C4969D39152198E2E9112D5E81"
+  }
+]

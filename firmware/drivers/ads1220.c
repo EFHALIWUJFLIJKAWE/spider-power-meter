@@ -97,12 +97,11 @@ static spm_ads1220_status_t read_registers(
     return SPM_ADS1220_OK;
 }
 
-static spm_ads1220_status_t wait_for_data_ready(spm_ads1220_t *adc)
+static spm_ads1220_status_t wait_for_data_ready(
+    spm_ads1220_t *adc, uint32_t started_us, uint32_t *ready_us)
 {
     uint32_t waited_us = 0u;
     const uint32_t poll_us = 50u;
-    const uint32_t started_us = adc->transport.now_us != 0
-        ? adc->transport.now_us(adc->transport.context) : 0u;
 
     for (;;) {
         /* 无符号相减兼容 micros 回卷；抢占期间也计入预算。回调本身仍须有界。 */
@@ -112,7 +111,10 @@ static spm_ads1220_status_t wait_for_data_ready(spm_ads1220_t *adc)
         if (waited_us >= adc->config.drdy_timeout_us) {
             return SPM_ADS1220_TIMEOUT;
         }
-        if (adc->transport.drdy_low(adc->transport.context)) return SPM_ADS1220_OK;
+        if (adc->transport.drdy_low(adc->transport.context)) {
+            *ready_us = started_us + waited_us;
+            return SPM_ADS1220_OK;
+        }
         const uint32_t remaining_us = adc->config.drdy_timeout_us - waited_us;
         const uint32_t step_us = remaining_us < poll_us ? remaining_us : poll_us;
         adc->transport.delay_us(adc->transport.context, step_us);
@@ -120,7 +122,8 @@ static spm_ads1220_status_t wait_for_data_ready(spm_ads1220_t *adc)
     }
 }
 
-static spm_ads1220_status_t configure_channel(spm_ads1220_t *adc, uint8_t channel)
+static spm_ads1220_status_t configure_channel(
+    spm_ads1220_t *adc, uint8_t channel, uint32_t *started_us)
 {
     uint8_t gain_bits = 0u;
     uint8_t register0;
@@ -135,6 +138,9 @@ static spm_ads1220_status_t configure_channel(spm_ads1220_t *adc, uint8_t channe
     }
     adc->registers[0] = register0;
     adc->active_channel = channel;
+    if (started_us != 0 && adc->transport.now_us != 0) {
+        *started_us = adc->transport.now_us(adc->transport.context);
+    }
     return send_command(adc, ADS1220_COMMAND_START_SYNC);
 }
 
@@ -186,7 +192,7 @@ spm_ads1220_status_t spm_ads1220_init(
         return SPM_ADS1220_CONFIGURATION_ERROR;
     }
 
-    status = configure_channel(adc, 0u);
+    status = configure_channel(adc, 0u, 0);
     adc->initialized = status == SPM_ADS1220_OK;
     return status;
 }
@@ -196,11 +202,24 @@ spm_ads1220_status_t spm_ads1220_read_channel(
     uint8_t channel,
     int32_t *raw_counts)
 {
+    return spm_ads1220_read_channel_timed(adc, channel, raw_counts, 0);
+}
+
+spm_ads1220_status_t spm_ads1220_read_channel_timed(
+    spm_ads1220_t *adc,
+    uint8_t channel,
+    int32_t *raw_counts,
+    spm_ads1220_timing_t *timing)
+{
     uint8_t tx[4] = {ADS1220_COMMAND_RDATA, 0u, 0u, 0u};
     uint8_t rx[4] = {0u};
     uint32_t raw;
+    uint32_t started_us = 0u;
+    uint32_t ready_us = 0u;
     spm_ads1220_status_t status;
 
+    /* 先清空调用方的窗口，任一步失败都不会把上一帧时间误当成本帧。 */
+    if (timing != 0) memset(timing, 0, sizeof(*timing));
     if (adc == 0 || raw_counts == 0) {
         return SPM_ADS1220_INVALID_ARGUMENT;
     }
@@ -211,11 +230,11 @@ spm_ads1220_status_t spm_ads1220_read_channel(
         return SPM_ADS1220_INVALID_CHANNEL;
     }
 
-    status = configure_channel(adc, channel);
+    status = configure_channel(adc, channel, &started_us);
     if (status != SPM_ADS1220_OK) {
         return status;
     }
-    status = wait_for_data_ready(adc);
+    status = wait_for_data_ready(adc, started_us, &ready_us);
     if (status != SPM_ADS1220_OK) {
         return status;
     }
@@ -228,6 +247,12 @@ spm_ads1220_status_t spm_ads1220_read_channel(
         raw |= 0xFF000000u;
     }
     *raw_counts = (int32_t)raw;
+    /* DRDY 就绪还不够，必须读到转换结果才提交窗口；没有微秒时钟时仍可读数，但不参与对时。 */
+    if (timing != 0 && adc->transport.now_us != 0) {
+        timing->started_us = started_us;
+        timing->ready_us = ready_us;
+        timing->valid = true;
+    }
     return SPM_ADS1220_OK;
 }
 

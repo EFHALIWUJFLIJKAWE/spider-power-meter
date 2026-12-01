@@ -25,6 +25,25 @@ typedef struct {
     bool accel_fusion_active;
 } spm_cadence_estimate_t;
 
+/* 200 Hz 短历史只用于桥路时间对齐，不回写踏频状态机。 */
+#define SPM_IMU_OMEGA_HISTORY_SIZE 8u
+typedef struct {
+    uint32_t time_us[SPM_IMU_OMEGA_HISTORY_SIZE];
+    float rad_s[SPM_IMU_OMEGA_HISTORY_SIZE];
+    uint8_t count;
+    uint8_t next;
+} spm_imu_omega_history_t;
+
+typedef enum {
+    SPM_IMU_OMEGA_UNAVAILABLE = 0,  /* 缺少可信时间配对，不能当成 0 rad/s。 */
+    SPM_IMU_OMEGA_MATCHED,          /* 命中真实观测，或用前后观测插值。 */
+    SPM_IMU_OMEGA_HELD             /* 目标稍晚于最后观测，短时沿用该值。 */
+} spm_imu_omega_match_t;
+
+void spm_imu_omega_push(spm_imu_omega_history_t *history, uint32_t time_us, float rad_s);
+spm_imu_omega_match_t spm_imu_omega_at(
+    const spm_imu_omega_history_t *history, uint32_t time_us, float *rad_s);
+
 typedef struct {
     float axis_x;
     float axis_y;

@@ -1,0 +1,20 @@
+{
+  "finalSha256": "2c9402a7f35c846a8de0bc209c03a56905dfcb2930fb6e3e0ba1a8d8ebea419a",
+  "nativeTracks": 786,
+  "nativeVias": 207,
+  "microviasL1L2": 38,
+  "assignedModels": 71,
+  "groundPoursRebuilt": 2,
+  "thicknessIncludingMaskMm": 1.020015,
+  "hdiNominalMinimumsMm": {
+    "sameNetHoleGap": 0.334898,
+    "differentNetHoleGap": 0.374999,
+    "holeToRoutedEdge": 1.300118,
+    "holeToDifferentNetTrack": 0.267716
+  },
+  "kicad": {
+    "violations": 0,
+    "unconnected": 0,
+    "schematicParity": 0
+  }
+}

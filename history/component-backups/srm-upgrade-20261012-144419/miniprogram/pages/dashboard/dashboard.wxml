@@ -1,0 +1,297 @@
+<view class="page-shell">
+  <view class="app-header">
+    <view>
+      <text class="app-kicker">SPIDER POWER</text>
+      <text class="app-title">功率仪表</text>
+    </view>
+    <view class="connection-badge {{connected ? 'is-online' : ''}}">
+      <view class="connection-dot"></view>
+      <text>{{connected ? '已连接' : '待连接'}}</text>
+    </view>
+  </view>
+
+  <view class="live-overview">
+    <view class="power-readout">
+      <text class="readout-label">当前功率</text>
+      <view class="power-number">
+        <text>{{telemetry.power}}</text>
+        <text>W</text>
+      </view>
+      <view class="readout-footer">
+        <text>3 秒均值 {{telemetry.powerAvg3s}} W</text>
+        <text>{{device.sampleRate}}</text>
+      </view>
+    </view>
+    <view class="quick-metrics">
+      <view class="quick-metric cadence-metric">
+        <text>踏频</text>
+        <view class="metric-stack">
+          <view><text>{{telemetry.cadence}}</text><text>rpm</text></view>
+          <text>{{telemetry.cadenceQuality}}</text>
+        </view>
+      </view>
+      <view class="quick-metric torque-metric">
+        <text>扭矩</text>
+        <view><text>{{telemetry.torque}}</text><text>Nm</text></view>
+      </view>
+      
+    </view>
+  </view>
+
+  <view class="device-panel">
+    <view class="section-topline">
+      <text class="section-label">设备</text>
+      <text class="section-state">{{connectionState}}</text>
+    </view>
+    <view class="search-field">
+      <text class="search-symbol">⌕</text>
+      <input value="{{deviceSearch}}" bindinput="onDeviceSearchInput" placeholder="输入 Spider 设备名称" />
+    </view>
+    <view class="command-grid">
+      <button class="command-button primary" bindtap="scanDevice">搜索</button>
+      <button class="command-button blue" bindtap="connectDevice">连接</button>
+      <button class="command-button muted" bindtap="disconnectDevice">断开</button>
+    </view>
+    <view class="device-summary">
+      <view><text>Spider</text><text>{{device.name}}</text></view>
+      <view><text>已发现</text><text>{{discoveredCount}} 台</text></view>
+    </view>
+    <text class="status-message">{{statusMessage}}</text>
+  </view>
+
+  <scroll-view class="tabs-scroll" scroll-x="true" show-scrollbar="false">
+    <view class="segmented-control">
+      <block wx:for="{{tabs}}" wx:key="key">
+        <view class="segment {{currentTab === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="switchTab" style="width: 173rpx; display: block; box-sizing: border-box">
+          <text>{{item.label}}</text>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <block wx:if="{{currentTab === 'realtime'}}">
+    <view class="section-block chart-section">
+      <view class="section-topline">
+        <view>
+          <text class="section-label">实时趋势</text>
+          <text class="section-title">功率输出</text>
+        </view>
+        <text class="soft-badge">零点 σ {{telemetry.zeroSigma}}</text>
+      </view>
+      <canvas canvas-id="powerChart" class="chart-canvas"></canvas>
+      <view class="trend-footnote">
+        <text>事件间隔 {{telemetry.cadenceEventMs}} ms</text>
+        <text>峰值 {{telemetry.torquePeak}} Nm</text>
+      </view>
+    </view>
+
+    <view class="section-block cadence-section">
+      <view class="section-topline">
+        <view>
+          <text class="section-label">踏频检测</text>
+          <text class="section-title">IMU 实时解算</text>
+        </view>
+        <text class="soft-badge {{telemetry.cadenceTone}}">{{telemetry.cadenceQuality}}</text>
+      </view>
+
+      <view class="cadence-summary">
+        <view class="cadence-primary">
+          <text>{{telemetry.cadence}}</text>
+          <text>rpm</text>
+        </view>
+        <view class="cadence-facts">
+          <view><text>转动</text><text>{{telemetry.sensor.moving ? '是' : '否'}}</text></view>
+          <view><text>单圈周期</text><text>{{telemetry.cadenceEventMs}} ms</text></view>
+          <view><text>累计圈数</text><text>{{telemetry.sensor.revolutions}}</text></view>
+        </view>
+      </view>
+
+      <canvas canvas-id="cadenceChart" class="cadence-chart"></canvas>
+
+      <view class="axis-list">
+        <block wx:for="{{axisBars}}" wx:key="axis">
+          <view class="axis-row {{item.active ? 'is-active' : ''}}">
+            <text>{{item.axis}}</text>
+            <view class="axis-track"><view class="axis-fill" style="width: {{item.percent}}%;"></view></view>
+            <text>{{item.value}} °/s</text>
+          </view>
+        </block>
+      </view>
+
+      <view class="cadence-footer">
+        <text>当前主轴 {{telemetry.sensor.axisLabel}}</text>
+        <text>振动 {{telemetry.sensor.vibrationG}} g</text>
+        <text>采样龄期 {{telemetry.sensor.sampleAgeMs === null ? '--' : telemetry.sensor.sampleAgeMs}} ms</text>
+      </view>
+    </view>
+
+    <view class="section-block">
+      <view class="section-topline">
+        <view>
+          <text class="section-label">参考对标</text>
+          <text class="section-title">实时差值</text>
+        </view>
+        <text class="soft-badge {{referenceConnected ? 'good-badge' : 'warn-badge'}}">{{comparison.liveDelta}}</text>
+      </view>
+      <view class="detail-list">
+        <view class="detail-row"><text>参考设备</text><text>{{reference.name}}</text></view>
+        <view class="detail-row"><text>功率 / 踏频</text><text>{{reference.power}} W / {{reference.cadence}} rpm</text></view>
+      </view>
+      <view class="command-grid compare-actions">
+        <button class="command-button teal" bindtap="connectReference">连接参考</button>
+        <button class="command-button green" bindtap="startComparison">开始记录</button>
+        <button class="command-button blue" bindtap="finishComparison">分析</button>
+      </view>
+      <button class="text-command" bindtap="exportSessionLog">导出当前 CSV</button>
+      <text class="status-message">{{comparison.recording ? '正在同步记录 Spider 与参考功率计数据' : comparison.reportText}}</text>
+    </view>
+
+    <view class="section-block">
+      <view class="section-topline">
+        <view>
+          <text class="section-label">工程遥测</text>
+          <text class="section-title">信号质量</text>
+        </view>
+      </view>
+      <view class="detail-list">
+        <block wx:for="{{monitorRows}}" wx:key="label">
+          <view class="detail-row"><text>{{item.label}}</text><text>{{item.value}}</text></view>
+        </block>
+      </view>
+    </view>
+  </block>
+
+  <block wx:if="{{currentTab === 'device'}}">
+    <view class="section-block">
+      <view class="section-topline">
+        <view>
+          <text class="section-label">设备资料</text>
+          <text class="section-title">版本与能力</text>
+        </view>
+        <text class="soft-badge {{connected ? 'good-badge' : 'warn-badge'}}">{{connected ? '在线' : '未连接'}}</text>
+      </view>
+      <view class="detail-list">
+        <block wx:for="{{deviceRows}}" wx:key="label">
+          <view class="detail-row"><text>{{item.label}}</text><text>{{item.value}}</text></view>
+        </block>
+      </view>
+    </view>
+  </block>
+
+  <block wx:if="{{currentTab === 'calibration'}}">
+    <view class="section-block">
+      <view class="section-topline">
+        <view>
+          <text class="section-label">候选标定</text>
+          <text class="section-title">先验证，再生效</text>
+        </view>
+        <text class="soft-badge {{calibration.sessionActive ? 'good-badge' : 'warn-badge'}}">{{calibration.sessionActive ? '进行中' : '未开始'}}</text>
+      </view>
+      <text class="helper-text">所有改动先写入候选配置。零点质量和 SRM 稳定区间通过后，才允许原子保存。</text>
+      <view class="command-grid calibration-actions">
+        <button class="command-button blue" bindtap="beginCandidate">新建候选</button>
+        <button class="command-button green" bindtap="zeroCalibration">采集零点</button>
+        <button class="command-button muted" bindtap="rollbackCandidate">放弃候选</button>
+      </view>
+      <view class="detail-list">
+        <view class="detail-row"><text>设备 ACK</text><text>{{calibration.lastAck}}</text></view>
+        <view class="detail-row"><text>质量门控</text><text>零点 {{calibration.zeroReady ? '通过' : '待验证'}} · SRM {{calibration.referenceReady ? '通过' : '待验证'}}</text></view>
+      </view>
+    </view>
+
+    <view class="section-block">
+      <view class="section-topline">
+        <view>
+          <text class="section-label">通道参数</text>
+          <text class="section-title">候选配置</text>
+        </view>
+      </view>
+      <view class="form-list">
+        <view class="form-row"><input value="{{candidate.channel}}" data-field="channel" bindinput="onCandidateField" type="number" placeholder="通道，从 0 开始" /><text>channel</text></view>
+        <view class="form-row"><input value="{{candidate.zero}}" data-field="zero" bindinput="onCandidateField" type="number" placeholder="零点 offset" /><text>count</text></view>
+        <view class="form-row"><input value="{{candidate.scale}}" data-field="scale" bindinput="onCandidateField" type="digit" placeholder="扭矩比例" /><text>Nm/count</text></view>
+        <view class="form-row"><input value="{{candidate.weight}}" data-field="weight" bindinput="onCandidateField" type="digit" placeholder="融合权重" /><text>weight</text></view>
+        <view class="form-row"><input value="{{candidate.zeroTemp}}" data-field="zeroTemp" bindinput="onCandidateField" type="digit" placeholder="零漂" /><text>count/°C</text></view>
+        <view class="form-row"><input value="{{candidate.gainTemp}}" data-field="gainTemp" bindinput="onCandidateField" type="digit" placeholder="增益漂移" /><text>1/°C</text></view>
+        <view class="form-row"><input value="{{candidate.temperatureRef}}" data-field="temperatureRef" bindinput="onCandidateField" type="digit" placeholder="温补参考温度" /><text>°C</text></view>
+      </view>
+      <view class="command-grid calibration-actions">
+        <button class="command-button blue" bindtap="sendCandidateParameters">发送参数</button>
+        <button class="command-button muted" bindtap="togglePrecision">采样能力</button>
+      </view>
+    </view>
+
+    <view class="section-block">
+      <view class="section-topline">
+        <view>
+          <text class="section-label">SRM 对标判定</text>
+          <text class="section-title">提交与保存</text>
+        </view>
+        <text class="soft-badge {{comparison.report && comparison.report.passed ? 'good-badge' : 'warn-badge'}}">{{comparison.report ? (comparison.report.passed ? '通过' : '未通过') : '未分析'}}</text>
+      </view>
+      <view class="form-row"><input value="{{comparison.offsetInput}}" bindinput="onOffsetInput" type="digit" placeholder="时间偏移，可留空自动对齐" /><text>ms</text></view>
+      <view class="command-grid calibration-actions">
+        <button class="command-button teal" bindtap="importReferenceCsv">导入 CSV</button>
+        <button class="command-button green" bindtap="submitComparison">提交结果</button>
+        <button class="command-button blue" bindtap="commitCandidate">通过后保存</button>
+      </view>
+      <text class="status-message">{{comparison.reportText}}</text>
+    </view>
+  </block>
+
+  <block wx:if="{{currentTab === 'diagnostics'}}">
+    <view class="section-block">
+      <view class="section-topline">
+        <view>
+          <text class="section-label">踏频传感器</text>
+          <text class="section-title">MPU 健康状态</text>
+        </view>
+        <text class="soft-badge {{telemetry.sensor.online && telemetry.sensor.sampleFresh ? 'good-badge' : 'warn-badge'}}">{{telemetry.sensor.online ? '在线' : '离线'}}</text>
+      </view>
+      <view class="sensor-health-strip">
+        <view class="health-cell"><text>校准</text><text>{{telemetry.sensor.calibrated ? '完成' : '等待'}}</text></view>
+        <view class="health-cell"><text>主轴</text><text>{{telemetry.sensor.axisLabel}}</text></view>
+        <view class="health-cell"><text>冲击</text><text>{{telemetry.sensor.shock ? '有' : '无'}}</text></view>
+      </view>
+      <view class="diagnostic-list">
+        <block wx:for="{{sensorRows}}" wx:key="label">
+          <view class="diagnostic-row"><text>{{item.label}}</text><text class="{{item.tone || ''}}">{{item.value}}</text></view>
+        </block>
+      </view>
+    </view>
+
+    <view class="section-block">
+      <view class="section-topline">
+        <view>
+          <text class="section-label">可信度</text>
+          <text class="section-title">精度门控</text>
+        </view>
+        <text class="soft-badge {{connected ? 'good-badge' : 'warn-badge'}}">{{connected ? '在线' : '待连接'}}</text>
+      </view>
+      <view class="diagnostic-list">
+        <block wx:for="{{diagnosticRows}}" wx:key="label">
+          <view class="diagnostic-row"><text>{{item.label}}</text><text class="{{item.tone || ''}}">{{item.value}}</text></view>
+        </block>
+      </view>
+    </view>
+
+    <view class="section-block">
+      <view class="section-topline">
+        <view>
+          <text class="section-label">桥路通道</text>
+          <text class="section-title">实时一致性</text>
+        </view>
+      </view>
+      <block wx:if="{{channels.length}}">
+        <block wx:for="{{channels}}" wx:key="name">
+          <view class="channel-row">
+            <view class="channel-line"><text>{{item.name}}</text><text>{{item.torque}} Nm</text></view>
+            <view class="bar-track"><view class="bar-fill {{item.tone}}" style="width: {{item.percent}}%;"></view></view>
+            <text class="channel-detail">{{item.detail}}</text>
+          </view>
+        </block>
+      </block>
+      <text wx:else class="helper-text">等待 V2 通道诊断通知。</text>
+    </view>
+  </block>
+</view>

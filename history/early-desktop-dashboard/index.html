@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Power Meter Console</title>
+    <link rel="stylesheet" href="app.css">
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-panel">
+          <p class="eyebrow">Commercial Edition</p>
+          <h1 id="brand-name">Power Meter Console</h1>
+          <p id="brand-edition" class="sidebar-copy">Commercial Preview</p>
+        </div>
+
+        <nav class="nav-list" aria-label="主导航">
+          <button class="nav-button is-active" data-view="overview" type="button">
+            <span class="nav-label">实时控制台</span>
+            <small>Live Console</small>
+          </button>
+          <button class="nav-button" data-view="sessions" type="button">
+            <span class="nav-label">训练记录</span>
+            <small>Sessions</small>
+          </button>
+          <button class="nav-button" data-view="devices" type="button">
+            <span class="nav-label">设备管理</span>
+            <small>Devices</small>
+          </button>
+          <button class="nav-button" data-view="service" type="button">
+            <span class="nav-label">诊断售后</span>
+            <small>Service</small>
+          </button>
+          <button class="nav-button" data-view="releases" type="button">
+            <span class="nav-label">固件发布</span>
+            <small>Releases</small>
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <span>当前设备</span>
+          <strong id="sidebar-device">Cycle Power Meter</strong>
+          <small id="sidebar-firmware">v0.9.8-commercial</small>
+        </div>
+
+        <div class="sidebar-card">
+          <span>链路状态</span>
+          <strong id="sidebar-link">等待数据</strong>
+          <small id="sidebar-source">bridge_file</small>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Business Demo</p>
+            <h2 id="page-title">实时控制台</h2>
+            <p class="page-copy">面向量产、售后和固件发布的一体化功率计商业前端原型。</p>
+          </div>
+          <div class="topbar-actions">
+            <div class="action-group">
+              <a id="export-snapshots-link" class="action-link" href="/api/export/snapshots.csv" download>导出快照 CSV</a>
+              <a id="export-sessions-link" class="action-link" href="/api/export/sessions.csv" download>导出会话 CSV</a>
+              <a id="export-diagnostics-link" class="action-link" href="/api/export/diagnostics.json" download>导出诊断 JSON</a>
+            </div>
+            <div class="status-row">
+              <span id="source-state" class="status-pill">数据源初始化中</span>
+              <span id="connection-state" class="status-pill tone-ok">等待数据</span>
+              <span id="health-score" class="status-pill">健康分 -</span>
+              <span id="last-update" class="status-pill">-</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="view-panel is-active" data-view="overview">
+          <div class="overview-grid">
+            <section class="panel hero-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Live Power</p>
+                  <h3>实时骑行状态</h3>
+                </div>
+                <span id="sample-quality" class="chip">-</span>
+              </div>
+
+              <div class="power-row">
+                <div>
+                  <div class="power-readout">
+                    <strong id="power-value">0</strong>
+                    <span>W</span>
+                  </div>
+                  <div class="glance-grid">
+                    <article class="glance-card">
+                      <span>踏频</span>
+                      <strong id="cadence-value">0</strong>
+                      <small>rpm</small>
+                    </article>
+                    <article class="glance-card">
+                      <span>扭矩</span>
+                      <strong id="torque-value">0.0</strong>
+                      <small>Nm</small>
+                    </article>
+                    <article class="glance-card">
+                      <span>速度</span>
+                      <strong id="speed-value">0.0</strong>
+                      <small>km/h</small>
+                    </article>
+                    <article class="glance-card">
+                      <span>左右平衡</span>
+                      <strong id="balance-value">-</strong>
+                      <small>L/R</small>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="hero-side">
+                  <article class="ring-card">
+                    <div id="battery-ring" class="battery-ring">
+                      <div class="ring-core">
+                        <span>电池</span>
+                        <strong id="battery-value">0</strong>
+                        <small>%</small>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="summary-card">
+                    <div class="summary-row">
+                      <span>10 秒均值</span>
+                      <strong id="avg10-value">-</strong>
+                    </div>
+                    <div class="summary-row">
+                      <span>60 秒均值</span>
+                      <strong id="avg60-value">-</strong>
+                    </div>
+                    <div class="summary-row">
+                      <span>估算续航</span>
+                      <strong id="runtime-value">-</strong>
+                    </div>
+                    <div class="summary-row">
+                      <span>包延迟</span>
+                      <strong id="packet-age-value">-</strong>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel chart-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Trend</p>
+                  <h3>功率和踏频趋势</h3>
+                </div>
+                <div class="legend-group">
+                  <span><i class="legend-dot power"></i>功率</span>
+                  <span><i class="legend-dot cadence"></i>踏频</span>
+                </div>
+              </div>
+              <svg id="trend-chart" class="trend-chart" viewBox="0 0 760 260" preserveAspectRatio="none"></svg>
+            </section>
+
+            <section class="panel quality-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Data Health</p>
+                  <h3>数据质量</h3>
+                </div>
+              </div>
+              <div id="quality-list" class="stack-list"></div>
+            </section>
+
+            <section class="panel alert-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Alerts</p>
+                  <h3>业务提醒</h3>
+                </div>
+              </div>
+              <div id="alert-list" class="stack-list"></div>
+            </section>
+
+            <section class="panel event-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Runtime</p>
+                  <h3>运行事件</h3>
+                </div>
+              </div>
+              <div id="event-list" class="stack-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-panel" data-view="sessions">
+          <div class="module-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Session Summary</p>
+                  <h3>训练总览</h3>
+                </div>
+              </div>
+              <div class="kpi-grid">
+                <article class="kpi-card">
+                  <span>今日骑行</span>
+                  <strong id="today-rides">-</strong>
+                  <small>rides</small>
+                </article>
+                <article class="kpi-card">
+                  <span>今日里程</span>
+                  <strong id="today-distance">-</strong>
+                  <small>km</small>
+                </article>
+                <article class="kpi-card">
+                  <span>最佳 20 分钟</span>
+                  <strong id="best20-power">-</strong>
+                  <small>W</small>
+                </article>
+                <article class="kpi-card">
+                  <span>周训练负荷</span>
+                  <strong id="weekly-tss">-</strong>
+                  <small>TSS</small>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Commercial Analytics</p>
+                  <h3>自动分析看板</h3>
+                </div>
+                <span id="analytics-summary" class="chip">-</span>
+              </div>
+              <div class="kpi-grid">
+                <article class="kpi-card">
+                  <span>自动会话</span>
+                  <strong id="analytics-session-count">-</strong>
+                  <small>sessions</small>
+                </article>
+                <article class="kpi-card">
+                  <span>检测里程</span>
+                  <strong id="analytics-distance">-</strong>
+                  <small>km</small>
+                </article>
+                <article class="kpi-card">
+                  <span>累计做功</span>
+                  <strong id="analytics-work">-</strong>
+                  <small>kJ</small>
+                </article>
+                <article class="kpi-card">
+                  <span>健康评分</span>
+                  <strong id="analytics-health">-</strong>
+                  <small>/100</small>
+                </article>
+              </div>
+              <div id="analytics-highlight-list" class="stack-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Ride Library</p>
+                  <h3>会话记录</h3>
+                </div>
+              </div>
+              <div id="session-list" class="stack-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Detected Sessions</p>
+                  <h3>自动识别会话</h3>
+                </div>
+                <span id="detected-session-summary" class="chip">-</span>
+              </div>
+              <div id="detected-session-list" class="stack-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Snapshot History</p>
+                  <h3>最近实时快照</h3>
+                </div>
+                <span id="history-summary" class="chip">-</span>
+              </div>
+              <div id="history-list" class="stack-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-panel" data-view="devices">
+          <div class="module-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Fleet Summary</p>
+                  <h3>设备总览</h3>
+                </div>
+              </div>
+              <div class="kpi-grid">
+                <article class="kpi-card">
+                  <span>在线设备</span>
+                  <strong id="fleet-online">-</strong>
+                  <small>online</small>
+                </article>
+                <article class="kpi-card">
+                  <span>设备总数</span>
+                  <strong id="fleet-total">-</strong>
+                  <small>total</small>
+                </article>
+                <article class="kpi-card">
+                  <span>待售后</span>
+                  <strong id="fleet-service">-</strong>
+                  <small>service</small>
+                </article>
+                <article class="kpi-card">
+                  <span>Beta 固件</span>
+                  <strong id="fleet-beta">-</strong>
+                  <small>beta</small>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Device Registry</p>
+                  <h3>设备列表</h3>
+                </div>
+              </div>
+              <div id="device-list" class="stack-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-panel" data-view="service">
+          <div class="module-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Diagnostics</p>
+                  <h3>诊断结果</h3>
+                </div>
+              </div>
+              <div id="diagnostic-list" class="stack-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Risk Sentinel</p>
+                  <h3>自动风险提醒</h3>
+                </div>
+              </div>
+              <div id="analytics-attention-list" class="stack-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Service Queue</p>
+                  <h3>售后工单</h3>
+                </div>
+              </div>
+              <div id="service-queue" class="stack-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Ingress Coverage</p>
+                  <h3>接入归档概览</h3>
+                </div>
+                <span id="ingest-summary" class="chip">-</span>
+              </div>
+              <div id="ingest-list" class="stack-list"></div>
+            </section>
+
+            <section class="panel service-workflow-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Calibration Workflow</p>
+                  <h3>标定流程</h3>
+                </div>
+                <span id="workflow-state" class="chip">-</span>
+              </div>
+              <div class="workflow-layout">
+                <div class="workflow-list">
+                  <button class="workflow-step is-active" data-step="warmup" type="button">
+                    <span class="step-index">01</span>
+                    <span class="step-copy">
+                      <strong>预热稳定</strong>
+                      <small>让温漂和零点进入稳定区间</small>
+                    </span>
+                  </button>
+                  <button class="workflow-step" data-step="zero" type="button">
+                    <span class="step-index">02</span>
+                    <span class="step-copy">
+                      <strong>零点归零</strong>
+                      <small>执行 tare，压低静态偏移</small>
+                    </span>
+                  </button>
+                  <button class="workflow-step" data-step="calibrate" type="button">
+                    <span class="step-index">03</span>
+                    <span class="step-copy">
+                      <strong>标定确认</strong>
+                      <small>确认倍率与重量校准有效</small>
+                    </span>
+                  </button>
+                  <button class="workflow-step" data-step="ride" type="button">
+                    <span class="step-index">04</span>
+                    <span class="step-copy">
+                      <strong>开始骑行</strong>
+                      <small>观察 cadence 锁定和功率尖峰</small>
+                    </span>
+                  </button>
+                  <button class="workflow-step" data-step="sync" type="button">
+                    <span class="step-index">05</span>
+                    <span class="step-copy">
+                      <strong>收尾同步</strong>
+                      <small>保存会话数据用于算法迭代</small>
+                    </span>
+                  </button>
+                </div>
+
+                <article class="workflow-detail">
+                  <p id="workflow-kicker" class="detail-kicker">精度优先</p>
+                  <h3 id="workflow-title">预热稳定</h3>
+                  <p id="workflow-description" class="muted">
+                    起步前空转 2 到 3 分钟，让应变片、HX711 和 IMU 温度接近稳定，再做零点校正会更准。
+                  </p>
+                  <ul id="workflow-checklist" class="checklist"></ul>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-panel" data-view="releases">
+          <div class="module-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Release Center</p>
+                  <h3>当前版本</h3>
+                </div>
+              </div>
+              <div class="kpi-grid">
+                <article class="kpi-card">
+                  <span>当前版本</span>
+                  <strong id="release-current">-</strong>
+                  <small>version</small>
+                </article>
+                <article class="kpi-card">
+                  <span>通道</span>
+                  <strong id="release-channel">-</strong>
+                  <small>channel</small>
+                </article>
+                <article class="kpi-card">
+                  <span>灰度比例</span>
+                  <strong id="release-rollout">-</strong>
+                  <small>%</small>
+                </article>
+                <article class="kpi-card">
+                  <span>设备序列号</span>
+                  <strong id="release-serial">-</strong>
+                  <small>device</small>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Pipeline</p>
+                  <h3>版本路线</h3>
+                </div>
+              </div>
+              <div id="release-pipeline" class="stack-list"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

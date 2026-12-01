@@ -26,10 +26,20 @@ static uint8_t zero_eligible_channel_mask(
 {
     float minimum = 0.0f;
     float maximum = 0.0f;
+    float anchor_minimum = 0.0f;
+    float anchor_maximum = 0.0f;
     bool initialized = false;
     uint8_t expected_mask = 0u;
+    spm_torque_result_t anchor;
 
-    if (result->flags != 0u) return 0u;
+    /* 静止不等于无载：骑手停踩后仍可能踩住踏板。result 已扣运行时零偏，
+     * anchor 用同一原始码值、持久标定及当前温度重算，但不扣 RAM 零偏。
+     * 例如实际是 0.37 N·m，扣已学零偏后成 0.33 N·m；只看后者会误过 0.35 N·m 门限。
+     * 两套结果都过门限才有资格继续学零，不能保证识别所有低于门限的稳定负载。 */
+    if (result->flags != 0u ||
+        !spm_torque_from_channels(input->raw_counts, input->channel_count,
+                                  input->calibration, input->temperature_c, &anchor) ||
+        anchor.flags != 0u || anchor.used_channel_mask != result->used_channel_mask) return 0u;
     for (uint8_t channel = 0u; channel < input->calibration->channel_count; ++channel) {
         if (input->calibration->channel_weight[channel] <= 0.0f) continue;
         if (channel >= input->channel_count ||
@@ -39,18 +49,26 @@ static uint8_t zero_eligible_channel_mask(
         }
         expected_mask |= (uint8_t)(1u << channel);
         const float torque = result->channel_torque_nm[channel];
-        if (!isfinite(torque) || fabsf(torque) > SPM_RUNTIME_ZERO_MAX_TORQUE_NM) return 0u;
+        const float anchor_torque = anchor.channel_torque_nm[channel];
+        if (!isfinite(torque) || fabsf(torque) > SPM_RUNTIME_ZERO_MAX_TORQUE_NM ||
+            !isfinite(anchor_torque) || fabsf(anchor_torque) > SPM_RUNTIME_ZERO_MAX_TORQUE_NM) return 0u;
         if (!initialized) {
             minimum = torque;
             maximum = torque;
+            anchor_minimum = anchor_torque;
+            anchor_maximum = anchor_torque;
             initialized = true;
         } else {
             if (torque < minimum) minimum = torque;
             if (torque > maximum) maximum = torque;
+            if (anchor_torque < anchor_minimum) anchor_minimum = anchor_torque;
+            if (anchor_torque > anchor_maximum) anchor_maximum = anchor_torque;
         }
     }
+    /* 任一有效桥路异常，或两个桥路差异过大，都不能靠加权平均抵消后判成无载。 */
     return initialized && expected_mask == result->used_channel_mask &&
-                   (maximum - minimum) <= SPM_RUNTIME_ZERO_CHANNEL_SPREAD_NM
+                   (maximum - minimum) <= SPM_RUNTIME_ZERO_CHANNEL_SPREAD_NM &&
+                   (anchor_maximum - anchor_minimum) <= SPM_RUNTIME_ZERO_CHANNEL_SPREAD_NM
                ? expected_mask : 0u;
 }
 
@@ -132,16 +150,16 @@ static void update_runtime_zero(
     const spm_signal_pipeline_input_t *input,
     const spm_torque_result_t *result)
 {
-    const uint8_t channel_mask = zero_eligible_channel_mask(input, result);
     const bool stable = input->zero_tracking_allowed &&
                         !input->moving && !input->shock_detected &&
                         fabsf(input->cadence_rpm) <= 0.5f && input->vibration_g >= 0.0f &&
                         input->vibration_g < SPM_IMU_VIBRATION_THRESHOLD_G &&
-                        fabsf(result->torque_nm) <= SPM_RUNTIME_ZERO_MAX_TORQUE_NM &&
-                        channel_mask != 0u;
+                        fabsf(result->torque_nm) <= SPM_RUNTIME_ZERO_MAX_TORQUE_NM;
+    const uint8_t channel_mask = stable ? zero_eligible_channel_mask(input, result) : 0u;
 
+    /* 门控失败就丢弃本次静止观测窗口，重来时要重新积累；不在这里清除已学零偏。 */
     pipeline->runtime_zero_tracking = false;
-    if (!stable) {
+    if (channel_mask == 0u) {
         discard_zero_observations(pipeline);
         return;
     }

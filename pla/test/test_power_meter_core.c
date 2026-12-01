@@ -852,6 +852,8 @@ typedef struct {
     uint8_t fail_command;
     uint32_t clock_us;
     uint32_t delay_scale;
+    uint32_t ready_at_us;
+    bool delayed_ready;
 } ads1220_fake_t;
 
 static bool ads1220_fake_transfer(
@@ -892,7 +894,9 @@ static bool ads1220_fake_transfer(
 
 static bool ads1220_fake_drdy_low(void *context)
 {
-    return ((ads1220_fake_t *)context)->data_ready;
+    const ads1220_fake_t *fake = (ads1220_fake_t *)context;
+    return fake->data_ready || (fake->delayed_ready &&
+        fake->clock_us - fake->ready_at_us <= UINT32_MAX / 2u);
 }
 
 static void ads1220_fake_delay_us(void *context, uint32_t delay_us)
@@ -938,6 +942,21 @@ static void test_ads1220_driver(void)
     assert(spm_ads1220_read_channel(&adc, 2u, &raw) == SPM_ADS1220_INVALID_CHANNEL);
 
     fake.data_ready = false;
+    spm_ads1220_timing_t timing;
+    fake.clock_us = UINT32_MAX - 199u;
+    fake.ready_at_us = 100u;
+    fake.delayed_ready = true;
+    assert(spm_ads1220_read_channel_timed(&adc, 1u, &raw, &timing) == SPM_ADS1220_OK);
+    assert(raw == -2 && timing.valid && timing.started_us == UINT32_MAX - 199u &&
+           timing.ready_us == 100u && (timing.ready_us - timing.started_us) == 300u);
+    fake.fail_command = 0x10u;
+    assert(spm_ads1220_read_channel_timed(&adc, 0u, &raw, &timing) == SPM_ADS1220_TRANSPORT_ERROR);
+    assert(!timing.valid && raw == -2);
+    fake.fail_command = 0u;
+    fake.delayed_ready = false;
+    timing.valid = true;
+    assert(spm_ads1220_read_channel_timed(&adc, 0u, &raw, &timing) == SPM_ADS1220_TIMEOUT);
+    assert(!timing.valid);
     assert(spm_ads1220_read_channel(&adc, 0u, &raw) == SPM_ADS1220_TIMEOUT);
     assert(fake.delay_total_us >= 1000u);
     /* 模拟任务抢占：实际用时为请求延时的五倍，并横跨计时器回卷。 */
@@ -965,6 +984,38 @@ static void test_ads1220_driver(void)
     invalid.drdy_timeout_us = 0u;
     assert(spm_ads1220_init(&adc, &transport, &invalid) == SPM_ADS1220_INVALID_ARGUMENT);
     assert(!adc.initialized);
+}
+
+static void test_omega_history_alignment(void)
+{
+    spm_imu_omega_history_t history = {0};
+    float omega = -1.0f;
+    assert(spm_imu_omega_at(&history, 0u, &omega) == SPM_IMU_OMEGA_UNAVAILABLE);
+    spm_imu_omega_push(&history, 100u, 10.0f);
+    spm_imu_omega_push(&history, 5100u, 20.0f);
+    spm_imu_omega_push(&history, 5100u, 99.0f);
+    spm_imu_omega_push(&history, 4000u, 99.0f);
+    assert(spm_imu_omega_at(&history, 2600u, &omega) == SPM_IMU_OMEGA_MATCHED);
+    assert_near(omega, 15.0f, 0.001f);
+    assert(spm_imu_omega_at(&history, 99u, &omega) == SPM_IMU_OMEGA_UNAVAILABLE);
+    assert(spm_imu_omega_at(&history, 5100u, &omega) == SPM_IMU_OMEGA_MATCHED);
+    assert_near(omega, 20.0f, 0.001f);
+    assert(spm_imu_omega_at(&history, 15100u, &omega) == SPM_IMU_OMEGA_HELD);
+    assert(spm_imu_omega_at(&history, 15101u, &omega) == SPM_IMU_OMEGA_UNAVAILABLE);
+    spm_imu_omega_push(&history, 25200u, 8.0f);
+    assert(history.count == 1u);
+    assert(spm_imu_omega_at(&history, 15000u, &omega) == SPM_IMU_OMEGA_UNAVAILABLE);
+
+    memset(&history, 0, sizeof(history));
+    spm_imu_omega_push(&history, UINT32_MAX - 2499u, 4.0f);
+    spm_imu_omega_push(&history, 2500u, 8.0f);
+    assert(spm_imu_omega_at(&history, 0u, &omega) == SPM_IMU_OMEGA_MATCHED);
+    assert_near(omega, 6.0f, 0.001f);
+    for (uint32_t t = 7500u; t <= 57500u; t += 5000u) spm_imu_omega_push(&history, t, 8.0f);
+    assert(history.count == SPM_IMU_OMEGA_HISTORY_SIZE);
+    assert(spm_imu_omega_at(&history, 2500u, &omega) == SPM_IMU_OMEGA_UNAVAILABLE);
+    assert(spm_imu_omega_at(&history, 55000u, &omega) == SPM_IMU_OMEGA_MATCHED);
+    assert_near(omega, 8.0f, 0.001f);
 }
 
 static void test_old_adc_calibration_is_rejected(void)
@@ -1381,6 +1432,33 @@ static void test_runtime_zero_window_qualification(void)
     }
 }
 
+static void test_runtime_zero_cannot_hide_static_load(void)
+{
+    spm_signal_pipeline_t pipeline;
+    spm_signal_pipeline_input_t input;
+    spm_signal_pipeline_output_t output;
+    spm_torque_result_t torque;
+    spm_calibration_t calibration;
+    signal_continuity_setup(&pipeline, &input, &calibration);
+    calibration.torque_scale_nm_per_count[0] = 0.002f;
+    input.zero_tracking_allowed = true;
+    input.raw_counts[0] = 1020;
+    for (uint32_t now = 0u; now <= 31000u; now += 40u) {
+        input.timestamp_ms = now;
+        assert(spm_signal_pipeline_update(&pipeline, &input, &torque, &output));
+    }
+    assert_near(pipeline.runtime_zero_bias_counts[0], 20.0f, 0.001f);
+
+    /* 0.37 Nm relative to the calibrated zero, but only 0.33 Nm after RAM correction. */
+    input.raw_counts[0] = 1185;
+    for (uint32_t now = 31040u; now <= 43000u; now += 40u) {
+        input.timestamp_ms = now;
+        assert(spm_signal_pipeline_update(&pipeline, &input, &torque, &output));
+        assert(!output.runtime_zero_tracking);
+    }
+    assert_near(pipeline.runtime_zero_bias_counts[0], 20.0f, 0.001f);
+}
+
 static void test_vector_bias_and_coherent_installation_axis(void)
 {
     spm_imu_rotation_axis_t axis;
@@ -1620,6 +1698,7 @@ int main(void)
     test_reference_gate_checks_bias_and_rmse();
     test_candidate_gate_order_and_initial_factory_commit();
     test_ads1220_driver();
+    test_omega_history_alignment();
     test_old_adc_calibration_is_rejected();
     test_imu_fault_clears_motion_history();
     test_zero_capture_guard();
@@ -1628,6 +1707,7 @@ int main(void)
     test_zero_capture_temperature_pairing();
     test_zero_capture_detects_temperature_step_before_filter();
     test_runtime_zero_window_qualification();
+    test_runtime_zero_cannot_hide_static_load();
     test_vector_bias_and_coherent_installation_axis();
     test_angle_fusion_time_scaling_and_reverse();
     test_power_uses_continuous_angular_velocity_and_clears_stop_history();

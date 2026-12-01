@@ -1,0 +1,66 @@
+{
+  "sourceSha256": "0ccf7539dee6479046cc6ff13fdaabc965653b86c015c6db35642cadc6e6f031",
+  "outputSha256": "850bc3a314b2a1268ddc5d8459c418fa4e7c344871b95167998190e110a74e7f",
+  "pcbRowsChanged": 8,
+  "physicalLayerRowsChanged": 7,
+  "priorThicknessIncludingMasksMm": 0.0454152,
+  "thicknessExcludingMasksMm": 1,
+  "thicknessIncludingMasksMm": 1.0200152,
+  "layers": [
+    {
+      "name": "F.Cu",
+      "id": 1,
+      "thicknessMm": 0.035,
+      "thicknessMil": 1.377952755905512
+    },
+    {
+      "name": "dielectric 1",
+      "id": 361,
+      "thicknessMm": 0.103,
+      "thicknessMil": 4.05511811023622
+    },
+    {
+      "name": "In1.Cu",
+      "id": 15,
+      "thicknessMm": 0.018,
+      "thicknessMil": 0.7086614173228346
+    },
+    {
+      "name": "dielectric 2",
+      "id": 362,
+      "thicknessMm": 0.688,
+      "thicknessMil": 27.086614173228345
+    },
+    {
+      "name": "In2.Cu",
+      "id": 16,
+      "thicknessMm": 0.018,
+      "thicknessMil": 0.7086614173228346
+    },
+    {
+      "name": "dielectric 3",
+      "id": 363,
+      "thicknessMm": 0.103,
+      "thicknessMil": 4.05511811023622
+    },
+    {
+      "name": "B.Cu",
+      "id": 2,
+      "thicknessMm": 0.035,
+      "thicknessMil": 1.377952755905512
+    }
+  ],
+  "preserved": {
+    "tracks": 784,
+    "vias": 207,
+    "blindVias1to2": 38,
+    "components": 81,
+    "component3DModelReferences": 71,
+    "padNetAssignments": 324,
+    "groundPourBoundaries": 2,
+    "cachedPours": 2,
+    "rules": 16,
+    "ruleSelectors": 116
+  },
+  "verificationScope": "Archive and document data only; no new EasyEDA DRC or 3D render."
+}

@@ -1,0 +1,16 @@
+{
+  "files": [
+    "pla/src/main.cpp",
+    "firmware/platformio/src/main.cpp",
+    "pla/src/power_meter/cadence_calc.c",
+    "pla/src/power_meter/cadence_calc.h",
+    "pla/src/power_meter/signal_pipeline.c",
+    "pla/src/power_meter/signal_pipeline.h",
+    "pla/test/test_power_meter_core.c",
+    "firmware/tests/test_power_meter_core.c",
+    "pla/src/app/app_config.h",
+    "firmware/app/app_config.h",
+    "pla/README.md"
+  ],
+  "note": "Pre-change backup of selected files only"
+}

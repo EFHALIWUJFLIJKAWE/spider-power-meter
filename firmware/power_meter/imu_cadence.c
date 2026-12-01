@@ -5,6 +5,55 @@
 
 #include "app_config.h"
 
+/* 这些时间戳来自同一 micros 时钟。只比较环内的短时间差，允许 uint32_t 回卷。 */
+void spm_imu_omega_push(spm_imu_omega_history_t *history, uint32_t time_us, float rad_s)
+{
+    const uint8_t capacity = SPM_IMU_OMEGA_HISTORY_SIZE;
+    if (history == 0 || !isfinite(rad_s) || rad_s < 0.0f) return;
+    if (history->count != 0u) {
+        const uint8_t newest = (uint8_t)((history->next + capacity - 1u) % capacity);
+        const uint32_t dt = time_us - history->time_us[newest];
+        /* 重复时间和倒序都不要入环；正常跨过计时器回卷时，差值仍很小。
+         * 间隔过长就以本次观测为新起点，防止拿断流前后的速度拼接。 */
+        if (dt == 0u || dt > UINT32_MAX / 2u) return;
+        if (dt > SPM_IMU_ALIGNMENT_MAX_GAP_US) history->count = 0u;
+    }
+    history->time_us[history->next] = time_us;
+    history->rad_s[history->next] = rad_s;
+    history->next = (uint8_t)((history->next + 1u) % capacity);
+    if (history->count < capacity) ++history->count;
+}
+
+spm_imu_omega_match_t spm_imu_omega_at(
+    const spm_imu_omega_history_t *history, uint32_t time_us, float *rad_s)
+{
+    const uint8_t capacity = SPM_IMU_OMEGA_HISTORY_SIZE;
+    if (history == 0 || rad_s == 0 || history->count == 0u) return SPM_IMU_OMEGA_UNAVAILABLE;
+    const uint8_t newest = (uint8_t)((history->next + capacity - 1u) % capacity);
+    const uint32_t since_newest = time_us - history->time_us[newest];
+    /* 只对略晚于最新观测的目标做短时保持；目标在历史内则向下找插值区间。 */
+    if (since_newest <= SPM_IMU_ALIGNMENT_MAX_HOLD_US) {
+        *rad_s = history->rad_s[newest];
+        return since_newest == 0u ? SPM_IMU_OMEGA_MATCHED : SPM_IMU_OMEGA_HELD;
+    }
+
+    uint8_t previous = (uint8_t)((history->next + capacity - history->count) % capacity);
+    for (uint8_t i = 1u; i < history->count; ++i) {
+        const uint8_t next = (uint8_t)((previous + 1u) % capacity);
+        const uint32_t dt = history->time_us[next] - history->time_us[previous];
+        const uint32_t offset = time_us - history->time_us[previous];
+        /* offset 在 [0, dt] 内才算被这两条观测夹住；不向历史起点之前外推。 */
+        if (dt != 0u && dt <= SPM_IMU_ALIGNMENT_MAX_GAP_US && offset <= dt) {
+            const float fraction = (float)offset / (float)dt;
+            *rad_s = history->rad_s[previous] + fraction *
+                (history->rad_s[next] - history->rad_s[previous]);
+            return SPM_IMU_OMEGA_MATCHED;
+        }
+        previous = next;
+    }
+    return SPM_IMU_OMEGA_UNAVAILABLE;
+}
+
 static float clampf(float value, float minimum, float maximum)
 {
     if (value < minimum) return minimum;

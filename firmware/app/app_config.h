@@ -8,7 +8,7 @@
 
 #define SPM_FIRMWARE_VERSION_MAJOR 0
 #define SPM_FIRMWARE_VERSION_MINOR 3
-#define SPM_FIRMWARE_VERSION_PATCH 7
+#define SPM_FIRMWARE_VERSION_PATCH 8
 
 /* 普通验证固件默认不启用硬件 WDT。专用 _wdt 环境用于台架卡死/断连测试。
  * 8 秒是故障恢复阈值，不是允许采样阻塞 8 秒。传感器离线本身不能触发复位循环。 */
@@ -93,6 +93,11 @@
 
 /* 无磁铁踏频：MPU6050 三轴角速度矢量积分满 360 度记一圈。 */
 #define SPM_IMU_SAMPLE_RATE_HZ 200u
+/* IMU 与桥路的对时窗口（微秒）。200 Hz 的名义间隔为 5 ms：
+ * 只有两条观测相隔不超过 15 ms 且夹住目标时刻，才允许插值。
+ * 目标略晚于最新观测时，最多保持该角速度 10 ms；超出则拒绝这帧配对。 */
+#define SPM_IMU_ALIGNMENT_MAX_GAP_US 15000u
+#define SPM_IMU_ALIGNMENT_MAX_HOLD_US 10000u
 /* 与桥路 25 Hz 分开调度；下列时间门限不随采样率改变。 */
 #define SPM_IMU_VECTOR_BIAS_DURATION_MS 1000u
 #define SPM_IMU_VECTOR_BIAS_MAX_STDDEV_DPS 0.75f

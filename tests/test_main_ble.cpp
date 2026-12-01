@@ -5,6 +5,7 @@
 
 uint32_t mock_us = 100000u;
 MockSerial Serial;
+MockWire Wire;
 MockPower mock_power;
 MockFs InternalFS;
 MockBluefruit Bluefruit;
@@ -46,8 +47,37 @@ static void stage_preview_power()
     g_runtime.state.power_w = 640.0f;
 }
 
+static void observe_fresh_imu()
+{
+    g_mpu6050_available = true;
+    g_runtime.imu_cadence.calibrated = true;
+    g_runtime.imu_cadence.last_sample_ms = millis();
+    g_runtime.imu_rotation_axis.bias_calibrated = true;
+}
+
+static void test_power_uses_median_frame_omega()
+{
+    float omega = 0.0f;
+    g_runtime.state.angular_velocity_rad_s = 10.0f;
+    g_runtime.history_count = 2u;
+    g_runtime.history_omega_rad_s[0] = 8.0f;
+    g_runtime.history_omega_match[0] = SPM_IMU_OMEGA_MATCHED;
+    assert(select_power_omega(0u, omega) && omega == 8.0f);
+    g_runtime.history_count = kMedianHistoryLength;
+    g_runtime.history_omega_rad_s[2] = 6.0f;
+    g_runtime.history_omega_match[2] = SPM_IMU_OMEGA_HELD;
+    assert(select_power_omega(0u, omega) && omega == 6.0f && g_power_alignment_holds == 1u);
+    g_runtime.history_omega_match[2] = SPM_IMU_OMEGA_UNAVAILABLE;
+    assert(!select_power_omega(0u, omega) && g_power_alignment_misses == 1u);
+    g_runtime.state.angular_velocity_rad_s = 0.0f;
+    assert(select_power_omega(0u, omega) && omega == 0.0f);
+    invalidate_measurement_history();
+    puts("MEDIAN_FRAME_OMEGA_PASS");
+}
+
 int main()
 {
+    test_power_uses_median_frame_omega();
     g_runtime.calibration = spm_calibration_default();
     spm_calibration_session_init(&g_runtime.calibration_session);
     setup_ble_cycling_power();
@@ -171,6 +201,7 @@ int main()
     service_control_session();
 
     g_runtime.adc_available = g_runtime.measurement_valid = g_runtime.calibration.valid = true;
+    observe_fresh_imu();
     mock_hvx_result = NRF_ERROR_RESOURCES;
     notify_cycling_power();
     assert(g_cps_notify_dropped == 1u);
@@ -207,6 +238,7 @@ int main()
     g_runtime.measurement_valid = true;
     g_runtime.state.power_w = 321.0f;
     g_runtime.state.torque_nm = 20.0f;
+    observe_fresh_imu();
     hvx_before = mock_hvx_calls;
     notify_cycling_power();
     publish_spm_telemetry();
@@ -256,6 +288,24 @@ int main()
     hvx_before = mock_hvx_calls;
     notify_cycling_power();
     assert(mock_hvx_calls == hvx_before + 1u);
+
+    // 即使 ADC 与标定仍有效，IMU 消失/过期也不能作为可信 0 W 发布。
+    g_runtime.calibration.zero_temp_coeff_count_per_c[0] = 0.0f;
+    g_runtime.state.power_w = 0.0f;
+    hvx_before = mock_hvx_calls;
+    g_mpu6050_available = false;
+    notify_cycling_power();
+    publish_spm_telemetry();
+    assert(mock_hvx_calls == hvx_before && g_runtime.adc_available);
+    assert((get_u16_le(g_spm_telemetry.value.data() + 2) & kSpmTelemetryFlagMeasurementInvalid) != 0u);
+    g_mpu6050_available = true;
+    mock_us += (SPM_IMU_MAX_SAMPLE_GAP_MS + 1u) * 1000u;
+    notify_cycling_power();
+    assert(mock_hvx_calls == hvx_before);
+    observe_fresh_imu();
+    notify_cycling_power();
+    assert(mock_hvx_calls == hvx_before + 1u);
+    puts("IMU_INVALID_ZERO_PASS");
     puts("MAIN_BLE_PASS");
     return 0;
 }

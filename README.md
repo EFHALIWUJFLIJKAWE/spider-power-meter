@@ -2,12 +2,15 @@
 
 > **严禁商用 / COMMERCIAL USE PROHIBITED**。本项目为非商业源码公开，并非 OSI 开源；研究、复制和再分发条件见 [LICENSE](LICENSE)。
 
-2026-11-17 审查交接包的公开源码快照。
+这是当前工程源码与可确认历史版本的公开副本，不包括私有开发资料。
+
+[历史版本总表](HISTORY.md) · [第三方许可与发布范围](PUBLICATION.md)
 
 这是一个面向商业成品原型的自行车盘爪功率计项目。目标是在盘爪局部敏感区布置 8 个金属箔式应变片，采集盘爪受力形变并换算扭矩，结合踏频计算功率，通过标准 BLE Cycling Power 发送给支持该协议的码表。ANT+ 目前仍是预留，未实现。
 
 ## 先从这里开始
 
+- [0.3.8 多厂对标与测量时序](docs/29_固件0.3.8多厂对标与测量时序.md)：按桥路采样时刻配对角速度，加强自动零点带载保护，IMU 无效时不发伪 0 W。主机测试及两套板级编译已通过，未上板验收。
 - [0.3.7 BLE 与前端验证版](docs/18_程序架构与协议说明.md#11-ble-标准服务)：修正 CPS 曲柄位和归零应答，控制写入要求加密与绑定，无效功率不计入网页统计。尚需码表和手机真机验证。
 
 - [0.3.5 诊断与控制事务修正](docs/28_固件0.3.5诊断与控制事务修正.md)：两桥只读快照、非阻塞 BLE、控制背压、时序统计、电池模型与可选 WDT；实机测试边界和验证入口见文内。
@@ -93,9 +96,9 @@ pio run -e spm_nrf52840_dk_ads1220_smoke
 
 ## 功率计对比实验室（2026-11-02）
 
-现已增加 Windows 桌面版 0.2：`power-compare/release/Spider-Compare-0.2.0-Windows-x64.exe`。免安装、自带运行环境；左侧设备栏、中央同屏图表、可收起参数和独立踏频/分段页。桌面有 `Spider Compare` 快捷方式。首次正式分发前仍需处理代码签名及双真实设备验收。
+Windows 桌面工具发布源码，不附带安装包。构建、使用与第三方依赖说明见 [power-compare/README.md](power-compare/README.md)。
 
-新增独立 `power-compare/`：支持双 BLE CPS 数据采集、FIT/CSV 导入、时间对齐、散点回归、Bland–Altman、功率/踏频曲线、误差分段和报告导出。保留旧设备诊断页面，不修改固件。运行 `power-compare/Start-Compare.cmd`，打开 <http://127.0.0.1:5181/>。中文操作/分析口径见 `power-compare/README.md`，REA 证据见 `research/power-compare-20261102/README.md`。
+新增独立 `power-compare/`：支持双 BLE CPS 数据采集、FIT/CSV 导入、时间对齐、散点回归、Bland–Altman、功率/踏频曲线、误差分段和报告导出。保留旧设备诊断页面，不修改固件。运行 `power-compare/Start-Compare.cmd`，打开 <http://127.0.0.1:5181/>。中文操作/分析口径见 `power-compare/README.md`，第三方应用研究材料不随本仓库分发。
 
 软件验证不等于真实硬件精度认证；双真实功率计蓝牙/实骑仍需验收。
 

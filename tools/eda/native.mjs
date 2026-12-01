@@ -13,7 +13,8 @@ export function readNativeText(text) {
     let body;
     try {
       header = JSON.parse(line.slice(0, split));
-      body = JSON.parse(line.slice(split + 2).replace(/\|\s*$/, ''));
+      const rawBody = line.slice(split + 2).replace(/\|\s*$/, '');
+      body = rawBody === '' ? '' : JSON.parse(rawBody);
     } catch (error) { throw new Error(`Invalid V3 JSON at line ${index + 1}: ${error.message}`); }
     if (header.type === 'DOCHEAD') {
       if (!body.docType || !body.uuid) throw new Error(`Invalid DOCHEAD at line ${index + 1}`);

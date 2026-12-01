@@ -1,0 +1,11 @@
+[
+  "pla/src/main.cpp",
+  "pla/src/app/app_config.h",
+  "pla/src/power_meter/calibration.c",
+  "pla/src/power_meter/calibration.h",
+  "pla/src/power_meter/signal_pipeline.c",
+  "pla/src/power_meter/signal_pipeline.h",
+  "pla/test/test_power_meter_core.c",
+  "pla/README.md",
+  "firmware/platformio/src/main.cpp"
+]

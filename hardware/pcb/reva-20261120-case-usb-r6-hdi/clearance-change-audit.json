@@ -1,0 +1,23 @@
+{
+  "inputSha256": "4f16aed975a06bc238af7ad89a3d9436294e41486eb4308f07efca3da331895a",
+  "outputSha256": "30c57c493e6f8309736a415b7b5c9926c922644fa26ee54af4b196e26318d0cd",
+  "stats": {
+    "blindVias": 38,
+    "imuPads": 24,
+    "rfMoved": 2,
+    "rfAdded": 2,
+    "cachesRemoved": 2,
+    "rules": 2,
+    "pcbMeta": 1
+  },
+  "via": [
+    0.33,
+    0.125
+  ],
+  "nominalViaAnnularRingMm": 0.10250000000000001,
+  "imuPadWidthMm": 0.34,
+  "imuPadGapMm": 0.15999999999999998,
+  "rfLengthMm": 3.136629509039016,
+  "nominalRfToJ3GroundGapMm": 0.19,
+  "rebuildGndPours": true
+}

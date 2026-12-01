@@ -1,0 +1,28 @@
+{
+  "inputSha256": "850bc3a314b2a1268ddc5d8459c418fa4e7c344871b95167998190e110a74e7f",
+  "outputSha256": "eef3e47b6fc0332e0132a7fe908ff8bda32fa1f2df081174a6703f811f899dca",
+  "footprintBindings": 81,
+  "schematicNamedPins": 269,
+  "schematicNoConnectPins": 54,
+  "pcbPadAssignments": 324,
+  "labelNamesSynchronized": 60,
+  "sharedPadNumbers": [
+    {
+      "ref": "J3",
+      "number": "2",
+      "pads": 2,
+      "label": "GND"
+    }
+  ],
+  "changedRecords": {
+    "footprintBindings": 81,
+    "PAD_NET": 270,
+    "META": 1,
+    "LINE": 784,
+    "VIA": 207,
+    "POUR": 2,
+    "NET": 60,
+    "RULE_SELECTOR": 60
+  },
+  "verificationScope": "Static cross-check only. Track and pad geometry, stackup, pours and DRC thresholds are unchanged."
+}
