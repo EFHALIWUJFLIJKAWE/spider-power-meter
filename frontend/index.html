@@ -32,7 +32,7 @@
 
         <div class="status-strip" aria-label="设备状态">
           <span class="pill pill-warn" id="linkState"><i data-lucide="circle"></i>未连接</span>
-          <span class="pill protocol-pill">BLE + ANT+</span>
+          <span class="pill protocol-pill">BLE</span>
           <span class="pill" id="batteryState"><i data-lucide="battery-medium"></i>86%</span>
         </div>
       </header>
@@ -145,6 +145,7 @@
               <div class="link-grid">
                 <div class="link-card"><i data-lucide="signal"></i><span>信号强度</span><strong id="signalState">-- dBm</strong></div>
                 <div class="link-card"><i data-lucide="package-x"></i><span>丢包率</span><strong id="packetLoss">--</strong></div>
+                <div class="link-card"><i data-lucide="circle-alert"></i><span>异常帧</span><strong id="malformedPackets">0</strong></div>
                 <div class="link-card"><i data-lucide="message-square-check"></i><span>命令确认</span><strong id="ackState">等待连接</strong></div>
                 <div class="link-card"><i data-lucide="key-round"></i><span>权限模式</span><strong id="accessState">专业</strong></div>
               </div>
@@ -172,7 +173,7 @@
               <div class="check-list">
                 <div class="check-row pending"><i data-lucide="clock-3"></i><span>多点挂重标定</span><strong>未验证</strong></div>
                 <div class="check-row pending"><i data-lucide="clock-3"></i><span>BLE CPS 数据页</span><strong>未验证</strong></div>
-                <div class="check-row pending"><i data-lucide="clock-3"></i><span>ANT+ BPWR 数据页</span><strong>未验证</strong></div>
+                <div class="check-row pending"><i data-lucide="clock-3"></i><span>ANT+</span><strong>未接入</strong></div>
                 <div class="check-row pending"><i data-lucide="clock-3"></i><span>温度补偿表</span><strong>未验证</strong></div>
                 <div class="check-row pending"><i data-lucide="clock-3"></i><span>真机长时漂移</span><strong>待测</strong></div>
               </div>
@@ -195,6 +196,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <script src="./ble-read-loop.js"></script>
+    <script src="./cps-wire.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>

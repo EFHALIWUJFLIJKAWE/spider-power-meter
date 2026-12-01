@@ -7,8 +7,13 @@
 
 #define SPM_BLE_CPS_MEASUREMENT_MAX_LEN 20u
 
-/* BLE Cycling Power Measurement 的 flag bit3：携带曲柄累计转数和事件时间。 */
-#define SPM_BLE_CPS_FLAG_CRANK_REVOLUTION_DATA_PRESENT (1u << 3)
+/* Measurement (0x2A63) bit5 携带曲柄数据；Feature (0x2A65) 的支持位才是 bit3。 */
+#define SPM_BLE_CPS_FLAG_CRANK_REVOLUTION_DATA_PRESENT (1u << 5)
+#define SPM_BLE_CPS_FEATURE_CRANK_REVOLUTION_DATA (1u << 3)
+#define SPM_BLE_CPS_FEATURE_OFFSET_COMPENSATION (1u << 9)
+#define SPM_BLE_CPS_FEATURE_TORQUE_CONTEXT (1u << 16)
+#define SPM_BLE_CPS_FEATURE_NOT_DISTRIBUTED (1u << 20)
+#define SPM_BLE_CPS_CONTROL_RESPONSE_MAX_LEN 5u
 
 typedef struct {
     /* 按 BLE CPS 小端格式打包后的 characteristic payload。 */
@@ -18,6 +23,10 @@ typedef struct {
 } spm_ble_cps_measurement_payload_t;
 
 bool spm_ble_cps_init(void);
+
+/* 当前固件不测补偿前的物理偏移量；成功时按 CPS 规范返回 0xFFFF。 */
+size_t spm_ble_cps_build_control_response(uint8_t opcode, uint8_t result,
+    uint8_t payload[SPM_BLE_CPS_CONTROL_RESPONSE_MAX_LEN]);
 
 /*
  * 构造标准 BLE Cycling Power Measurement payload。

@@ -70,13 +70,14 @@ constexpr uint32_t kControlConfirmationTimeoutMs = 4000u;
 
 /* Cycling Power Control Point 的标准操作码与响应码。 */
 constexpr uint8_t kCpsOpcodeStartOffsetCompensation = 0x0Cu;
-constexpr uint8_t kCpsOpcodeResponseCode = 0x20u;
 constexpr uint8_t kCpsResultSuccess = 0x01u;
 constexpr uint8_t kCpsResultOpNotSupported = 0x02u;
 constexpr uint8_t kCpsResultOperationFailed = 0x04u;
 
 /* Cycling Power Feature bit 3：支持曲柄累计转数与事件时间字段。 */
-constexpr uint32_t kCpsFeatureCrankRevolutionData = (1u << 3);
+constexpr uint32_t kCpsFeatures = SPM_BLE_CPS_FEATURE_CRANK_REVOLUTION_DATA |
+    SPM_BLE_CPS_FEATURE_OFFSET_COMPENSATION | SPM_BLE_CPS_FEATURE_TORQUE_CONTEXT |
+    SPM_BLE_CPS_FEATURE_NOT_DISTRIBUTED;
 
 constexpr uint8_t kSpmCommandStartZeroCalibration = 0x01u;
 constexpr uint16_t kSpmTelemetryFlagAdcOnline = (1u << 0);
@@ -1663,13 +1664,19 @@ void control_write_authorize_callback(uint16_t connection_handle,
         characteristic == &g_cps_control_point ? kControlKindCps : kControlKindLegacy;
     BLECharacteristic &response = kind == kControlKindPrivate ? g_spm_control : g_cps_control_point;
     uint16_t status = BLE_GATT_STATUS_SUCCESS;
-    if (request->op != BLE_GATTS_OP_WRITE_REQ || request->offset != 0u ||
+    BLEConnection *const connection = Bluefruit.Connection(connection_handle);
+    // 链路保护不等同于机主授权。未绑定的连接不能提交任何控制请求。
+    if (!connection || !connection->secured()) {
+        status = BLE_GATT_STATUS_ATTERR_INSUF_ENCRYPTION;
+    } else if (!connection->bonded()) {
+        status = BLE_GATT_STATUS_ATTERR_INSUF_AUTHENTICATION;
+    } else if (request->op != BLE_GATTS_OP_WRITE_REQ || request->offset != 0u ||
         request->len == 0u || request->len > SPM_PROTOCOL_MAX_FRAME_SIZE) {
         status = BLE_GATT_STATUS_ATTERR_INVALID_ATT_VAL_LENGTH;
     } else if (!response.indicateEnabled(connection_handle)) {
         status = 0x0081u; // CPS: CCCD improperly configured。必须先订阅结果。
     } else if (kind == kControlKindPrivate &&
-        (!Bluefruit.Connection(connection_handle) || Bluefruit.Connection(connection_handle)->getMtu() < 39u)) {
+        connection->getMtu() < 39u) {
         /* 私有响应为 36 字节，不能拆成多个独立 indication 伪装成完整协议帧。 */
         status = BLE_GATT_STATUS_ATTERR_INVALID_ATT_VAL_LENGTH;
     }
@@ -1783,17 +1790,15 @@ void service_control_indications()
         return;
     }
     if ((now_ms - g_last_indication_attempt_ms) < 20u) return;
-    uint8_t cps_response[3] = {};
+    uint8_t cps_response[SPM_BLE_CPS_CONTROL_RESPONSE_MAX_LEN] = {};
     const uint8_t *data = nullptr;
     uint16_t length = 0u;
     BLECharacteristic *characteristic = nullptr;
     if (g_cps_response_count > 0u) {
         const CpsResponseEntry &entry = g_cps_response_queue[g_cps_response_head];
-        cps_response[0] = kCpsOpcodeResponseCode;
-        cps_response[1] = entry.request_opcode;
-        cps_response[2] = entry.result;
         data = cps_response;
-        length = sizeof(cps_response);
+        length = static_cast<uint16_t>(spm_ble_cps_build_control_response(
+            entry.request_opcode, entry.result, cps_response));
         characteristic = &g_cps_control_point;
         g_indication_kind = kControlKindCps;
     } else if (g_spm_response_count > 0u) {
@@ -2125,7 +2130,7 @@ void setup_ble_cycling_power()
     g_cps_feature.setPermission(SECMODE_OPEN, SECMODE_NO_ACCESS);
     g_cps_feature.setFixedLen(sizeof(uint32_t));
     g_cps_feature.begin();
-    g_cps_feature.write32(kCpsFeatureCrankRevolutionData);
+    g_cps_feature.write32(kCpsFeatures);
 
     g_cps_sensor_location.setProperties(CHR_PROPS_READ);
     g_cps_sensor_location.setPermission(SECMODE_OPEN, SECMODE_NO_ACCESS);
@@ -2135,8 +2140,8 @@ void setup_ble_cycling_power()
 
     g_cps_control_point.setProperties(CHR_PROPS_WRITE | CHR_PROPS_INDICATE);
     /* 同理，Control Point 的 indication CCCD 需要开放权限，码表才能接收校准结果。 */
-    g_cps_control_point.setPermission(SECMODE_OPEN, SECMODE_OPEN);
-    g_cps_control_point.setMaxLen(3u);
+    g_cps_control_point.setPermission(SECMODE_OPEN, SECMODE_ENC_NO_MITM);
+    g_cps_control_point.setMaxLen(SPM_BLE_CPS_CONTROL_RESPONSE_MAX_LEN);
     g_cps_control_point.setWriteAuthorizeCallback(control_write_authorize_callback, false);
     g_cps_control_point.begin();
 
@@ -2161,7 +2166,7 @@ void setup_ble_cycling_power()
     g_spm_telemetry.begin();
 
     g_spm_command.setProperties(CHR_PROPS_WRITE);
-    g_spm_command.setPermission(SECMODE_NO_ACCESS, SECMODE_OPEN);
+    g_spm_command.setPermission(SECMODE_NO_ACCESS, SECMODE_ENC_NO_MITM);
     g_spm_command.setMaxLen(20u);
     g_spm_command.setWriteAuthorizeCallback(control_write_authorize_callback, false);
     g_spm_command.begin();
@@ -2177,7 +2182,7 @@ void setup_ble_cycling_power()
     g_spm_diagnostics.begin();
 
     g_spm_control.setProperties(CHR_PROPS_WRITE | CHR_PROPS_INDICATE);
-    g_spm_control.setPermission(SECMODE_OPEN, SECMODE_OPEN);
+    g_spm_control.setPermission(SECMODE_OPEN, SECMODE_ENC_NO_MITM);
     g_spm_control.setMaxLen(SPM_PROTOCOL_MAX_FRAME_SIZE);
     g_spm_control.setWriteAuthorizeCallback(control_write_authorize_callback, false);
     g_spm_control.begin();

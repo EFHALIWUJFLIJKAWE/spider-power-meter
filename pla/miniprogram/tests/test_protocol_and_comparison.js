@@ -49,7 +49,7 @@ function testLegacyTelemetry() {
 function testCpsCrankFlag() {
   const bytes = new Uint8Array(8);
   const view = new DataView(bytes.buffer);
-  view.setUint16(0, 1 << 3, true);
+  view.setUint16(0, 1 << 5, true);
   view.setInt16(2, 250, true);
   view.setUint16(4, 12, true);
   view.setUint16(6, 2048, true);

@@ -10,6 +10,7 @@ MockFs InternalFS;
 MockBluefruit Bluefruit;
 uint16_t mock_att_status = 0u;
 uint32_t mock_att_result = NRF_SUCCESS, mock_hvx_result = NRF_SUCCESS, mock_hvx_calls = 0u;
+std::vector<uint8_t> mock_hvx_payload;
 
 static void connection_event(uint16_t id)
 {
@@ -75,6 +76,23 @@ int main()
     assert(parsed.type == SPM_PROTOCOL_MESSAGE_RUNTIME && parsed.payload_length == 54u);
 
     connection_event(BLE_GAP_EVT_CONNECTED);
+    assert(g_cps_measurement.read_permission == SECMODE_OPEN);
+    assert((g_cps_feature.value == std::vector<uint8_t>{0x08, 0x02, 0x11, 0x00}));
+    for (BLECharacteristic *control : {&g_spm_control, &g_cps_control_point, &g_spm_command}) {
+        assert(control->write_permission == SECMODE_ENC_NO_MITM);
+        ble_gatts_evt_write_t req = {};
+        req.len = 1u;
+        control->authorize(1u, control, &req);
+        assert(mock_att_status == BLE_GATT_STATUS_ATTERR_INSUF_ENCRYPTION && !g_control_mailbox.busy);
+    }
+    Bluefruit.link.encrypted = true;
+    for (BLECharacteristic *control : {&g_spm_control, &g_cps_control_point, &g_spm_command}) {
+        ble_gatts_evt_write_t req = {};
+        req.len = 1u;
+        control->authorize(1u, control, &req);
+        assert(mock_att_status == BLE_GATT_STATUS_ATTERR_INSUF_AUTHENTICATION && !g_control_mailbox.busy);
+    }
+    Bluefruit.link.is_bonded = true;
     authorize_private(SPM_PROTOCOL_CONTROL_BEGIN_CANDIDATE);
     assert(mock_att_status == BLE_GATT_STATUS_SUCCESS);
     assert(!g_runtime.calibration_session.active); // BLE 回调不能提前执行标定。
@@ -206,9 +224,22 @@ int main()
     // 未启用温补的标定仍可使用；温度过期不能无条件锁住全部输出。
     g_runtime.calibration.zero_temp_coeff_count_per_c[0] = 0.0f;
     mock_hvx_result = NRF_SUCCESS;
+    g_runtime.state.cumulative_crank_revolutions = 0x12345u;
+    g_runtime.state.last_crank_event_time_1_1024s = 0x6789u;
     hvx_before = mock_hvx_calls;
     notify_cycling_power();
     assert(mock_hvx_calls == hvx_before + 1u);
+    assert((mock_hvx_payload == std::vector<uint8_t>{0x20, 0, 0x41, 1, 0x45, 0x23, 0x89, 0x67}));
+    printf("CPS ");
+    for (const auto byte : mock_hvx_payload) printf("%02x", byte);
+    printf("\n");
+    g_runtime.torque_result.used_channels = 2u;
+    g_runtime.torque_result.used_channel_mask = 0x03u;
+    publish_spm_telemetry();
+    assert(g_spm_telemetry.value.at(19) == 2u); // byte19 是数量，不是 0x03。
+    publish_spm_v2_diagnostics();
+    assert(spm_protocol_parse_frame(g_spm_diagnostics.value.data(), g_spm_diagnostics.value.size(), &parsed));
+    assert(parsed.type == SPM_PROTOCOL_MESSAGE_STATUS && parsed.payload[19] == 2u);
 
     // 新读数恢复温补；用真实采样时刻跨过 uint32_t 回卷测试。
     g_runtime.calibration.zero_temp_coeff_count_per_c[0] = 4.0f;

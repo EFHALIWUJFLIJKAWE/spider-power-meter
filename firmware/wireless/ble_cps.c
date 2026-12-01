@@ -2,6 +2,19 @@
 
 static bool ble_initialized = false;
 
+size_t spm_ble_cps_build_control_response(uint8_t opcode, uint8_t result,
+    uint8_t payload[SPM_BLE_CPS_CONTROL_RESPONSE_MAX_LEN])
+{
+    if (payload == NULL) return 0u;
+    payload[0] = 0x20u;
+    payload[1] = opcode;
+    payload[2] = result;
+    if (opcode != 0x0Cu || result != 0x01u) return 3u;
+    payload[3] = 0xFFu;
+    payload[4] = 0xFFu;
+    return SPM_BLE_CPS_CONTROL_RESPONSE_MAX_LEN;
+}
+
 static void put_u16_le(uint8_t *dst, uint16_t value)
 {
     dst[0] = (uint8_t)(value & 0xFFu);

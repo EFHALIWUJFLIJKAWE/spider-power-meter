@@ -299,9 +299,13 @@ function createBleManager(handlers = {}) {
           const bytes = new Uint8Array(value);
           if (bytes.length < 3 || bytes[0] !== 0x20 || bytes[1] !== 0x0c) return;
           const pending = state.zeroPending;
-          if (!pending || pending.deviceId !== deviceId) return;
+          if (!pending || state.spider !== link) return;
           const reasons = { 2: "设备不支持归零", 3: "校准参数无效", 4: "零点质量、运动状态或存储检查未通过" };
-          pending.finish(bytes[2] === 1 ? null : new Error(reasons[bytes[2]] || `校准响应 ${bytes[2]}`));
+          if (bytes[2] === 1 && (bytes.length === 5 || (link.telemetry && bytes.length === 3))) {
+            pending.finish(null);
+          } else if (bytes.length === 3 && reasons[bytes[2]]) {
+            pending.finish(new Error(reasons[bytes[2]]));
+          }
         });
       }
       if (link.cpsMeasurement) await subscribe(deviceId, cps.uuid, link.cpsMeasurement.uuid, (value) => {
@@ -425,18 +429,21 @@ function createBleManager(handlers = {}) {
     const link = state.spider;
     if (!link?.cpsControl) return Promise.reject(new Error("设备未提供标准 CPS 归零控制点"));
     if (state.zeroPending) return Promise.reject(new Error("正在校准，请等待设备确认"));
+    if (link.zeroOutcomeUnknown) return Promise.reject(new Error("上次归零结果未知，请重连并检查零点"));
     return new Promise((resolve, reject) => {
-      const pending = { deviceId: link.deviceId, timer: null, finish(error) {
+      const pending = { timer: null, finish(error, unknown = false) {
         if (state.zeroPending !== pending) return;
         clearTimeout(pending.timer);
         state.zeroPending = null;
+        link.zeroOutcomeUnknown = unknown;
         error ? reject(error) : resolve({ success: true });
       } };
       state.zeroPending = pending;
-      pending.timer = setTimeout(() => pending.finish(new Error("归零确认超时，设备结果未知；请检查诊断后重试")), 16000);
+      const unknown = () => pending.finish(new Error("归零结果未知，请重连并检查零点；不会自动重试"), true);
+      pending.timer = setTimeout(unknown, 16000);
       callWx("writeBLECharacteristicValue", { deviceId: link.deviceId, serviceId: link.cps.uuid,
         characteristicId: link.cpsControl.uuid, value: new Uint8Array([0x0c]).buffer, writeType: "write" })
-        .catch((error) => pending.finish(error));
+        .catch(unknown);
     });
   }
 

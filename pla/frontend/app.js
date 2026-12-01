@@ -6,10 +6,8 @@ const BATTERY_LEVEL = 0x2a19;
 
 const SPM_SERVICE = "8f4d0001-0f2a-4a90-8d4a-8c7a6b4d1000";
 const SPM_TELEMETRY = "8f4d0002-0f2a-4a90-8d4a-8c7a6b4d1000";
-const SPM_COMMAND = "8f4d0003-0f2a-4a90-8d4a-8c7a6b4d1000";
-
-const SPM_COMMAND_ZERO = 0x01;
 const CPS_OPCODE_START_OFFSET_COMPENSATION = 0x0c;
+const cpsWire = globalThis.SpmCpsWire;
 
 const FLAG_ADC_ONLINE = 1 << 0;
 const FLAG_CALIBRATED = 1 << 1;
@@ -23,20 +21,26 @@ const FLAG_OVERRANGE = 1 << 7;
 const state = {
   connected: false,
   source: "idle",
-  precision: false,
   engineeringMode: false,
   t: 0,
-  powerHistory: Array.from({ length: 72 }, () => 0),
+  powerHistory: Array(72).fill(null),
   peakTorque: 0,
   lastCrank: null,
+  lastCrankAdvanceMs: null,
+  cpsCadence: null,
+  lastCpsAt: null,
+  lastSpmAt: null,
+  zeroPending: null,
+  zeroUncertain: false,
+  malformedPackets: 0,
   lastSpmSeq: null,
   packetsSeen: 0,
   packetsDropped: 0,
+  busy: false,
   ble: {
     device: null,
     server: null,
     cpsControl: null,
-    spmCommand: null,
     spmTelemetry: false,
   },
 };
@@ -68,6 +72,7 @@ const nodes = {
   linkBadge: $("#linkBadge"),
   signalState: $("#signalState"),
   packetLoss: $("#packetLoss"),
+  malformedPackets: $("#malformedPackets"),
   ackState: $("#ackState"),
   accessState: $("#accessState"),
   logTime: $("#logTime"),
@@ -97,8 +102,27 @@ function markEvent(text) {
   setText(nodes.lastEvent, text);
 }
 
+function showToast(text) {
+  markEvent(text);
+}
+
+function setBusy(busy) {
+  state.busy = busy;
+  updateControls();
+}
+
+function updateControls() {
+  nodes.connectButton.disabled = state.busy || state.connected;
+  nodes.disconnectButton.disabled = state.busy || !state.connected;
+  nodes.demoButton.disabled = state.busy;
+  nodes.zeroButton.disabled = state.busy || !state.connected || (state.source === "ble" &&
+    (!state.ble.cpsControl || Boolean(state.zeroPending) || state.zeroUncertain));
+  document.body.dataset.source = state.source;
+}
+
 function movingAverage(values, count) {
-  const slice = values.slice(-count);
+  const slice = values.slice(-count).filter(Number.isFinite);
+  if (!slice.length) return "--";
   const sum = slice.reduce((total, value) => total + value, 0);
   return Math.round(sum / Math.max(slice.length, 1));
 }
@@ -127,7 +151,11 @@ function decodeFlags(flagsValue = 0) {
     channelSaturated: Boolean(flagsValue & FLAG_CHANNEL_SATURATED),
     noValidChannel: Boolean(flagsValue & FLAG_NO_VALID_CHANNEL),
     overrange: Boolean(flagsValue & FLAG_OVERRANGE),
+    candidateActive: Boolean(flagsValue & (1 << 8)),
+    temperatureOnline: Boolean(flagsValue & (1 << 9)),
     measurementInvalid: Boolean(flagsValue & 0x0400),
+    vibrationSuppressed: Boolean(flagsValue & (1 << 11)),
+    shockRejected: Boolean(flagsValue & (1 << 12)),
     temperatureDegraded: Boolean(flagsValue & 0x2000),
     cadenceLowConfidence: Boolean(flagsValue & 0x4000),
     samplingOverrun: Boolean(flagsValue & 0x8000),
@@ -154,7 +182,7 @@ function drawChart() {
   const ctx = canvas.getContext("2d");
   const { width, height } = canvas;
   const values = state.powerHistory;
-  const max = Math.max(320, ...values);
+  const max = Math.max(320, ...values.filter(Number.isFinite));
 
   ctx.clearRect(0, 0, width, height);
   ctx.strokeStyle = "rgba(104, 115, 134, 0.16)";
@@ -169,11 +197,14 @@ function drawChart() {
 
   const step = width / Math.max(values.length - 1, 1);
   ctx.beginPath();
+  let previousValid = false;
   values.forEach((value, index) => {
+    if (!Number.isFinite(value)) { previousValid = false; return; }
     const x = index * step;
     const y = height - (value / max) * (height - 18) - 9;
-    if (index === 0) ctx.moveTo(x, y);
+    if (!previousValid) ctx.moveTo(x, y);
     else ctx.lineTo(x, y);
+    previousValid = true;
   });
   ctx.strokeStyle = "#0a84ff";
   ctx.lineWidth = 4;
@@ -181,43 +212,38 @@ function drawChart() {
   ctx.lineCap = "round";
   ctx.stroke();
 
-  ctx.lineTo(width, height);
-  ctx.lineTo(0, height);
-  ctx.closePath();
-  ctx.fillStyle = "rgba(10, 132, 255, 0.08)";
-  ctx.fill();
 }
+
 
 function applyTelemetry(sample) {
   const flags = sample.flags ?? decodeFlags(sample.flagsValue);
-  const power = Number.isFinite(sample.power) ? Math.round(sample.power) : 0;
+  const validPower = !flags.measurementInvalid && Number.isFinite(sample.power);
+  const power = validPower ? Math.round(sample.power) : null;
   const cadence = Number.isFinite(sample.cadence) ? sample.cadence : 0;
   const torque = Number.isFinite(sample.torque)
     ? sample.torque
-    : cadence > 0
+    : validPower && cadence > 0
       ? power / ((cadence * Math.PI * 2) / 60)
-      : 0;
+      : null;
 
-  state.powerHistory.push(Math.max(0, power));
+  state.powerHistory.push(power);
   state.powerHistory.shift();
-  state.peakTorque = Math.max(state.peakTorque * 0.996, Math.max(0, torque));
+  if (validPower && Number.isFinite(torque)) state.peakTorque = Math.max(state.peakTorque * 0.996, Math.max(0, torque));
 
-  setText(nodes.powerValue, power);
+  setText(nodes.powerValue, validPower ? power : "--");
   setText(nodes.powerAvg, movingAverage(state.powerHistory, 30));
-  setText(nodes.cadenceValue, Math.round(cadence));
+  setText(nodes.cadenceValue, Number.isFinite(sample.cadence) ? Math.round(cadence) : "--");
   setText(nodes.eventGap, cadence > 0 ? Math.round(60000 / cadence) : "--");
-  setText(nodes.torqueValue, torque.toFixed(1));
-  setText(nodes.torquePeak, state.peakTorque.toFixed(1));
+  setText(nodes.torqueValue, validPower && Number.isFinite(torque) ? torque.toFixed(1) : "--");
+  setText(nodes.torquePeak, validPower || state.powerHistory.some(Number.isFinite) ? state.peakTorque.toFixed(1) : "--");
   setText(nodes.batteryState, batteryText(sample));
   setText(nodes.batteryDetail, batteryText(sample));
   setText(nodes.tempDrift, Number.isFinite(sample.temperature) ? `${sample.temperature.toFixed(1)} °C` : "--");
-  // Byte 19 是有效桥路位掩码；0b0011 表示两路，而不是三路。
-  let activeChannels = 0;
-  for (let channel = 0; channel < Math.min(4, sample.channelCount || 0); channel += 1) {
-    if (sample.usedChannels & (1 << channel)) activeChannels += 1;
-  }
-  setText(nodes.channelBalance, sample.channelCount ? `${activeChannels}/${sample.channelCount}` : "--");
-  setText($("#deviceCalibration"), flags.calibrated ? "固件标定有效" : "未标定");
+  // 旧版和 V2 遥测的 byte19 都是数量，不是逐桥位掩码。
+  setText(nodes.channelBalance, sample.channelCount ? `${sample.usedChannels}/${sample.channelCount}` : "--");
+  setText($("#deviceCalibration"), flags.candidateActive ? "候选标定中" :
+    sample.flagsValue === undefined && state.source === "ble" ? "标准 CPS 不提供标定状态" :
+      flags.calibrated ? "固件标定有效" : "未标定");
   setClass($("#deviceCalibration"), flags.calibrated ? "quality-chip good" : "quality-chip warn");
   setText(nodes.noiseState, Number.isFinite(sample.rawAdc) ? `原始 ADC ${sample.rawAdc}` : "等待诊断数据");
 
@@ -246,8 +272,6 @@ function applyTelemetry(sample) {
   setClass(nodes.diagBadge, healthy ? "quality-chip good" : "quality-chip warn");
   setText(nodes.linkBadge, state.source === "ble" ? "实时 BLE" : state.source === "demo" ? "模拟" : "未连接");
   setClass(nodes.linkBadge, state.connected ? "quality-chip good" : "quality-chip warn");
-  setText(nodes.ackState, state.source === "ble" ? "通知接收中" : state.source === "demo" ? "模拟 ACK" : "等待连接");
-
   if (state.source === "ble" && state.packetsSeen > 1) {
     const total = state.packetsSeen + state.packetsDropped;
     // 主动读快照会自然跳过生产序号，不能把这些间隔声称为空口丢包率。
@@ -259,7 +283,7 @@ function applyTelemetry(sample) {
 
 function applyIdle() {
   applyTelemetry({
-    power: 0,
+    power: null,
     cadence: 0,
     torque: 0,
     flags: decodeFlags(0),
@@ -285,7 +309,7 @@ function simulateTelemetry() {
     batteryPercent,
     rawAdc: Math.round(100000 + torque * 520),
     channelCount: 2,
-    usedChannels: 3,
+    usedChannels: 2,
     flags: decodeFlags(FLAG_ADC_ONLINE | FLAG_CALIBRATED | FLAG_MOVING | FLAG_STORAGE_ONLINE),
   });
 
@@ -304,53 +328,64 @@ function setConnected(connected, source = connected ? "ble" : "idle") {
   setText(nodes.linkBadge, connected ? (source === "demo" ? "模拟" : "BLE") : "未连接");
   setClass(nodes.linkBadge, connected ? "quality-chip good" : "quality-chip warn");
   setText(nodes.ackState, connected ? "链路建立" : "等待连接");
+  updateControls();
 
   if (!connected) {
     state.lastCrank = null;
+    state.lastCrankAdvanceMs = null;
+    state.cpsCadence = null;
+    state.lastCpsAt = null;
+    state.lastSpmAt = null;
     state.lastSpmSeq = null;
     state.packetsSeen = 0;
     state.packetsDropped = 0;
+    state.malformedPackets = 0;
+    setText(nodes.malformedPackets, 0);
+    state.powerHistory.fill(null);
+    state.peakTorque = 0;
     applyIdle();
   }
 }
 
-function parseCpsMeasurement(value) {
-  const flags = value.getUint16(0, true);
-  const power = value.getInt16(2, true);
-  let offset = 4;
-
-  if (flags & (1 << 0)) offset += 1;
-  if (flags & (1 << 2)) offset += 2;
-  if (flags & (1 << 4)) offset += 6;
-
-  let cadence = null;
-  if ((flags & (1 << 5)) && offset + 4 <= value.byteLength) {
-    const revolutions = value.getUint16(offset, true);
-    const eventTime = value.getUint16(offset + 2, true);
-
-    if (state.lastCrank) {
-      const deltaRev = (revolutions - state.lastCrank.revolutions + 0x10000) & 0xffff;
-      const deltaTime = (eventTime - state.lastCrank.eventTime + 0x10000) & 0xffff;
-      if (deltaRev > 0 && deltaTime > 0) {
-        cadence = (deltaRev * 60 * 1024) / deltaTime;
-      }
-    }
-
-    state.lastCrank = { revolutions, eventTime };
+function parseCpsMeasurement(value, now = performance.now()) {
+  const packet = cpsWire.parseMeasurement(value);
+  if (!packet) return null;
+  if (state.lastCpsAt === null || now - state.lastCpsAt > 5000) {
+    state.lastCrank = state.lastCrankAdvanceMs = state.cpsCadence = null;
   }
+  currentCpsCadence(now);
+  state.lastCpsAt = now;
+  if (packet.crank !== null) {
+    const rpm = cpsWire.crankDelta(packet, state.lastCrank);
+    if (rpm > 0 && rpm <= 250) {
+      state.cpsCadence = rpm;
+      state.lastCrankAdvanceMs = now;
+    }
+    state.lastCrank = packet;
+  }
+  const cadence = packet.crank === null ? null : currentCpsCadence(now);
+  return { power: packet.power, cadence, flags: decodeFlags(cadence > 0 ? FLAG_MOVING : 0) };
+}
 
-  const previousCadence = Number(nodes.cadenceValue?.textContent) || 0;
-  const resolvedCadence = cadence ?? previousCadence;
+function currentCpsCadence(now) {
+  if (!state.cpsCadence) return state.cpsCadence;
+  const timeout = Math.max(2000, Math.min(6000, 90000 / state.cpsCadence));
+  if (now - state.lastCrankAdvanceMs >= timeout) {
+    state.lastCrank = state.lastCrankAdvanceMs = null;
+    state.cpsCadence = 0;
+    return 0;
+  }
+  return state.cpsCadence;
+}
 
-  return {
-    power,
-    cadence: resolvedCadence,
-    torque: resolvedCadence > 0 ? power / ((resolvedCadence * Math.PI * 2) / 60) : 0,
-    flags: decodeFlags(FLAG_ADC_ONLINE | FLAG_CALIBRATED | (resolvedCadence > 0 ? FLAG_MOVING : 0)),
-  };
+function noteMalformed() {
+  state.malformedPackets += 1;
+  setText(nodes.malformedPackets, state.malformedPackets);
 }
 
 function parseSpmTelemetry(value) {
+  value = cpsWire.dataView(value);
+  if (!value || value.byteLength !== 20 || value.getUint8(19) > value.getUint8(18)) return null;
   const seq = value.getUint16(0, true);
   const flagsValue = value.getUint16(2, true);
   noteSpmPacket(seq);
@@ -373,82 +408,119 @@ function parseSpmTelemetry(value) {
 function handleCpsMeasurement(event) {
   if (state.source !== "ble") return;
   if (state.ble.spmTelemetry) return;
-  applyTelemetry(parseCpsMeasurement(event.target.value));
+  const sample = parseCpsMeasurement(event.target.value);
+  if (sample) applyTelemetry(sample);
+  else noteMalformed();
 }
 
-function handleSpmTelemetry(event) {
-  if (state.source !== "ble") return;
-  applyTelemetry(parseSpmTelemetry(event.target.value));
+function handleSpmTelemetry(value) {
+  const sample = parseSpmTelemetry(value);
+  if (!sample) { noteMalformed(); return; }
+  state.lastSpmAt = performance.now();
+  applyTelemetry(sample);
 }
 
 function handleBatteryLevel(event) {
-  const percent = event.target.value.getUint8(0);
+  const value = cpsWire.dataView(event.target.value);
+  if (!value || value.byteLength !== 1 || value.getUint8(0) > 100) { noteMalformed(); return; }
+  const percent = value.getUint8(0);
   setText(nodes.batteryState, `${percent}%`);
   setText(nodes.batteryDetail, `${percent}%`);
 }
 
 function handleControlPoint(event) {
-  const value = event.target.value;
-  if (value.byteLength >= 3 && value.getUint8(0) === 0x20) {
-    const request = value.getUint8(1);
-    const result = value.getUint8(2);
-    const ok = result === 0x01;
-    setText(nodes.ackState, ok ? "命令 ACK" : "命令拒绝");
-    markEvent(request === CPS_OPCODE_START_OFFSET_COMPENSATION
-      ? ok ? "零点校准已确认" : "零点校准被固件拒绝"
-      : ok ? "命令已确认" : "命令被固件拒绝");
+  const pending = state.zeroPending;
+  if (!pending || event.target !== pending.control) return;
+  const value = cpsWire.dataView(event.target.value);
+  if (!value || value.byteLength < 3) { noteMalformed(); return; }
+  if (value.getUint8(0) !== 0x20 || value.getUint8(1) !== CPS_OPCODE_START_OFFSET_COMPENSATION) return;
+  const result = value.getUint8(2);
+  const legacyAck = state.ble.spmTelemetry && value.byteLength === 3;
+  if (result < 1 || result > 4 || (result === 1
+    ? value.byteLength !== 5 && !legacyAck
+    : value.byteLength !== 3)) {
+    noteMalformed();
+    return;
+  }
+  // 旧 Spider 固件成功响应只有三字节；新固件按规范发送五字节。
+  pending.finish(result === 1 ? "confirmed" : "rejected");
+}
+
+function watchTelemetry() {
+  if (state.source !== "ble") return;
+  const now = performance.now();
+  const last = state.ble.spmTelemetry ? state.lastSpmAt : state.lastCpsAt;
+  if (last === null || now - last > 3000) {
+    setText(nodes.powerValue, "--");
+    setText(nodes.torqueValue, "--");
+    setText(nodes.cadenceValue, "--");
+    setText(nodes.eventGap, "--");
+    return;
+  }
+  if (!state.ble.spmTelemetry && state.cpsCadence > 0 && currentCpsCadence(now) === 0) {
+    setText(nodes.cadenceValue, 0);
+    setText(nodes.eventGap, "--");
+    setText(nodes.torqueValue, "--");
   }
 }
 
-async function setupCps(server) {
+function requireCurrentLink(link) {
+  if (state.ble !== link || !link.device.gatt.connected) throw new Error("连接在初始化期间断开");
+}
+
+async function setupCps(server, link) {
   const service = await server.getPrimaryService(CPS_SERVICE);
   const measurement = await service.getCharacteristic(CPS_MEASUREMENT);
+  requireCurrentLink(link);
   measurement.addEventListener("characteristicvaluechanged", handleCpsMeasurement);
+  link.cpsMeasurement = measurement;
   await measurement.startNotifications();
 
   try {
-    state.ble.cpsControl = await service.getCharacteristic(CPS_CONTROL_POINT);
-    state.ble.cpsControl.addEventListener("characteristicvaluechanged", handleControlPoint);
-    await state.ble.cpsControl.startNotifications();
+    const control = await service.getCharacteristic(CPS_CONTROL_POINT);
+    requireCurrentLink(link);
+    link.cpsControl = control;
+    control.addEventListener("characteristicvaluechanged", handleControlPoint);
+    await control.startNotifications();
   } catch (error) {
-    state.ble.cpsControl = null;
+    link.cpsControl?.removeEventListener?.("characteristicvaluechanged", handleControlPoint);
+    link.cpsControl = null;
   }
+  requireCurrentLink(link);
 }
 
-async function setupSpmTelemetry(server) {
+async function setupSpmTelemetry(server, link) {
   const service = await server.getPrimaryService(SPM_SERVICE);
   const telemetry = await service.getCharacteristic(SPM_TELEMETRY);
   const initialValue = await telemetry.readValue();
-  applyTelemetry(parseSpmTelemetry(initialValue));
+  requireCurrentLink(link);
+  handleSpmTelemetry(initialValue);
   /* 与固件的 READ 模式匹配；BLE 服务发现完成后再启动，避免并发 GATT 操作。 */
-  const link = state.ble;
   link.startTelemetryPolling = () => {
     link.stopTelemetryPolling = SpmBleReadLoop.start({
-      read: () => telemetry.readValue(),
+      read: () => state.zeroPending ? null : (
+        link.telemetryRead = telemetry.readValue().finally(() => { link.telemetryRead = null; })
+      ),
       onValue: (value) => {
-        if (state.ble === link && state.source === "ble") applyTelemetry(parseSpmTelemetry(value));
+        if (state.ble === link && state.source === "ble" && value !== null) handleSpmTelemetry(value);
       },
       onError: () => {
         if (state.ble !== link) return;
         markEvent("诊断读取中断，请重新连接");
-        link.device?.gatt?.disconnect();
-        setConnected(false);
+        void disconnectBle();
       }
     });
   };
-  state.ble.spmTelemetry = true;
+  link.spmTelemetry = true;
 
-  try {
-    state.ble.spmCommand = await service.getCharacteristic(SPM_COMMAND);
-  } catch (error) {
-    state.ble.spmCommand = null;
-  }
 }
 
-async function setupBattery(server) {
+async function setupBattery(server, link) {
   const service = await server.getPrimaryService(BATTERY_SERVICE);
   const level = await service.getCharacteristic(BATTERY_LEVEL);
   const initialValue = await level.readValue();
+  requireCurrentLink(link);
+  link.batteryLevel = level;
   handleBatteryLevel({ target: { value: initialValue } });
   level.addEventListener("characteristicvaluechanged", handleBatteryLevel);
   await level.startNotifications();
@@ -472,6 +544,7 @@ async function connectBle() {
   if (!navigator.bluetooth) {
     markEvent("当前浏览器不支持 Web Bluetooth");
     setText(nodes.ackState, "浏览器不支持");
+    showToast("当前浏览器不支持 Web Bluetooth，请使用桌面版 Chrome 或 Edge");
     return;
   }
 
@@ -483,18 +556,20 @@ async function connectBle() {
     optionalServices: [CPS_SERVICE, SPM_SERVICE, BATTERY_SERVICE],
   });
 
-  state.ble.device = device;
+  const link = state.ble;
+  link.device = device;
   device.addEventListener("gattserverdisconnected", onBleDisconnected);
 
   const server = await device.gatt.connect();
-  state.ble.server = server;
+  requireCurrentLink(link);
+  link.server = server;
   setConnected(true, "ble");
   setText(nodes.signalState, "BLE");
   markEvent(`已连接 ${device.name || "Spider Power Meter"}`);
 
   let linked = false;
   try {
-    await setupCps(server);
+    await setupCps(server, link);
     linked = true;
     markEvent("标准功率服务已订阅");
   } catch (error) {
@@ -502,7 +577,7 @@ async function connectBle() {
   }
 
   try {
-    await setupSpmTelemetry(server);
+    await setupSpmTelemetry(server, link);
     linked = true;
     markEvent("SPM 诊断服务已订阅");
   } catch (error) {
@@ -510,44 +585,48 @@ async function connectBle() {
   }
 
   try {
-    await setupBattery(server);
+    await setupBattery(server, link);
   } catch (error) {
     setText(nodes.batteryState, "--");
   }
 
+  requireCurrentLink(link);
   if (!linked) {
     throw new Error("未找到可订阅的功率或诊断服务");
   }
-  state.ble.startTelemetryPolling?.();
+  link.startTelemetryPolling?.();
+  updateControls();
 }
 
 async function disconnectBle(updateUi = true) {
-  state.ble.stopTelemetryPolling?.();
-  if (state.ble.device?.gatt?.connected) {
-    state.ble.device.gatt.disconnect();
-  }
+  const link = state.ble;
+  const unknown = Boolean(state.zeroPending) || state.zeroUncertain;
+  state.zeroPending?.finish("unknown");
+  state.zeroUncertain = false;
+  link.stopTelemetryPolling?.();
+  link.device?.removeEventListener?.("gattserverdisconnected", onBleDisconnected);
+  link.cpsMeasurement?.removeEventListener?.("characteristicvaluechanged", handleCpsMeasurement);
+  link.cpsControl?.removeEventListener?.("characteristicvaluechanged", handleControlPoint);
+  link.batteryLevel?.removeEventListener?.("characteristicvaluechanged", handleBatteryLevel);
+  if (link.device?.gatt?.connected) link.device.gatt.disconnect();
 
   state.ble = {
     device: null,
     server: null,
     cpsControl: null,
-    spmCommand: null,
     spmTelemetry: false,
   };
 
   if (updateUi) {
     setConnected(false);
-    markEvent("设备已断开");
+    setText(nodes.ackState, unknown ? "归零结果未知" : "等待连接");
+    markEvent(unknown ? "设备已断开，归零结果未知" : "设备已断开");
   }
 }
 
 function onBleDisconnected(event) {
   if (event && event.target !== state.ble.device) return;
-  state.ble.stopTelemetryPolling?.();
-  if (state.source === "ble") {
-    setConnected(false);
-    markEvent("BLE 链路已断开");
-  }
+  if (state.ble.device) void disconnectBle();
 }
 
 async function sendZeroCalibration() {
@@ -564,36 +643,45 @@ async function sendZeroCalibration() {
     return;
   }
 
-  if (state.ble.spmCommand) {
-    await state.ble.spmCommand.writeValue(Uint8Array.from([SPM_COMMAND_ZERO]));
-  } else if (state.ble.cpsControl) {
-    await state.ble.cpsControl.writeValue(Uint8Array.from([CPS_OPCODE_START_OFFSET_COMPENSATION]));
-  } else {
-    throw new Error("设备未暴露零点校准命令");
+  const link = state.ble, control = link.cpsControl;
+  if (state.zeroPending || state.zeroUncertain) return;
+  if (!control?.writeValueWithResponse) throw new Error("标准归零控制点不可用");
+  const pending = { control, timer: null, finish(result) {
+    if (state.zeroPending !== pending) return;
+    clearTimeout(pending.timer);
+    state.zeroPending = null;
+    state.zeroUncertain = result === "unknown";
+    const message = { confirmed: "零点校准已确认", rejected: "设备拒绝归零",
+      unknown: "归零结果未知，请重连后检查零点；不会自动重试" }[result];
+    setText(nodes.ackState, message);
+    markEvent(message);
+    showToast(message);
+    updateControls();
+  } };
+  state.zeroPending = pending;
+  setText(nodes.ackState, "等待设备确认");
+  updateControls();
+  pending.timer = setTimeout(() => pending.finish("unknown"), 16000);
+  try {
+    await link.telemetryRead;
+    if (state.zeroPending !== pending || state.ble !== link) return;
+    await control.writeValueWithResponse(Uint8Array.of(CPS_OPCODE_START_OFFSET_COMPENSATION));
+  } catch (_) {
+    pending.finish("unknown");
   }
-
-  setText(nodes.ackState, "零点命令已发送");
-  markEvent("零点校准命令已发送");
 }
 
 function startDemo() {
-  state.ble.stopTelemetryPolling?.();
-  if (state.ble.device?.gatt?.connected) {
-    state.ble.device.gatt.disconnect();
-  }
+  void disconnectBle();
   state.t = 0;
   state.peakTorque = 0;
   setConnected(true, "demo");
   markEvent("已进入模拟数据模式");
+  showToast("演示数据已启动");
 }
 
 function togglePrecision() {
-  state.precision = !state.precision;
-  setText(nodes.precisionMode, state.precision ? "开启" : "关闭");
-  setText(nodes.samplingBadge, "25 Hz 低功耗采样");
-  setText(nodes.togglePrecision.querySelector("span"), state.precision ? "关闭高精度" : "开启高精度");
-  setText(nodes.ackState, state.precision ? "前端高精度显示" : "标准显示");
-  markEvent(state.precision ? "已切换到高精度显示" : "已切换到标准显示");
+  showToast("网页不能修改设备采样率");
 }
 
 function toggleMode() {
@@ -607,12 +695,19 @@ function toggleMode() {
 
 function bindEvents() {
   nodes.connectButton.addEventListener("click", async () => {
+    setBusy(true);
     try {
       await connectBle();
+      if (state.connected) showToast("设备连接成功");
     } catch (error) {
+      await disconnectBle(false);
       setConnected(false);
       setText(nodes.ackState, "连接失败");
       markEvent(error.message || "连接失败");
+      showToast(error.message || "连接失败，请检查设备与蓝牙状态");
+    } finally {
+      setBusy(false);
+      updateControls();
     }
   });
 
@@ -666,6 +761,7 @@ function boot() {
   markEvent("等待连接设备");
   drawChart();
   window.setInterval(simulateTelemetry, 600);
+  window.setInterval(watchTelemetry, 200);
 
   if (window.lucide) {
     window.lucide.createIcons();

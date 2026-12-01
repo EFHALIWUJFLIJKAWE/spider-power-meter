@@ -19,7 +19,7 @@
         </div>
         <div class="status-strip" aria-label="设备状态">
           <span class="pill pill-warn" id="linkState">未连接</span>
-          <span class="pill">BLE + ANT+</span>
+          <span class="pill">BLE</span>
           <span class="pill" id="batteryState">86%</span>
         </div>
       </header>
@@ -73,7 +73,7 @@
                   <span class="eyebrow">实时数据</span>
                   <h2>功率输出</h2>
                 </div>
-                <span class="sampling-badge" id="samplingBadge">25 Hz 低功耗采样</span>
+                <span class="sampling-badge" id="samplingBadge">采样率待读取</span>
               </div>
 
               <div class="meter-grid">
@@ -199,6 +199,7 @@
                   <span>丢包率</span>
                   <strong id="packetLoss">--</strong>
                 </div>
+                <div class="link-card"><span>异常帧</span><strong id="malformedPackets">0</strong></div>
                 <div class="link-card">
                   <span>命令确认</span>
                   <strong id="ackState">等待连接</strong>
@@ -274,7 +275,7 @@
               <div class="check-list">
                 <div class="check-row pending"><i data-lucide="clock-3"></i><span>多点挂重标定</span><strong>未验证</strong></div>
                 <div class="check-row pending"><i data-lucide="clock-3"></i><span>BLE CPS 数据页</span><strong>未验证</strong></div>
-                <div class="check-row pending"><i data-lucide="clock-3"></i><span>ANT+ BPWR 数据页</span><strong>未验证</strong></div>
+                <div class="check-row pending"><i data-lucide="clock-3"></i><span>ANT+</span><strong>未接入</strong></div>
                 <div class="check-row pending"><i data-lucide="clock-3"></i><span>温度补偿表</span><strong>未验证</strong></div>
                 <div class="check-row pending"><i data-lucide="clock-3"></i><span>真机长时漂移</span><strong>待测</strong></div>
               </div>
@@ -301,6 +302,7 @@
 
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <script src="./ble-read-loop.js"></script>
+    <script src="./cps-wire.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>

@@ -310,7 +310,12 @@ static void test_ble_cps_payload(void)
     assert(spm_ble_cps_build_measurement_payload(250, 513u, 1024u, &payload));
     assert(payload.length == 8u);
     assert(payload.bytes[0] == SPM_BLE_CPS_FLAG_CRANK_REVOLUTION_DATA_PRESENT);
-    assert(payload.bytes[0] == 0x08u);
+    assert(payload.bytes[0] == 0x20u);
+    uint8_t response[SPM_BLE_CPS_CONTROL_RESPONSE_MAX_LEN] = {0};
+    assert(spm_ble_cps_build_control_response(0x0Cu, 1u, response) == 5u);
+    assert(memcmp(response, (const uint8_t[]){0x20u, 0x0Cu, 1u, 0xFFu, 0xFFu}, 5u) == 0);
+    assert(spm_ble_cps_build_control_response(0x0Cu, 4u, response) == 3u);
+    assert(response[2] == 4u);
     assert(payload.bytes[1] == 0x00u);
     assert(payload.bytes[2] == 0xFAu);
     assert(payload.bytes[3] == 0x00u);

@@ -179,6 +179,7 @@ Page({
   },
 
   onBleState(event) {
+    if (event.kind === "spider" && event.status !== "connected") this.hasPrivateTelemetry = false;
     const stateText = event.status === "connected"
       ? `${event.kind === "reference" ? "参考设备" : "Spider"} 已连接`
       : event.status === "connecting" ? "正在连接…" : "连接已断开";
@@ -341,6 +342,7 @@ Page({
       return;
     }
     if (message.kind === "status" || message.kind === "legacy") {
+      this.hasPrivateTelemetry = true;
       this.applyTelemetry(message, true);
       return;
     }
@@ -383,8 +385,8 @@ Page({
   },
 
   onSpiderCps(sample) {
-    if (this.capabilities) return;
-    this.applyTelemetry({ power: sample.power, cadence: sample.cadence || this.data.telemetry.cadence, torque: this.data.telemetry.torque }, true);
+    if (this.capabilities || this.hasPrivateTelemetry) return;
+    this.applyTelemetry({ power: sample.power, cadence: sample.cadence }, true);
   },
 
   onReferenceSample(sample) {
@@ -402,7 +404,8 @@ Page({
 
   applyTelemetry(message, shouldLog) {
     const previous = this.data.telemetry;
-    const flags = message.flags || previous.flags || {};
+    // 踏频诊断不是新的功率帧；只有它可以沿用上一帧的功率有效性。
+    const flags = message.flags || (message.kind === "cadenceSensor" ? previous.flags : {});
     const measurementInvalid = Boolean(flags.measurementInvalid);
     const hasFreshValidPower = !measurementInvalid && Number.isFinite(message.power);
     const power = hasFreshValidPower ? message.power : previous.power;

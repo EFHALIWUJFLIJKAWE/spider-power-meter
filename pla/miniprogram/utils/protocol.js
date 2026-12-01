@@ -1,3 +1,4 @@
+const { parseMeasurement, crankDelta } = require("./cps-wire");
 const PROTOCOL_VERSION = 2;
 const HEADER_SIZE = 8;
 const CRC_SIZE = 2;
@@ -297,23 +298,14 @@ function decodeV2Frame(buffer) {
 }
 
 function decodeCpsMeasurement(buffer, previous = {}) {
-  const bytes = bytesFromBuffer(buffer);
-  if (bytes.length < 4) return null;
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const flags = view.getUint16(0, true);
-  const sample = { power: view.getInt16(2, true), flags };
-  /* Cycling Power Measurement bit3 表示 Crank Revolution Data Present。 */
-  if (flags & (1 << 3)) {
-    if (bytes.length < 8) return null;
-    const revolutions = view.getUint16(4, true);
-    const eventTime = view.getUint16(6, true);
-    sample.revolutions = revolutions;
-    sample.eventTime = eventTime;
-    if (Number.isFinite(previous.revolutions) && Number.isFinite(previous.eventTime)) {
-      const deltaRevs = (revolutions - previous.revolutions + 0x10000) & 0xffff;
-      const deltaTicks = (eventTime - previous.eventTime + 0x10000) & 0xffff;
-      if (deltaRevs > 0 && deltaTicks > 0) sample.cadence = (deltaRevs * 60 * 1024) / deltaTicks;
-    }
+  const packet = parseMeasurement(buffer);
+  if (!packet) return null;
+  const sample = { power: packet.power, flags: packet.flags };
+  if (packet.crank !== null) {
+    sample.revolutions = packet.crank;
+    sample.eventTime = packet.eventTime;
+    const rpm = crankDelta(packet, { crank: previous.revolutions, eventTime: previous.eventTime });
+    if (rpm !== null && rpm <= 250) sample.cadence = rpm;
   }
   return sample;
 }

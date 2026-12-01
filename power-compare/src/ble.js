@@ -1,16 +1,12 @@
-// Bluetooth SIG Cycling Power Measurement (0x2A63)。解析与蓝牙连接分离，便于离线测试。
+import './cps-wire.js';
+const cpsWire = globalThis.SpmCpsWire;
+
+// 保持现有导入/分析 API，底层字节解析与网页、小程序一致。
 export function parseMeasurement(view) {
-  if (view.byteLength < 4) throw new Error('CPS 数据包短于 4 字节');
-  const flags = view.getUint16(0, true), power = view.getInt16(2, true);
-  const result = { power, crank: null, eventTime: null };
-  let offset = 4;
-  for (const [bit, size] of [[0, 1], [2, 2], [4, 6], [5, 4], [6, 4], [7, 4], [8, 3], [9, 2], [10, 2], [11, 2]]) {
-    if (!(flags & (1 << bit))) continue;
-    if (offset + size > view.byteLength) throw new Error('CPS 可选字段不完整');
-    if (bit === 5) { result.crank = view.getUint16(offset, true); result.eventTime = view.getUint16(offset + 2, true); }
-    offset += size;
-  }
-  return result;
+  if (!cpsWire.dataView(view) || view.byteLength < 4) throw new Error('CPS 数据包短于 4 字节');
+  const packet = cpsWire.parseMeasurement(view);
+  if (!packet) throw new Error('CPS 可选字段不完整');
+  return { power: packet.power, crank: packet.crank, eventTime: packet.eventTime };
 }
 
 export class CadenceTracker {
@@ -22,10 +18,8 @@ export class CadenceTracker {
     const before = this.previous;
     this.previous = { ...packet, received: now };
     if (before && now - before.received < 5) {
-      const revolutions = (packet.crank - before.crank + 65536) % 65536;
-      const ticks = (packet.eventTime - before.eventTime + 65536) % 65536;
-      const rpm = ticks ? revolutions * 60 * 1024 / ticks : null;
-      if (revolutions > 0 && rpm > 0 && rpm <= 250) { this.last = rpm; this.lastChange = now; }
+      const rpm = cpsWire.crankDelta(packet, before);
+      if (rpm > 0 && rpm <= 250) { this.last = rpm; this.lastChange = now; }
     } else { this.last = null; }
     return now - this.lastChange <= 3 ? this.last : (this.last === null ? null : 0);
   }

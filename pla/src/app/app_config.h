@@ -8,7 +8,7 @@
 
 #define SPM_FIRMWARE_VERSION_MAJOR 0
 #define SPM_FIRMWARE_VERSION_MINOR 3
-#define SPM_FIRMWARE_VERSION_PATCH 6
+#define SPM_FIRMWARE_VERSION_PATCH 7
 
 /* 普通验证固件默认不启用硬件 WDT。专用 _wdt 环境用于台架卡死/断连测试。
  * 8 秒是故障恢复阈值，不是允许采样阻塞 8 秒。传感器离线本身不能触发复位循环。 */
