@@ -1,0 +1,77 @@
+# 07_Codex任务清单
+
+## 第一批任务：建立固件工程骨架
+
+- [ ] 创建模块化目录
+- [ ] 创建 app_config.h
+- [ ] 创建 board_pins.h
+- [ ] 创建 strain_adc 抽象层
+- [ ] 创建 calibration 模块
+- [ ] 创建 filters 模块
+- [ ] 创建 cadence_calc 模块
+- [ ] 创建 power_calc 模块
+- [ ] 创建 battery 模块
+- [ ] 创建 accel 抽象层
+- [ ] 创建 ble_cps 模块
+- [ ] 创建 ant_bpwr 占位模块
+
+## 第二批任务：实现可测试数据链路
+
+- [ ] ADC raw 读取
+- [ ] raw 平均
+- [ ] 零点归一
+- [ ] 一阶低通滤波
+- [ ] 扭矩换算
+- [ ] 踏频输入模拟
+- [ ] 功率计算
+- [ ] 串口日志输出
+
+## 第三批任务：标定与存储
+
+- [ ] 串口命令触发零点校准
+- [ ] 挂重标定参数输入
+- [ ] 标定系数保存到 flash
+- [ ] 开机读取标定参数
+- [ ] 码表校准命令映射到零点校准
+
+## 第四批任务：BLE
+
+- [ ] Cycling Power Service
+- [ ] Cycling Power Measurement
+- [ ] Cycling Power Feature
+- [ ] Sensor Location
+- [ ] Control Point，若协议栈支持
+- [ ] 手机 BLE 工具测试
+- [ ] 码表 BLE 测试
+
+## 第五批任务：ANT+
+
+- [ ] 确定 ANT+ 协议栈路线
+- [ ] 配置 Bicycle Power Profile
+- [ ] 设置 device type / transmission type / channel period
+- [ ] 广播功率页
+- [ ] 广播踏频 / 累计转数
+- [ ] 支持归零校准响应
+- [ ] 用迈金 C506SE 搜索测试
+- [ ] 用佳明码表搜索测试
+
+## 第六批任务：低功耗
+
+- [ ] 加速度计中断唤醒
+- [ ] 静止超时休眠
+- [ ] ADC sleep
+- [ ] 无线低功耗处理
+- [ ] 电池电压低频检测
+- [ ] 休眠电流测试
+- [ ] 运行电流测试
+
+## 第七批任务：产品化
+
+- [ ] 防水封装
+- [ ] 应变片保护
+- [ ] 温漂测试
+- [ ] 振动测试
+- [ ] 路骑测试
+- [ ] 与迈金 / 佳明长期连接稳定性测试
+- [ ] 重量优化
+- [ ] 成本核算

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080d16" />
+    <title>Spider Power Meter Console</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">SPM</span>
+          <div>
+            <h1>Spider Power Meter</h1>
+            <p>工程调试台</p>
+          </div>
+        </div>
+        <div class="status-strip" aria-label="设备状态">
+          <span class="pill pill-warn" id="linkState">未连接</span>
+          <span class="pill">BLE + ANT+</span>
+          <span class="pill" id="batteryState">86%</span>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="页面分区">
+        <a href="#realtime" class="tab is-active">
+          <i data-lucide="activity"></i>
+          <span>实时</span>
+        </a>
+        <a href="#device" class="tab">
+          <i data-lucide="cpu"></i>
+          <span>设备</span>
+        </a>
+        <a href="#calibration" class="tab">
+          <i data-lucide="sliders-horizontal"></i>
+          <span>校准</span>
+        </a>
+        <a href="#diagnostics" class="tab">
+          <i data-lucide="shield-alert"></i>
+          <span>诊断</span>
+        </a>
+      </nav>
+
+      <main>
+        <section class="toolbar" aria-label="设备连接">
+          <label class="search-box">
+            <i data-lucide="search"></i>
+            <input id="deviceSearch" type="search" value="SPM-BCD110-042" aria-label="设备搜索" />
+          </label>
+          <div class="toolbar-actions">
+            <button class="btn btn-primary" id="connectButton">
+              <i data-lucide="bluetooth-connected"></i>
+              <span>连接</span>
+            </button>
+            <button class="btn btn-muted" id="disconnectButton">
+              <i data-lucide="unlink"></i>
+              <span>断开</span>
+            </button>
+            <button class="btn btn-cyan">
+              <i data-lucide="upload-cloud"></i>
+              <span>升级</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="workbench-grid">
+          <div class="primary-column">
+            <section id="realtime" class="panel realtime-panel">
+              <div class="section-title">
+                <div>
+                  <span class="eyebrow">实时数据</span>
+                  <h2>功率输出</h2>
+                </div>
+                <span class="sampling-badge" id="samplingBadge">80 Hz 标准采样</span>
+              </div>
+
+              <div class="meter-grid">
+                <article class="metric-card metric-power">
+                  <div class="metric-label">功率</div>
+                  <div class="metric-value"><span id="powerValue">0</span><small>W</small></div>
+                  <div class="metric-sub">3 秒均值 <span id="powerAvg">0</span> W</div>
+                </article>
+                <article class="metric-card metric-cadence">
+                  <div class="metric-label">踏频</div>
+                  <div class="metric-value"><span id="cadenceValue">0</span><small>rpm</small></div>
+                  <div class="metric-sub">事件间隔 <span id="eventGap">--</span> ms</div>
+                </article>
+                <article class="metric-card metric-torque">
+                  <div class="metric-label">扭矩</div>
+                  <div class="metric-value"><span id="torqueValue">0.0</span><small>Nm</small></div>
+                  <div class="metric-sub">峰值 <span id="torquePeak">0.0</span> Nm</div>
+                </article>
+              </div>
+
+              <div class="chart-band">
+                <div class="chart-head">
+                  <strong>3 秒功率波形</strong>
+                  <span id="noiseState">零点噪声 0.04 Nm</span>
+                </div>
+                <canvas id="powerChart" width="720" height="220" aria-label="功率曲线"></canvas>
+              </div>
+            </section>
+
+            <section id="calibration" class="panel">
+              <div class="section-title">
+                <div>
+                  <span class="eyebrow">专业校准</span>
+                  <h2>标定控制</h2>
+                </div>
+                <span class="quality-chip" id="modeBadge">专业模式</span>
+              </div>
+
+              <div class="control-stack">
+                <div class="field-action">
+                  <label>
+                    <span>斜率校准</span>
+                    <input id="slopeInput" inputmode="numeric" placeholder="输入斜率，例如 -6350" />
+                  </label>
+                  <button class="btn btn-cyan" id="sendSlope">
+                    <i data-lucide="send"></i>
+                    <span>发送</span>
+                  </button>
+                </div>
+
+                <div class="field-action">
+                  <label>
+                    <span>功率微调</span>
+                    <input id="trimInput" inputmode="decimal" placeholder="偏高填正，偏低填负" />
+                  </label>
+                  <button class="btn btn-muted" id="applyTrim">
+                    <i data-lucide="check"></i>
+                    <span>应用</span>
+                  </button>
+                </div>
+
+                <div class="button-grid">
+                  <button class="btn btn-primary" id="togglePrecision">
+                    <i data-lucide="gauge"></i>
+                    <span>开启高精度</span>
+                  </button>
+                  <button class="btn btn-green" id="zeroButton">
+                    <i data-lucide="crosshair"></i>
+                    <span>零点校准</span>
+                  </button>
+                  <button class="btn btn-cyan" id="accelButton">
+                    <i data-lucide="compass"></i>
+                    <span>加速度计校准</span>
+                  </button>
+                  <button class="btn btn-amber" id="modeButton">
+                    <i data-lucide="workflow"></i>
+                    <span>切换工程模式</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="side-column" aria-label="设备状态侧栏">
+            <section id="device" class="panel">
+              <div class="section-title">
+                <div>
+                  <span class="eyebrow">设备概览</span>
+                  <h2>生产参数</h2>
+                </div>
+                <span class="quality-chip good">标定有效</span>
+              </div>
+
+              <div class="info-grid">
+                <div class="info-row"><span>固件版本</span><strong>0.1.0 / 最新 3.2</strong></div>
+                <div class="info-row"><span>设备编号</span><strong>SPM-042-BCD110</strong></div>
+                <div class="info-row"><span>生产批次</span><strong>EVT-2026-06</strong></div>
+                <div class="info-row"><span>激活状态</span><strong class="ok">已激活</strong></div>
+                <div class="info-row"><span>电池电量</span><strong id="batteryDetail">86%</strong></div>
+                <div class="info-row"><span>输出模式</span><strong id="outputMode">圈均输出</strong></div>
+                <div class="info-row"><span>高精度采样</span><strong id="precisionMode">关闭</strong></div>
+                <div class="info-row"><span>温补参考点</span><strong>25.0 °C</strong></div>
+                <div class="info-row"><span>斜率</span><strong>0.01042 Nm/count</strong></div>
+                <div class="info-row"><span>剩余保修</span><strong>365 天</strong></div>
+              </div>
+            </section>
+
+            <section class="panel side-panel">
+              <div class="section-title">
+                <div>
+                  <span class="eyebrow">链路状态</span>
+                  <h2>连接质量</h2>
+                </div>
+                <span class="quality-chip warn" id="linkBadge">未连接</span>
+              </div>
+
+              <div class="link-grid">
+                <div class="link-card">
+                  <span>信号强度</span>
+                  <strong id="signalState">-- dBm</strong>
+                </div>
+                <div class="link-card">
+                  <span>丢包率</span>
+                  <strong id="packetLoss">--</strong>
+                </div>
+                <div class="link-card">
+                  <span>命令确认</span>
+                  <strong id="ackState">等待连接</strong>
+                </div>
+                <div class="link-card">
+                  <span>权限模式</span>
+                  <strong id="accessState">专业</strong>
+                </div>
+              </div>
+            </section>
+
+            <section id="diagnostics" class="panel">
+              <div class="section-title">
+                <div>
+                  <span class="eyebrow">状态诊断</span>
+                  <h2>可信度</h2>
+                </div>
+                <span class="quality-chip warn" id="diagBadge">等待连接</span>
+              </div>
+
+              <div class="diagnostic-grid">
+                <div class="diagnostic-item">
+                  <span>零点稳定性</span>
+                  <strong id="zeroQuality">--</strong>
+                </div>
+                <div class="diagnostic-item">
+                  <span>ADC 饱和</span>
+                  <strong id="adcSaturation">未触发</strong>
+                </div>
+                <div class="diagnostic-item">
+                  <span>温度漂移</span>
+                  <strong id="tempDrift">0.3 °C</strong>
+                </div>
+                <div class="diagnostic-item">
+                  <span>通道一致性</span>
+                  <strong id="channelBalance">96%</strong>
+                </div>
+              </div>
+
+              <div class="channel-list" aria-label="桥路通道">
+                <div class="channel-row">
+                  <span>桥路 A</span>
+                  <div class="bar"><i style="width: 74%"></i></div>
+                  <strong>5.8 Nm</strong>
+                </div>
+                <div class="channel-row">
+                  <span>桥路 B</span>
+                  <div class="bar cyan"><i style="width: 69%"></i></div>
+                  <strong>5.5 Nm</strong>
+                </div>
+                <div class="channel-row">
+                  <span>桥路 C</span>
+                  <div class="bar green"><i style="width: 71%"></i></div>
+                  <strong>5.6 Nm</strong>
+                </div>
+                <div class="channel-row">
+                  <span>桥路 D</span>
+                  <div class="bar rose"><i style="width: 67%"></i></div>
+                  <strong>5.4 Nm</strong>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel side-panel">
+              <div class="section-title">
+                <div>
+                  <span class="eyebrow">商用准备</span>
+                  <h2>出厂检查</h2>
+                </div>
+                <span class="quality-chip good">4 / 5</span>
+              </div>
+
+              <div class="check-list">
+                <div class="check-row done"><i data-lucide="check"></i><span>多点挂重标定</span><strong>完成</strong></div>
+                <div class="check-row done"><i data-lucide="check"></i><span>BLE CPS 数据页</span><strong>完成</strong></div>
+                <div class="check-row done"><i data-lucide="check"></i><span>ANT+ BPWR 数据页</span><strong>完成</strong></div>
+                <div class="check-row done"><i data-lucide="check"></i><span>温度补偿表</span><strong>已建模</strong></div>
+                <div class="check-row pending"><i data-lucide="clock-3"></i><span>真机长时漂移</span><strong>待测</strong></div>
+              </div>
+            </section>
+
+            <section class="panel side-panel">
+              <div class="section-title">
+                <div>
+                  <span class="eyebrow">最近操作</span>
+                  <h2>调试记录</h2>
+                </div>
+              </div>
+
+              <div class="log-list">
+                <div class="log-row"><time id="logTime">--:--</time><span id="lastEvent">等待连接设备</span></div>
+                <div class="log-row"><time>校准</time><span>零点窗口要求：静止 3 秒，峰峰值低于 120 count</span></div>
+                <div class="log-row"><time>提醒</time><span>真实上传前替换为有效微信小程序 AppID</span></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+# Firmware Skeleton
+
+This firmware tree is split into hardware-facing adapters and platform-independent power meter logic.
+
+The current code is a host-buildable baseline for:
+
+- zero calibration
+- hanging-weight scale calculation
+- low-pass filtering
+- cadence event calculation
+- torque and power calculation
+- placeholder BLE Cycling Power and ANT+ Bicycle Power publish APIs
+
+Hardware-specific work that remains intentionally abstract:
+
+- final strain ADC model and bus
+- final nRF52840 pin map
+- accelerometer model and wake interrupt setup
+- flash backend
+- BLE / ANT+ SDK integration
+
+## PlatformIO 主程序
+
+`platformio.ini` 已经把本目录配置成 PlatformIO 工程，默认使用 `nRF52840-DK (Adafruit BSP)` 来验证 nRF52840、BLE Cycling Power 和主循环的编译链路。
+
+主程序入口是 `platformio/src/main.cpp`，它具备以下产品级行为边界：
+
+- 固定 80 Hz 非阻塞采样调度，不使用演示性质的十次循环。
+- 踏频 GPIO 中断只记录时间戳，计算和 BLE 操作留给主循环，避免 ISR 阻塞。
+- 多通道中值预处理、温补/扭矩/功率计算，以及 BLE Cycling Power Measurement 通知。
+- 码表发起 `Start Offset Compensation` 时，静止采满 128 个样本，质量不合格或写入失败就拒绝更新零点。
+- LittleFS 双槽位保存标定数据，并使用核心模块 CRC 进行开机恢复校验。
+- 未确定 ADC 型号或 PCB 引脚时进入安全待配置模式，输出功率固定为零，不伪造测量值。
+- 新设备必须先写入经挂重/台架确认的出厂斜率标定；只有已有有效标定的设备才接受码表零点校准。
+
+在 VS Code 中打开工作区后，安装推荐的 **PlatformIO IDE**，运行任务 `SPM: PlatformIO 编译 nRF52840 主程序` 即可构建。
+
+> 量产 PCB 还必须在 `platformio/src/spm_board_profile.h` 填写实际引脚，并在 `main.cpp` 的 `read_strain_adc()` 接入已确认的 ADS1220 / ADS1232 / NAU7802 驱动。当前原理图尚未锁定这些条件，因此这里不能也不应假装已经可直接量产烧录。
+
+Build from this directory:
+
+```sh
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
