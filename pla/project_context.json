@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-07-29",
+  "project": {
+    "name": "Spider Power Meter",
+    "name_zh": "盘爪式自行车功率计",
+    "target": "面向可骑行验证和小批量工程样机的盘爪功率计",
+    "accuracy_goal": "以全链路约 1% 级误差预算和 SRM 对标为工程目标，尚未完成实物证明"
+  },
+  "source_of_truth": {
+    "firmware": "src",
+    "board_profile": "include/spm_board_profile.h",
+    "platformio": "platformio.ini",
+    "firmware_tests": "test/test_power_meter_core.c",
+    "miniprogram_snapshot": "miniprogram",
+    "documentation_snapshot": "docs"
+  },
+  "hardware": {
+    "status": "Rev A BOM 与网络基线已建立；生产原理图、Gerber、坐标和实物验证尚未完成",
+    "mcu": "nRF52840-QIAA-R",
+    "adc": "ADS1220IRTER",
+    "strain": "8 个应变片组成 2 个全桥",
+    "battery": "CR2450",
+    "eda_warning": "根项目 eda-audit 是 nRF52832 旧验证版，不能直接生产"
+  },
+  "verification": {
+    "date": "2026-07-29",
+    "platformio_default": "passed; RAM 19356/248832 bytes; Flash 146424/815104 bytes",
+    "platformio_ads1220_smoke": "passed; RAM 19400/248832 bytes; Flash 149008/815104 bytes",
+    "host_c_tests": "passed with MinGW GCC 5.1.0, C99, -Wall -Wextra -Werror; assertions and simulator smoke test passed",
+    "hardware_validation": "not started"
+  }
+}

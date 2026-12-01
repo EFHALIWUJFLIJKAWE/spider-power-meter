@@ -7,6 +7,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 
 add_library(spm_core
     drivers/accel.c
+    drivers/ads1220.c
     drivers/battery.c
     drivers/strain_adc.c
     power_meter/calibration.c

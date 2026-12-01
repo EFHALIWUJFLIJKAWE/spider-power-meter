@@ -13,7 +13,8 @@ float spm_torque_from_adc(float filtered_adc, const spm_calibration_t *calibrati
     int32_t raw_counts;
     spm_torque_result_t result;
 
-    if (calibration == 0 || !calibration->valid) {
+    if (calibration == 0 || !calibration->valid || !isfinite(filtered_adc) ||
+        filtered_adc < (float)INT32_MIN || filtered_adc > (float)INT32_MAX) {
         return 0.0f;
     }
 
@@ -40,20 +41,22 @@ bool spm_torque_from_channels(
         result->torque_nm = 0.0f;
         result->fused_counts = 0.0f;
         result->used_channels = 0u;
+        result->used_channel_mask = 0u;
         result->flags = 0u;
         for (uint8_t channel = 0; channel < SPM_STRAIN_ADC_MAX_CHANNELS; ++channel) {
             result->channel_torque_nm[channel] = 0.0f;
         }
     }
 
-    if (raw_counts == 0 || calibration == 0 || result == 0 || channel_count == 0u) {
+    if (raw_counts == 0 || calibration == 0 || result == 0 || channel_count == 0u ||
+        !isfinite(temperature_c) || temperature_c < -50.0f || temperature_c > 125.0f) {
         if (result != 0) {
             result->flags |= SPM_TORQUE_FLAG_INVALID_ARGUMENT;
         }
         return false;
     }
 
-    if (!calibration->valid) {
+    if (!calibration->valid || !spm_calibration_is_sane(calibration)) {
         result->flags |= SPM_TORQUE_FLAG_UNCALIBRATED;
         return false;
     }
@@ -99,6 +102,7 @@ bool spm_torque_from_channels(
         weighted_count_sum += compensated_counts * weight;
         weight_sum += weight;
         result->used_channels++;
+        result->used_channel_mask |= (uint8_t)(1u << channel);
     }
 
     if (result->used_channels == 0u || weight_sum <= 0.0f) {

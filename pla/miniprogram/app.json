@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "pages/dashboard/dashboard"
+  ],
+  "window": {
+    "navigationBarTitleText": "Spider Power Meter",
+    "navigationBarBackgroundColor": "#f5f7fb",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f7fb",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.bluetooth": {
+      "desc": "用于搜索和连接功率计设备，读取功率、踏频、扭矩和标定状态"
+    }
+  },
+  "requiredPrivateInfos": []
+}

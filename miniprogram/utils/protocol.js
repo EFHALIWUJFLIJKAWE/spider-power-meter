@@ -1,6 +1,8 @@
 const PROTOCOL_VERSION = 2;
 const HEADER_SIZE = 8;
 const CRC_SIZE = 2;
+const MAX_FRAME_SIZE = 64;
+const MAX_PAYLOAD_SIZE = MAX_FRAME_SIZE - HEADER_SIZE - CRC_SIZE;
 
 const MESSAGE = {
   CAPABILITIES: 0x01,
@@ -45,7 +47,8 @@ const FLAG = {
   NO_VALID_CHANNEL: 1 << 6,
   OVERRANGE: 1 << 7,
   CANDIDATE_ACTIVE: 1 << 8,
-  TEMPERATURE_ONLINE: 1 << 9
+  TEMPERATURE_ONLINE: 1 << 9,
+  MEASUREMENT_INVALID: 1 << 10
 };
 
 function bytesFromBuffer(buffer) {
@@ -66,6 +69,7 @@ function crc16(bytes, length = bytes.length) {
 
 function buildFrame(type, sequence, timestampMs, payload = []) {
   const body = bytesFromBuffer(payload);
+  if (body.length > MAX_PAYLOAD_SIZE) throw new Error("SPM payload 超过 54 字节限制");
   const bytes = new Uint8Array(HEADER_SIZE + body.length + CRC_SIZE);
   const view = new DataView(bytes.buffer);
   bytes[0] = PROTOCOL_VERSION;
@@ -79,7 +83,8 @@ function buildFrame(type, sequence, timestampMs, payload = []) {
 
 function parseFrame(buffer) {
   const bytes = bytesFromBuffer(buffer);
-  if (bytes.length < HEADER_SIZE + CRC_SIZE || bytes[0] !== PROTOCOL_VERSION) return null;
+  if (bytes.length < HEADER_SIZE + CRC_SIZE || bytes.length > MAX_FRAME_SIZE ||
+      bytes[0] !== PROTOCOL_VERSION) return null;
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const storedCrc = view.getUint16(bytes.length - CRC_SIZE, true);
   if (storedCrc !== crc16(bytes, bytes.length - CRC_SIZE)) return null;
@@ -104,7 +109,8 @@ function decodeFlags(value = 0) {
     noValidChannel: Boolean(value & FLAG.NO_VALID_CHANNEL),
     overrange: Boolean(value & FLAG.OVERRANGE),
     candidateActive: Boolean(value & FLAG.CANDIDATE_ACTIVE),
-    temperatureOnline: Boolean(value & FLAG.TEMPERATURE_ONLINE)
+    temperatureOnline: Boolean(value & FLAG.TEMPERATURE_ONLINE),
+    measurementInvalid: Boolean(value & FLAG.MEASUREMENT_INVALID)
   };
 }
 
@@ -222,7 +228,8 @@ function decodeCpsMeasurement(buffer, previous = {}) {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const flags = view.getUint16(0, true);
   const sample = { power: view.getInt16(2, true), flags };
-  if (flags & (1 << 5)) {
+  /* Cycling Power Measurement bit3 表示 Crank Revolution Data Present。 */
+  if (flags & (1 << 3)) {
     if (bytes.length < 8) return null;
     const revolutions = view.getUint16(4, true);
     const eventTime = view.getUint16(6, true);
@@ -261,6 +268,8 @@ function buildControlFrame(sequence, opcode, args = []) {
 
 module.exports = {
   PROTOCOL_VERSION,
+  MAX_FRAME_SIZE,
+  MAX_PAYLOAD_SIZE,
   MESSAGE,
   CONTROL,
   RESULT,

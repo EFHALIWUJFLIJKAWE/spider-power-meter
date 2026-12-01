@@ -23,8 +23,8 @@ static bool valid_channel(const spm_calibration_t *calibration, uint8_t channel)
 static spm_zero_quality_t calculate_zero_quality(const int32_t *samples, size_t count)
 {
     spm_zero_quality_t quality;
-    double sum = 0.0;
-    double sum_sq = 0.0;
+    double mean = 0.0;
+    double m2 = 0.0;
 
     quality.sample_count = count;
     quality.mean = 0.0f;
@@ -42,8 +42,9 @@ static spm_zero_quality_t calculate_zero_quality(const int32_t *samples, size_t 
 
     for (size_t i = 0; i < count; ++i) {
         const double sample = (double)samples[i];
-        sum += sample;
-        sum_sq += sample * sample;
+        const double delta = sample - mean;
+        mean += delta / (double)(i + 1u);
+        m2 += delta * (sample - mean);
 
         if (samples[i] < quality.min_sample) {
             quality.min_sample = samples[i];
@@ -54,13 +55,15 @@ static spm_zero_quality_t calculate_zero_quality(const int32_t *samples, size_t 
         }
     }
 
-    quality.mean = (float)(sum / (double)count);
+    quality.mean = (float)mean;
     if (count > 1u) {
-        const double variance = (sum_sq / (double)count) -
-                                ((double)quality.mean * (double)quality.mean);
+        const double variance = m2 / (double)count;
         quality.stddev = variance > 0.0 ? (float)sqrt(variance) : 0.0f;
     }
-    quality.span = quality.max_sample - quality.min_sample;
+    {
+        const int64_t span = (int64_t)quality.max_sample - (int64_t)quality.min_sample;
+        quality.span = span > INT32_MAX ? INT32_MAX : (int32_t)span;
+    }
 
     return quality;
 }
@@ -89,11 +92,16 @@ bool spm_calibration_is_sane(const spm_calibration_t *calibration)
         const float scale = calibration->torque_scale_nm_per_count[channel];
         const float weight = calibration->channel_weight[channel];
 
-        if (!isfinite(scale) || fabsf(scale) < 0.000000001f || fabsf(scale) > 1.0f ||
+        if (calibration->zero_offset[channel] < SPM_ADC_RAW_MIN_COUNTS ||
+            calibration->zero_offset[channel] > SPM_ADC_RAW_MAX_COUNTS ||
+            !isfinite(scale) || fabsf(scale) < 0.000000001f || fabsf(scale) > 1.0f ||
             !isfinite(weight) || weight < 0.0f || weight > 100.0f ||
             !isfinite(calibration->zero_temp_coeff_count_per_c[channel]) ||
+            fabsf(calibration->zero_temp_coeff_count_per_c[channel]) >
+                SPM_MAX_ABS_ZERO_TEMP_COEFF_COUNT_PER_C ||
             !isfinite(calibration->gain_temp_coeff_per_c[channel]) ||
-            fabsf(calibration->gain_temp_coeff_per_c[channel]) > 0.1f) {
+            fabsf(calibration->gain_temp_coeff_per_c[channel]) >
+                SPM_MAX_ABS_GAIN_TEMP_COEFF_PER_C) {
             return false;
         }
         weight_sum += weight;
@@ -155,9 +163,8 @@ spm_calibration_status_t spm_calibration_update_zero_channel(
         return SPM_CALIBRATION_UNSTABLE_ZERO;
     }
 
-    calibration->zero_offset[channel] = (int32_t)local_quality.mean;
+    calibration->zero_offset[channel] = (int32_t)lroundf(local_quality.mean);
     calibration->calibration_counter++;
-    calibration->valid = true;
     return SPM_CALIBRATION_OK;
 }
 
@@ -169,6 +176,7 @@ spm_calibration_status_t spm_calibration_update_zero_multi(
     spm_zero_quality_t *qualities)
 {
     int32_t channel_samples[SPM_ZERO_CALIBRATION_SAMPLES];
+    spm_calibration_t draft;
 
     if (calibration == 0 || interleaved_samples == 0 || sample_count == 0u ||
         channel_count == 0u || channel_count > SPM_STRAIN_ADC_MAX_CHANNELS ||
@@ -176,7 +184,8 @@ spm_calibration_status_t spm_calibration_update_zero_multi(
         return SPM_CALIBRATION_INVALID_ARGUMENT;
     }
 
-    calibration->channel_count = (uint8_t)channel_count;
+    draft = *calibration;
+    draft.channel_count = (uint8_t)channel_count;
 
     for (uint8_t channel = 0; channel < channel_count; ++channel) {
         for (size_t sample = 0; sample < sample_count; ++sample) {
@@ -185,7 +194,7 @@ spm_calibration_status_t spm_calibration_update_zero_multi(
 
         const spm_calibration_status_t status =
             spm_calibration_update_zero_channel(
-                calibration,
+                &draft,
                 channel,
                 channel_samples,
                 sample_count,
@@ -196,12 +205,16 @@ spm_calibration_status_t spm_calibration_update_zero_multi(
         }
     }
 
+    /* 多通道零点是一笔事务：全部通过后再提交，并只记一次标定版本。 */
+    draft.calibration_counter = calibration->calibration_counter + 1u;
+    *calibration = draft;
     return SPM_CALIBRATION_OK;
 }
 
 float spm_calibration_known_torque_nm(float mass_kg, float lever_length_m)
 {
-    if (mass_kg <= 0.0f || lever_length_m <= 0.0f) {
+    if (!isfinite(mass_kg) || !isfinite(lever_length_m) ||
+        mass_kg <= 0.0f || lever_length_m <= 0.0f) {
         return 0.0f;
     }
 
@@ -234,8 +247,11 @@ spm_calibration_status_t spm_calibration_update_scale_from_hanging_weight_channe
 {
     const float adc_delta = loaded_filtered_adc - no_load_filtered_adc;
     const float known_torque_nm = spm_calibration_known_torque_nm(mass_kg, lever_length_m);
+    float scale;
 
-    if (calibration == 0 || known_torque_nm <= 0.0f) {
+    if (calibration == 0 || !isfinite(no_load_filtered_adc) ||
+        !isfinite(loaded_filtered_adc) || !isfinite(adc_delta) ||
+        !isfinite(known_torque_nm) || known_torque_nm <= 0.0f) {
         return SPM_CALIBRATION_INVALID_ARGUMENT;
     }
 
@@ -247,15 +263,20 @@ spm_calibration_status_t spm_calibration_update_scale_from_hanging_weight_channe
         return SPM_CALIBRATION_ADC_DELTA_TOO_SMALL;
     }
 
-    calibration->torque_scale_nm_per_count[channel] = known_torque_nm / adc_delta;
+    scale = known_torque_nm / adc_delta;
+    if (!isfinite(scale) || fabsf(scale) < 0.000000001f || fabsf(scale) > 1.0f) {
+        return SPM_CALIBRATION_INVALID_ARGUMENT;
+    }
+
+    calibration->torque_scale_nm_per_count[channel] = scale;
     calibration->calibration_counter++;
-    calibration->valid = true;
     return SPM_CALIBRATION_OK;
 }
 
 bool spm_calibration_set_channel_weight(spm_calibration_t *calibration, uint8_t channel, float weight)
 {
-    if (!valid_channel(calibration, channel) || weight < 0.0f) {
+    if (!valid_channel(calibration, channel) || !isfinite(weight) ||
+        weight < 0.0f || weight > 100.0f) {
         return false;
     }
 
@@ -269,7 +290,11 @@ bool spm_calibration_set_temperature_compensation(
     float zero_temp_coeff_count_per_c,
     float gain_temp_coeff_per_c)
 {
-    if (!valid_channel(calibration, channel)) {
+    if (!valid_channel(calibration, channel) ||
+        !isfinite(zero_temp_coeff_count_per_c) ||
+        fabsf(zero_temp_coeff_count_per_c) > SPM_MAX_ABS_ZERO_TEMP_COEFF_COUNT_PER_C ||
+        !isfinite(gain_temp_coeff_per_c) ||
+        fabsf(gain_temp_coeff_per_c) > SPM_MAX_ABS_GAIN_TEMP_COEFF_PER_C) {
         return false;
     }
 
@@ -284,7 +309,7 @@ float spm_calibration_compensated_counts(
     int32_t raw_counts,
     float temperature_c)
 {
-    if (!valid_channel(calibration, channel)) {
+    if (!valid_channel(calibration, channel) || !isfinite(temperature_c)) {
         return 0.0f;
     }
 

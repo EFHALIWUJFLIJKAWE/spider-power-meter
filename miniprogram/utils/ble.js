@@ -106,13 +106,13 @@ function createBleManager(handlers = {}) {
 
   const subscribe = async (deviceId, serviceId, characteristicId, callback) => {
     const key = `${deviceId}|${normalizeUuid(serviceId)}|${normalizeUuid(characteristicId)}`;
-    state.subscriptions.set(key, callback);
     await callWx("notifyBLECharacteristicValueChange", {
       deviceId,
       serviceId,
       characteristicId,
       state: true
     });
+    state.subscriptions.set(key, callback);
   };
 
   const onCharacteristic = (event) => {
@@ -155,15 +155,14 @@ function createBleManager(handlers = {}) {
     const deviceId = device?.deviceId || device?.id;
     if (!deviceId) throw new Error("没有可连接的 Spider 设备");
     emitState("spider", "connecting");
-    const services = await connectDevice(deviceId);
-    const spm = findByUuid(services, SPM_SERVICE, "uuid");
-    const cps = findByUuid(services, CPS_SERVICE, "uuid");
-    if (!spm && !cps) throw new Error("未发现 Spider 私有服务或标准 Cycling Power 服务");
+    try {
+      const services = await connectDevice(deviceId);
+      const spm = findByUuid(services, SPM_SERVICE, "uuid");
+      const cps = findByUuid(services, CPS_SERVICE, "uuid");
+      if (!spm && !cps) throw new Error("未发现 Spider 私有服务或标准 Cycling Power 服务");
 
-    const link = { deviceId, name: device.name || device.localName || DEFAULT_DEVICE_NAME, services, spm, cps };
-    state.spider = link;
-    state.lastSpider = { deviceId: link.deviceId, name: link.name };
-    if (spm) {
+      const link = { deviceId, name: device.name || device.localName || DEFAULT_DEVICE_NAME, services, spm, cps };
+      if (spm) {
       const characteristics = await discoverCharacteristics(deviceId, spm.uuid);
       link.telemetry = findByUuid(characteristics, SPM_TELEMETRY, "uuid");
       link.capabilities = findByUuid(characteristics, SPM_CAPABILITIES, "uuid");
@@ -180,9 +179,9 @@ function createBleManager(handlers = {}) {
           if (message && typeof handlers.onSpiderMessage === "function") handlers.onSpiderMessage(message);
         });
       }));
-    }
+      }
 
-    if (cps) {
+      if (cps) {
       const characteristics = await discoverCharacteristics(deviceId, cps.uuid);
       link.cpsMeasurement = findByUuid(characteristics, CPS_MEASUREMENT, "uuid");
       if (link.cpsMeasurement) await subscribe(deviceId, cps.uuid, link.cpsMeasurement.uuid, (value) => {
@@ -193,38 +192,53 @@ function createBleManager(handlers = {}) {
           if (typeof handlers.onSpiderCps === "function") handlers.onSpiderCps(sample);
         }
       });
-    }
+      }
 
-    if (link.capabilities) {
-      try { await callWx("readBLECharacteristicValue", { deviceId, serviceId: spm.uuid, characteristicId: link.capabilities.uuid }); } catch (_) { /* notify is sufficient */ }
+      state.spider = link;
+      state.lastSpider = { deviceId: link.deviceId, name: link.name };
+      if (link.capabilities) {
+        try { await callWx("readBLECharacteristicValue", { deviceId, serviceId: spm.uuid, characteristicId: link.capabilities.uuid }); } catch (_) { /* notify is sufficient */ }
+      }
+      emitState("spider", "connected", link.name);
+      return link;
+    } catch (error) {
+      Array.from(state.subscriptions.keys()).filter((key) => key.startsWith(`${deviceId}|`))
+        .forEach((key) => state.subscriptions.delete(key));
+      try { await callWx("closeBLEConnection", { deviceId }); } catch (_) { /* connection may not exist */ }
+      throw error;
     }
-    emitState("spider", "connected", link.name);
-    return link;
   }
 
   async function connectReference(device) {
     const deviceId = device?.deviceId || device?.id;
     if (!deviceId) throw new Error("没有可连接的参考功率计");
     emitState("reference", "connecting");
-    const services = await connectDevice(deviceId);
-    const cps = findByUuid(services, CPS_SERVICE, "uuid");
-    if (!cps) throw new Error("参考设备未提供标准 Cycling Power 服务");
-    const characteristics = await discoverCharacteristics(deviceId, cps.uuid);
-    const measurement = findByUuid(characteristics, CPS_MEASUREMENT, "uuid");
-    if (!measurement) throw new Error("参考设备未提供 Cycling Power Measurement 特征");
+    try {
+      const services = await connectDevice(deviceId);
+      const cps = findByUuid(services, CPS_SERVICE, "uuid");
+      if (!cps) throw new Error("参考设备未提供标准 Cycling Power 服务");
+      const characteristics = await discoverCharacteristics(deviceId, cps.uuid);
+      const measurement = findByUuid(characteristics, CPS_MEASUREMENT, "uuid");
+      if (!measurement) throw new Error("参考设备未提供 Cycling Power Measurement 特征");
 
-    const link = { deviceId, name: device.name || device.localName || "SRM / 参考功率计", cps, measurement };
-    state.reference = link;
-    await subscribe(deviceId, cps.uuid, measurement.uuid, (value) => {
+      const link = { deviceId, name: device.name || device.localName || "SRM / 参考功率计", cps, measurement };
+      await subscribe(deviceId, cps.uuid, measurement.uuid, (value) => {
       const previous = state.cpsHistory.get(`reference:${deviceId}`) || {};
       const sample = decodeCpsMeasurement(value, previous);
       if (sample) {
         state.cpsHistory.set(`reference:${deviceId}`, sample);
         if (typeof handlers.onReferenceSample === "function") handlers.onReferenceSample(sample);
       }
-    });
-    emitState("reference", "connected", link.name);
-    return link;
+      });
+      state.reference = link;
+      emitState("reference", "connected", link.name);
+      return link;
+    } catch (error) {
+      Array.from(state.subscriptions.keys()).filter((key) => key.startsWith(`${deviceId}|`))
+        .forEach((key) => state.subscriptions.delete(key));
+      try { await callWx("closeBLEConnection", { deviceId }); } catch (_) { /* connection may not exist */ }
+      throw error;
+    }
   }
 
   async function sendControl(opcode, args = [], onSequence = null) {
@@ -251,13 +265,13 @@ function createBleManager(handlers = {}) {
     const targets = kind === "all"
       ? [state.spider, state.reference]
       : [kind === "spider" ? state.spider : state.reference];
+    if (kind === "all" || kind === "spider") state.spider = null;
+    if (kind === "all" || kind === "reference") state.reference = null;
     await Promise.all(targets.filter(Boolean).map(async (link) => {
       Array.from(state.subscriptions.keys()).filter((key) => key.startsWith(`${link.deviceId}|`))
         .forEach((key) => state.subscriptions.delete(key));
       try { await callWx("closeBLEConnection", { deviceId: link.deviceId }); } catch (_) { /* already closed */ }
     }));
-    if (kind === "all" || kind === "spider") state.spider = null;
-    if (kind === "all" || kind === "reference") state.reference = null;
     emitState(kind, "disconnected");
   }
 

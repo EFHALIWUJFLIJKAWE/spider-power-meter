@@ -28,7 +28,7 @@ int main(void)
     spm_battery_init();
     spm_ble_cps_init();
 
-    calibration.valid = true;
+    /* 仅供主机模拟器使用的显式夹具标定；真实固件不会把默认参数视为有效标定。 */
     calibration.valid = true;
     state.raw_zero = calibration.zero_offset[0];
     state.temperature_c = SPM_DEFAULT_TEMPERATURE_REF_C;

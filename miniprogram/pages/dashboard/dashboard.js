@@ -356,15 +356,20 @@ Page({
 
   applyTelemetry(message, shouldLog) {
     const previous = this.data.telemetry;
-    const power = Number.isFinite(message.power) ? message.power : previous.power;
+    const flags = message.flags || previous.flags || {};
+    const measurementInvalid = Boolean(flags.measurementInvalid);
+    const hasFreshValidPower = !measurementInvalid && Number.isFinite(message.power);
+    const power = hasFreshValidPower ? message.power : previous.power;
     const cadence = Number.isFinite(message.cadence) ? message.cadence : previous.cadence;
     const torque = Number.isFinite(message.torque) ? message.torque : previous.torque;
-    const history = [...(previous.history || []).slice(-(HISTORY_SIZE - 1)), Math.max(0, power)];
-    const flags = message.flags || previous.flags || {};
+    const history = hasFreshValidPower
+      ? [...(previous.history || []).slice(-(HISTORY_SIZE - 1)), Math.max(0, power)]
+      : previous.history || [];
     const telemetry = {
       ...previous,
       tick: previous.tick + 1,
       power: Math.round(power),
+      powerDisplay: measurementInvalid ? "--" : Math.round(power),
       powerAvg3s: Math.round(average(history.slice(-12))),
       cadence: Number(cadence.toFixed ? cadence.toFixed(1) : cadence),
       cadenceEventMs: cadence > 0 ? Math.round(60000 / cadence) : "--",
@@ -377,12 +382,13 @@ Page({
       zeroSpan: flags.zeroCapture ? "正在采集" : previous.zeroSpan,
       channelBalance: Number.isFinite(message.usedChannels) && Number.isFinite(message.channelCount)
         ? `${message.usedChannels}/${message.channelCount}` : previous.channelBalance,
-      adcSaturation: flags.channelSaturated ? "通道饱和" : flags.adcOnline ? "正常" : "硬件未就绪",
+      adcSaturation: measurementInvalid ? "测量无效，已停发 CPS" : flags.channelSaturated ? "通道饱和" : flags.adcOnline ? "正常" : "硬件未就绪",
       tempDrift: flags.temperatureOnline ? `${format(message.temperature, 1)} °C` : "温度传感器未接入",
+      measurementState: measurementInvalid ? "无效：不记录为 0 W" : "有效",
       flags,
       history
     };
-    if (shouldLog && this.data.comparison.recording) {
+    if (shouldLog && hasFreshValidPower && this.data.comparison.recording) {
       this.sessionLog.spider.push({ time: Date.now(), power, cadence, temperature: telemetry.temperature, flags: message.flagsValue });
     }
     this.setData({ telemetry }, () => {
@@ -394,13 +400,22 @@ Page({
   async requestControl(opcode, args = [], timeout = CONTROL_TIMEOUT_MS) {
     if (this.data.source !== "ble") throw new Error("请先连接真实 Spider 设备");
     return new Promise((resolve, reject) => {
+      let registeredSequence = null;
       this.manager.sendControl(opcode, args, (sequence) => {
+        registeredSequence = sequence;
         const timer = setTimeout(() => {
           this.pendingControls.delete(sequence);
           reject(new Error("等待设备 ACK 超时"));
         }, timeout);
         this.pendingControls.set(sequence, { resolve, reject, timer });
-      }).catch((error) => reject(error));
+      }).catch((error) => {
+        if (registeredSequence !== null) {
+          const pending = this.pendingControls.get(registeredSequence);
+          if (pending) clearTimeout(pending.timer);
+          this.pendingControls.delete(registeredSequence);
+        }
+        reject(error);
+      });
     });
   },
 
@@ -489,7 +504,7 @@ Page({
     const manualOffset = this.data.comparison.offsetInput === "" ? null : Number(this.data.comparison.offsetInput);
     const report = compareSeries(this.sessionLog.spider, this.sessionLog.reference, manualOffset);
     const text = report.stableSegmentCount
-      ? `${report.passed ? "通过" : "未通过"} · MAE ${format(report.maePercent, 2)}% · ${report.stableSegmentCount} 个稳定区间 · 漂移 ${format(report.driftPercentPerHour, 2)}%/h`
+      ? `${report.passed ? "通过" : "未通过"} · ${report.reason} · MAE ${format(report.maePercent, 2)}% · 偏差 ${format(report.biasPercent, 2)}% · RMSE ${format(report.rmsePercent, 2)}% · ${report.stableSegmentCount} 个稳定区间`
       : "没有足够的 10 秒稳定区间（150–1000 W、60–120 rpm、CV≤3%）";
     this.setData({
       "comparison.recording": false,
@@ -551,7 +566,7 @@ Page({
               const report = compareSeries(this.sessionLog.spider, reference, manualOffset);
               this.setData({
                 "comparison.report": report,
-                "comparison.reportText": `CSV 复核：${report.passed ? "通过" : "未通过"} · MAE ${format(report.maePercent, 2)}% · 自动偏移 ${report.offsetMs} ms`
+                "comparison.reportText": `CSV 复核：${report.passed ? "通过" : "未通过"} · ${report.reason} · MAE ${format(report.maePercent, 2)}% · 偏差 ${format(report.biasPercent, 2)}% · RMSE ${format(report.rmsePercent, 2)}% · 自动偏移 ${report.offsetMs} ms`
               }, () => this.refreshRows());
             } catch (error) {
               wx.showToast({ title: error.message, icon: "none" });
@@ -595,7 +610,8 @@ Page({
         { label: "标定审计", value: `${calibration.auditCount} 条` }
       ],
       diagnosticRows: [
-        { label: "ADC", value: telemetry.adcSaturation, tone: flags.adcOnline ? "ok-text" : "warn-text" },
+        { label: "ADC", value: telemetry.adcSaturation, tone: flags.adcOnline && !flags.measurementInvalid ? "ok-text" : "warn-text" },
+        { label: "测量有效性", value: telemetry.measurementState, tone: flags.measurementInvalid ? "warn-text" : "ok-text" },
         { label: "有效标定", value: flags.calibrated ? "是" : "否", tone: flags.calibrated ? "ok-text" : "warn-text" },
         { label: "候选会话", value: calibration.sessionActive ? "活动中" : "无" },
         { label: "零点质量", value: calibration.zeroReady ? "通过" : "待验证", tone: calibration.zeroReady ? "ok-text" : "warn-text" },
@@ -603,7 +619,7 @@ Page({
         { label: "参考连接", value: referenceConnected ? "已连接" : "未连接", tone: referenceConnected ? "ok-text" : "warn-text" },
         { label: "传感器温度", value: flags.temperatureOnline ? "在线" : "未接入（不宣称温补）", tone: flags.temperatureOnline ? "ok-text" : "warn-text" },
         { label: "校准 ACK", value: calibration.lastAck },
-        { label: "整体状态", value: connected && flags.adcOnline && flags.calibrated ? "可用" : "安全限制中", tone: connected && flags.adcOnline && flags.calibrated ? "ok-text" : "warn-text" }
+        { label: "整体状态", value: connected && flags.adcOnline && flags.calibrated && !flags.measurementInvalid ? "可用" : "安全限制中", tone: connected && flags.adcOnline && flags.calibrated && !flags.measurementInvalid ? "ok-text" : "warn-text" }
       ]
     });
   },

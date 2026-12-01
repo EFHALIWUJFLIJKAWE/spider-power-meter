@@ -7,8 +7,8 @@
 
 #define SPM_BLE_CPS_MEASUREMENT_MAX_LEN 20u
 
-/* BLE Cycling Power Measurement 的 flag bit5：携带曲柄累计转数和事件时间。 */
-#define SPM_BLE_CPS_FLAG_CRANK_REVOLUTION_DATA_PRESENT (1u << 5)
+/* BLE Cycling Power Measurement 的 flag bit3：携带曲柄累计转数和事件时间。 */
+#define SPM_BLE_CPS_FLAG_CRANK_REVOLUTION_DATA_PRESENT (1u << 3)
 
 typedef struct {
     /* 按 BLE CPS 小端格式打包后的 characteristic payload。 */

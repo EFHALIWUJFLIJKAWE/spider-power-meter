@@ -28,6 +28,8 @@ typedef struct {
     float channel_torque_nm[SPM_STRAIN_ADC_MAX_CHANNELS];
     /* 实际参与融合的有效通道数。饱和或权重为 0 的通道不会计入。 */
     uint8_t used_channels;
+    /* 实际参与融合的通道位图；bit n 表示第 n 个桥路有效。 */
+    uint8_t used_channel_mask;
     /* 诊断 flag，见 SPM_TORQUE_FLAG_*。 */
     uint32_t flags;
 } spm_torque_result_t;

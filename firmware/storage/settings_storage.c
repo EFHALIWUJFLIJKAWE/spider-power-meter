@@ -94,7 +94,8 @@ static bool slot_is_valid(const spm_settings_slot_t *slot)
         return false;
     }
 
-    return slot->calibration_crc == spm_settings_calibration_crc32(&slot->calibration);
+    return slot->calibration_crc == spm_settings_calibration_crc32(&slot->calibration) &&
+           slot->calibration.valid && spm_calibration_is_sane(&slot->calibration);
 }
 
 bool spm_settings_load_calibration(spm_calibration_t *calibration)
@@ -129,7 +130,7 @@ bool spm_settings_save_calibration(const spm_calibration_t *calibration)
 {
     spm_settings_slot_t *slot;
 
-    if (calibration == 0) {
+    if (calibration == 0 || !calibration->valid || !spm_calibration_is_sane(calibration)) {
         return false;
     }
 

@@ -1,77 +1,76 @@
-# 07_Codex任务清单
-
-## 第一批任务：建立固件工程骨架
-
-- [ ] 创建模块化目录
-- [ ] 创建 app_config.h
-- [ ] 创建 board_pins.h
-- [ ] 创建 strain_adc 抽象层
-- [ ] 创建 calibration 模块
-- [ ] 创建 filters 模块
-- [ ] 创建 cadence_calc 模块
-- [ ] 创建 power_calc 模块
-- [ ] 创建 battery 模块
-- [ ] 创建 accel 抽象层
-- [ ] 创建 ble_cps 模块
-- [ ] 创建 ant_bpwr 占位模块
-
-## 第二批任务：实现可测试数据链路
-
-- [ ] ADC raw 读取
-- [ ] raw 平均
-- [ ] 零点归一
-- [ ] 一阶低通滤波
-- [ ] 扭矩换算
-- [ ] 踏频输入模拟
-- [ ] 功率计算
-- [ ] 串口日志输出
-
-## 第三批任务：标定与存储
-
-- [ ] 串口命令触发零点校准
-- [ ] 挂重标定参数输入
-- [ ] 标定系数保存到 flash
-- [ ] 开机读取标定参数
-- [ ] 码表校准命令映射到零点校准
-
-## 第四批任务：BLE
-
-- [ ] Cycling Power Service
-- [ ] Cycling Power Measurement
-- [ ] Cycling Power Feature
-- [ ] Sensor Location
-- [ ] Control Point，若协议栈支持
-- [ ] 手机 BLE 工具测试
-- [ ] 码表 BLE 测试
-
-## 第五批任务：ANT+
-
-- [ ] 确定 ANT+ 协议栈路线
-- [ ] 配置 Bicycle Power Profile
-- [ ] 设置 device type / transmission type / channel period
-- [ ] 广播功率页
-- [ ] 广播踏频 / 累计转数
-- [ ] 支持归零校准响应
-- [ ] 用迈金 C506SE 搜索测试
-- [ ] 用佳明码表搜索测试
-
-## 第六批任务：低功耗
-
-- [ ] 加速度计中断唤醒
-- [ ] 静止超时休眠
-- [ ] ADC sleep
-- [ ] 无线低功耗处理
-- [ ] 电池电压低频检测
-- [ ] 休眠电流测试
-- [ ] 运行电流测试
-
-## 第七批任务：产品化
-
-- [ ] 防水封装
-- [ ] 应变片保护
-- [ ] 温漂测试
-- [ ] 振动测试
-- [ ] 路骑测试
-- [ ] 与迈金 / 佳明长期连接稳定性测试
-- [ ] 重量优化
-- [ ] 成本核算
+{
+  "schema_version": 1,
+  "updated_at": "2026-07-29",
+  "project": {
+    "name": "Spider Power Meter",
+    "name_zh": "盘爪式自行车功率计",
+    "target": "面向可骑行验证和小批量工程样机的盘爪功率计",
+    "accuracy_goal": "以全链路约 1% 级误差预算和 SRM 对标为工程目标，尚未完成实物证明",
+    "mechanical_direction": "7075-T6 CNC 盘爪，BCD110 / EASTON 接口尺寸待冻结"
+  },
+  "source_of_truth": {
+    "firmware": "pla/src",
+    "board_profile": "pla/include/spm_board_profile.h",
+    "platformio": "pla/platformio.ini",
+    "firmware_tests": "pla/test/test_power_meter_core.c",
+    "miniprogram": "miniprogram",
+    "web_frontend": "frontend",
+    "documentation": "docs",
+    "hardware_bom": "hardware/bom/SpiderPowerMeter_RevA_BOM.csv",
+    "hardware_networks": "hardware/interfaces/RevA_Net_Mapping.csv"
+  },
+  "hardware": {
+    "revision": "Rev A design baseline",
+    "status": "BOM 与网络规则已建立；当前没有可直接下单的冻结原理图、Gerber、坐标文件或 DRC 放行记录",
+    "mcu": "nRF52840-QIAA-R",
+    "adc": "ADS1220IRTER",
+    "strain": "8 个 1 kOhm 金属箔应变片，基线拓扑为 2 个四有源臂全桥",
+    "motion_sensor": "LIS2DW12TR",
+    "temperature_sensor": "TMP117MAIDR",
+    "cadence_sensor": "DRV5032FADBZR + 磁铁",
+    "battery": "CR2450 一次锂锰纽扣电池",
+    "pcb": "4 层环形板基线，外径 86 mm、内径 54 mm 仅为当前布局草案，机械尺寸仍需结构确认",
+    "eda_audit": "eda-audit 中的 epru 是 nRF52832 + 锂电充电旧验证版，只能审计，禁止直接生产"
+  },
+  "firmware": {
+    "version": "0.2.0",
+    "framework": "PlatformIO + Adafruit nRF52 Arduino BSP",
+    "entrypoint": "pla/src/main.cpp",
+    "implemented": [
+      "ADS1220 寄存器配置、读回校验、DRDY 超时和 24 位符号扩展",
+      "双桥采样、三点中值、一阶低通、通道温补和权重融合",
+      "踏频抗毛刺、扭矩和功率计算、静止归零",
+      "双槽 CRC 标定保存、候选标定会话和 SRM 质量门控",
+      "BLE Cycling Power Service、Battery Service 和私有 V2 诊断协议"
+    ],
+    "not_implemented_or_not_verified": [
+      "生产 PCB GPIO",
+      "TMP117 和 LIS2DW12 实际驱动",
+      "完整 ANT+ 协议栈接入",
+      "真实板低功耗休眠和唤醒",
+      "实物 ADC、RF、温箱、振动、续航和码表验证"
+    ]
+  },
+  "applications": {
+    "miniprogram": "iOS 风格微信小程序，支持 Spider BLE、参考 CPS、候选标定、CSV 和 SRM 对标",
+    "web_frontend": "浏览器工程调试台，用于无硬件界面演示和诊断布局",
+    "wechat_appid": "touristappid"
+  },
+  "verification": {
+    "date": "2026-07-29",
+    "project_structure_check": "passed",
+    "miniprogram_js_syntax": "passed",
+    "miniprogram_protocol_comparison_tests": "passed",
+    "platformio_spm_nrf52840_dk": "passed; RAM 19356/248832 bytes; Flash 146424/815104 bytes",
+    "platformio_ads1220_smoke": "passed; RAM 19400/248832 bytes; Flash 149008/815104 bytes",
+    "host_c_tests": "passed with MinGW GCC 5.1.0, C99, -Wall -Wextra -Werror; assertions and simulator smoke test passed",
+    "hardware_validation": "not started"
+  },
+  "release_blockers": [
+    "冻结机械接口、盘爪 FEA、应变片位置与桥路组合",
+    "完成 nRF52840 Rev A 正式原理图、GPIO、PCB 布局、ERC/DRC 和生产文件",
+    "首板验证 ADS1220、桥路稳定时间、噪声、温度、电池与 RF",
+    "接入并验证 ANT+ Network Key 和 Bicycle Power Profile",
+    "完成台架、温箱、振动、防水防汗、实骑 SRM 与长期漂移验证"
+  ]
+}

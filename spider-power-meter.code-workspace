@@ -1,0 +1,46 @@
+{
+  "folders": [
+    {
+      "name": "Spider Power Meter",
+      "path": "."
+    },
+    {
+      "name": "Spider Power Meter PlatformIO",
+      "path": "pla"
+    }
+  ],
+  "settings": {
+    "files.encoding": "utf8",
+    "files.eol": "\n",
+    "files.associations": {
+      "*.wxml": "html",
+      "*.wxss": "css"
+    },
+    "editor.formatOnSave": true,
+    "editor.wordWrap": "on",
+    "C_Cpp.default.cStandard": "c99",
+    "C_Cpp.default.includePath": [
+      "${workspaceFolder}/firmware/app",
+      "${workspaceFolder}/firmware/drivers",
+      "${workspaceFolder}/firmware/power_meter",
+      "${workspaceFolder}/firmware/storage",
+      "${workspaceFolder}/firmware/wireless",
+      "${workspaceFolder}/firmware/platformio/src"
+    ],
+    "C_Cpp.default.defines": [
+      "SPM_HOST_BUILD=1"
+    ],
+    "cmake.sourceDirectory": "${workspaceFolder}/firmware",
+    "cmake.buildDirectory": "${workspaceFolder}/firmware/build"
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-vscode.cpptools",
+      "ms-vscode.cmake-tools",
+      "twxs.cmake",
+      "platformio.platformio-ide",
+      "streetsidesoftware.code-spell-checker",
+      "yzhang.markdown-all-in-one"
+    ]
+  }
+}

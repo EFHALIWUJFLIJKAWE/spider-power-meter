@@ -1,4 +1,6 @@
-# Firmware Skeleton
+# Firmware CMake / Compatibility Mirror
+
+> 固件唯一主线是 `../pla/`。本目录保留 CMake 主机测试入口和历史路径兼容，公共算法、测试和 PlatformIO 入口从 `pla/` 同步；不要在两个目录各自开发同一功能。
 
 This firmware tree is split into hardware-facing adapters and platform-independent power meter logic.
 
@@ -9,15 +11,16 @@ The current code is a host-buildable baseline for:
 - low-pass filtering
 - cadence event calculation
 - torque and power calculation
-- placeholder BLE Cycling Power and ANT+ Bicycle Power publish APIs
+- BLE Cycling Power payload and private V2 protocol builders
+- ANT+ Bicycle Power page builder (the ANT+ stack is still not integrated)
 
-Hardware-specific work that remains intentionally abstract:
+Hardware work that remains intentionally incomplete:
 
-- final strain ADC model and bus
+- final production PCB and GPIO map
 - final nRF52840 pin map
-- accelerometer model and wake interrupt setup
-- flash backend
-- BLE / ANT+ SDK integration
+- LIS2DW12/TMP117 real drivers and wake interrupt setup
+- real-hardware flash power-loss testing
+- ANT+ SDK/Network Key integration
 
 ## PlatformIO 主程序
 
@@ -35,7 +38,7 @@ Hardware-specific work that remains intentionally abstract:
 
 在 VS Code 中打开工作区后，安装推荐的 **PlatformIO IDE**，运行任务 `SPM: PlatformIO 编译 nRF52840 主程序` 即可构建。
 
-> 量产 PCB 还必须在 `platformio/src/spm_board_profile.h` 填写实际引脚，并在 `main.cpp` 的 `read_strain_adc()` 接入已确认的 ADS1220 / ADS1232 / NAU7802 驱动。当前原理图尚未锁定这些条件，因此这里不能也不应假装已经可直接量产烧录。
+> 量产 PCB 还必须在 `platformio/src/spm_board_profile.h` 填写实际引脚，并在实板验证 ADS1220 的寄存器、DRDY、桥路稳定时间和噪声。当前原理图尚未锁定这些条件，因此这里不能也不应假装已经可直接量产烧录。
 
 Build from this directory:
 

@@ -1,0 +1,12 @@
+build/
+.pio/
+*.elf
+*.hex
+*.map
+*.uf2
+*.bin
+*.o
+*.obj
+*.log
+.vscode/
+.idea/

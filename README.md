@@ -2,9 +2,20 @@
 
 > **严禁商用 / COMMERCIAL USE PROHIBITED**。本项目为非商业源码公开，并非 OSI 开源；研究、复制和再分发条件见 [LICENSE](LICENSE)。
 
-2026-06-20 归档，原包标为 v0.2.0。
+2026-07-29 完整交接包的公开源码快照。
 
 这是一个面向商业成品原型的自行车盘爪功率计项目。目标是在盘爪局部敏感区布置 8 个金属箔式应变片，采集盘爪受力形变并换算扭矩，结合踏频计算功率，通过标准 BLE Cycling Power 和 ANT+ Bicycle Power 协议发送给佳明、迈金等主流码表。
+
+## 先从这里开始
+
+- [完整项目手册](docs/00_完整项目手册.md)：电路、器件、程序、协议、标定、测试和当前边界。
+- [电路与 PCB 说明](docs/17_电路与PCB设计说明.md)：Rev A 连接、布局、上电与 EDA 审计。
+- [程序与协议说明](docs/18_程序架构与协议说明.md)：固件模块、算法、BLE、私有 V2 和 ANT+ 状态。
+- [交付文件索引](docs/19_交付清单与文件索引.md)：哪些是主线、镜像、历史和生成文件。
+- [当前状态与下一步](docs/20_工程状态与下一步.md)：完成度、风险和 EVT/DVT/PVT 顺序。
+- `hardware/`：结构化 BOM 和网络映射表。
+
+> 当前是面向商用的工程原型，不是已完成 SRM 精度验证的量产产品。`eda-audit/` 是 nRF52832 旧验证版，禁止直接下单；当前 nRF52840 Rev A 仍需正式原理图、PCB 和实物验证。
 
 ## 当前主线
 
@@ -32,6 +43,16 @@ firmware/             固件工程骨架
 frontend/             移动优先调试前端
 miniprogram/          微信小程序调试台，iOS 风格页面，可直接导入微信开发者工具
 project_context.json  项目摘要
+```
+
+## 统一 PlatformIO 项目
+
+`pla/` 是唯一固件主线和独立交付项目：其中 `src/` 为可直接构建的 nRF52840 固件，`include/` 为板级配置，且已收录 `docs/`、`miniprogram/` 和 `frontend/`。在 VS Code 中打开 `spider-power-meter.code-workspace` 后，选择 **Spider Power Meter PlatformIO**，或直接打开 `pla/`。
+
+```sh
+cd pla
+pio run
+pio run -e spm_nrf52840_dk_ads1220_smoke
 ```
 
 ## 第一阶段目标
@@ -67,4 +88,8 @@ project_context.json  项目摘要
 
 ## 主机端验证
 
-`firmware/` 目录内提供了一个主机端 CMake 骨架，用于验证核心计算逻辑。嵌入式 SDK 接入前，它不会替代 nRF52840 工程，只作为算法和模块边界的可运行基线。
+`firmware/` 目录保留 CMake 骨架；当前也可直接运行 `tools/run_host_tests.ps1`，使用宿主 GCC 以 `-Werror` 编译核心断言和模拟入口。它不会替代 nRF52840 工程，只作为算法、协议和模块边界的可运行基线。
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\run_host_tests.ps1
+```

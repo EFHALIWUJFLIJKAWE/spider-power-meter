@@ -1,10 +1,14 @@
 #include <Arduino.h>
 #include <InternalFileSystem.h>
+#include <SPI.h>
 #include <bluefruit.h>
+#include <limits.h>
+#include <math.h>
 #include <string.h>
 
 extern "C" {
 #include "app_config.h"
+#include "ads1220.h"
 #include "ble_cps.h"
 #include "calibration.h"
 #include "calibration_session.h"
@@ -21,7 +25,7 @@ extern "C" {
 
 namespace {
 
-constexpr uint32_t kSampleIntervalMs = 1000u / SPM_STRAIN_ADC_SAMPLE_RATE_HZ;
+constexpr uint32_t kSampleIntervalUs = 1000000u / SPM_STRAIN_ADC_SAMPLE_RATE_HZ;
 constexpr uint32_t kMeasurementNotifyIntervalMs = 250u;
 constexpr uint32_t kStatusLogIntervalMs = 5000u;
 constexpr uint8_t kMedianHistoryLength = 3u;
@@ -29,6 +33,8 @@ constexpr uint32_t kCalibrationRecordMagic = 0x53434C31u;  // "SCL1"
 constexpr uint16_t kCalibrationRecordVersion = 2u;
 constexpr size_t kSpmTelemetryPayloadLen = 20u;
 constexpr size_t kCalibrationAuditDepth = 4u;
+constexpr uint8_t kCpsResponseQueueDepth = 4u;
+constexpr uint8_t kSpmResponseQueueDepth = 4u;
 
 /* Cycling Power Control Point 的标准操作码与响应码。 */
 constexpr uint8_t kCpsOpcodeStartOffsetCompensation = 0x0Cu;
@@ -59,6 +65,7 @@ constexpr char kSpmControlUuid[] = "8f4d0006-0f2a-4a90-8d4a-8c7a6b4d1000";
 
 constexpr uint16_t kSpmTelemetryFlagCandidateActive = (1u << 8);
 constexpr uint16_t kSpmTelemetryFlagTemperatureOnline = (1u << 9);
+constexpr uint16_t kSpmTelemetryFlagMeasurementInvalid = (1u << 10);
 
 struct CalibrationAuditEntry {
     uint32_t calibration_counter;
@@ -69,6 +76,16 @@ struct CalibrationAuditEntry {
     int16_t rmse_basis_points;
     uint8_t result;
     uint8_t reason;
+};
+
+struct CpsResponseEntry {
+    uint8_t request_opcode;
+    uint8_t result;
+};
+
+struct SpmResponseEntry {
+    uint8_t frame[SPM_PROTOCOL_MAX_FRAME_SIZE];
+    uint16_t length;
 };
 
 /*
@@ -101,6 +118,9 @@ struct Runtime {
     uint8_t history_count;
     uint8_t history_index;
     bool adc_available;
+    bool measurement_valid;
+    uint16_t consecutive_adc_failures;
+    uint32_t total_adc_failures;
     bool calibration_storage_available;
     uint32_t calibration_sequence;
     spm_zero_quality_t zero_quality[SPM_STRAIN_ADC_MAX_CHANNELS];
@@ -118,20 +138,36 @@ volatile uint32_t g_last_cadence_edge_us = 0u;
 bool g_zero_capture_active = false;
 bool g_zero_capture_for_candidate = false;
 size_t g_zero_capture_count = 0u;
+uint32_t g_zero_capture_started_ms = 0u;
 int32_t g_zero_samples[SPM_ZERO_CALIBRATION_SAMPLES * SPM_STRAIN_ADC_MAX_CHANNELS] = {};
 
-bool g_control_response_pending = false;
-uint8_t g_control_response_request_opcode = 0u;
-uint8_t g_control_response_result = kCpsResultOperationFailed;
+CpsResponseEntry g_cps_response_queue[kCpsResponseQueueDepth] = {};
+uint8_t g_cps_response_head = 0u;
+uint8_t g_cps_response_tail = 0u;
+uint8_t g_cps_response_count = 0u;
+
+SpmResponseEntry g_spm_response_queue[kSpmResponseQueueDepth] = {};
+uint8_t g_spm_response_head = 0u;
+uint8_t g_spm_response_tail = 0u;
+uint8_t g_spm_response_count = 0u;
 
 uint32_t g_last_sample_ms = 0u;
+uint32_t g_last_sample_us = 0u;
 uint32_t g_last_notify_ms = 0u;
 uint32_t g_last_status_log_ms = 0u;
+uint32_t g_last_battery_sample_ms = 0u;
+bool g_battery_sampled = false;
 uint16_t g_telemetry_sequence = 0u;
 uint16_t g_protocol_sequence = 0u;
 uint16_t g_pending_zero_response_sequence = 0u;
 bool g_pending_zero_response = false;
 uint8_t g_diagnostic_channel_index = 0u;
+
+#if SPM_ADC_BACKEND == SPM_ADC_BACKEND_ADS1220
+spm_ads1220_t g_ads1220 = {};
+bool g_ads1220_ready = false;
+uint32_t g_last_adc_recovery_ms = 0u;
+#endif
 
 BLEService g_cps_service(UUID16_SVC_CYCLING_POWER);
 BLECharacteristic g_cps_measurement(UUID16_CHR_CYCLING_POWER_MEASUREMENT);
@@ -148,6 +184,7 @@ BLECharacteristic g_spm_diagnostics{BLEUuid(kSpmDiagnosticsUuid)};
 BLECharacteristic g_spm_control{BLEUuid(kSpmControlUuid)};
 
 void resolve_pending_candidate_zero_response(spm_protocol_result_t result, uint8_t reason);
+void publish_spm_capabilities();
 
 int32_t median_of_three(int32_t a, int32_t b, int32_t c)
 {
@@ -162,8 +199,23 @@ int32_t median_of_three(int32_t a, int32_t b, int32_t c)
 
 int32_t round_float_to_i32(float value)
 {
+    if (!isfinite(value)) {
+        return 0;
+    }
+    if (value >= static_cast<float>(INT32_MAX)) {
+        return INT32_MAX;
+    }
+    if (value <= static_cast<float>(INT32_MIN)) {
+        return INT32_MIN;
+    }
     return value >= 0.0f ? static_cast<int32_t>(value + 0.5f)
                          : static_cast<int32_t>(value - 0.5f);
+}
+
+/* Flash sequence 允许 32 位回绕；有符号差值可在半个回绕周期内正确判断新旧。 */
+bool sequence_is_newer_or_equal(uint32_t candidate, uint32_t current)
+{
+    return static_cast<int32_t>(candidate - current) >= 0;
 }
 
 int16_t clamp_i16(int32_t value)
@@ -294,17 +346,18 @@ void append_calibration_audit(uint8_t result, uint8_t reason, uint16_t transacti
 
 uint8_t battery_percent_from_voltage(float voltage_v)
 {
-    if (voltage_v <= 0.0f) {
+    if (!isfinite(voltage_v) || voltage_v <= 0.0f) {
         return 0u;
     }
-    if (voltage_v <= 3.30f) {
+    if (voltage_v <= SPM_BATTERY_EMPTY_V) {
         return 1u;
     }
-    if (voltage_v >= 4.20f) {
+    if (voltage_v >= SPM_BATTERY_FULL_V) {
         return 100u;
     }
 
-    const float percent = ((voltage_v - 3.30f) * 100.0f) / (4.20f - 3.30f);
+    const float percent = ((voltage_v - SPM_BATTERY_EMPTY_V) * 100.0f) /
+                          (SPM_BATTERY_FULL_V - SPM_BATTERY_EMPTY_V);
     return static_cast<uint8_t>(clamp_u16(round_float_to_i32(percent)));
 }
 
@@ -315,37 +368,146 @@ bool is_board_adc_configured()
            SPM_PIN_ADC_MOSI >= 0 &&
            SPM_PIN_ADC_MISO >= 0 &&
            SPM_PIN_ADC_CS >= 0 &&
-           SPM_PIN_ADC_DRDY >= 0;
+           SPM_PIN_ADC_DRDY >= 0 &&
+           SPM_PIN_BRIDGE_EN >= 0;
+}
+
+void set_bridge_excitation(bool enabled)
+{
+    if (SPM_PIN_BRIDGE_EN < 0) {
+        return;
+    }
+
+    const int inactive_level = SPM_BRIDGE_EN_ACTIVE_LEVEL == LOW ? HIGH : LOW;
+    digitalWrite(SPM_PIN_BRIDGE_EN, enabled ? SPM_BRIDGE_EN_ACTIVE_LEVEL : inactive_level);
+}
+
+#if SPM_ADC_BACKEND == SPM_ADC_BACKEND_ADS1220
+bool ads1220_transfer(void *context, const uint8_t *tx, uint8_t *rx, size_t length)
+{
+    (void)context;
+    if (tx == nullptr || rx == nullptr || length == 0u) {
+        return false;
+    }
+
+    SPI.beginTransaction(SPISettings(1000000u, MSBFIRST, SPI_MODE1));
+    digitalWrite(SPM_PIN_ADC_CS, LOW);
+    for (size_t index = 0; index < length; ++index) {
+        rx[index] = SPI.transfer(tx[index]);
+    }
+    digitalWrite(SPM_PIN_ADC_CS, HIGH);
+    SPI.endTransaction();
+    return true;
+}
+
+bool ads1220_drdy_low(void *context)
+{
+    (void)context;
+    return digitalRead(SPM_PIN_ADC_DRDY) == LOW;
+}
+
+void ads1220_delay_us(void *context, uint32_t delay_us)
+{
+    (void)context;
+    delayMicroseconds(delay_us);
+}
+
+bool configure_ads1220()
+{
+    if (!is_board_adc_configured()) {
+        return false;
+    }
+
+    pinMode(SPM_PIN_ADC_CS, OUTPUT);
+    digitalWrite(SPM_PIN_ADC_CS, HIGH);
+    pinMode(SPM_PIN_ADC_DRDY, INPUT);
+    pinMode(SPM_PIN_BRIDGE_EN, OUTPUT);
+    set_bridge_excitation(false);
+    SPI.begin();
+
+    const spm_ads1220_transport_t transport = {
+        nullptr,
+        ads1220_transfer,
+        ads1220_drdy_low,
+        ads1220_delay_us,
+    };
+    const spm_ads1220_config_t config = {
+        static_cast<spm_ads1220_gain_t>(SPM_ADS1220_GAIN),
+        static_cast<spm_ads1220_data_rate_t>(SPM_ADS1220_DATA_RATE_CODE),
+        true,
+        SPM_ADC_DRDY_TIMEOUT_US,
+    };
+    g_ads1220_ready = spm_ads1220_init(&g_ads1220, &transport, &config) == SPM_ADS1220_OK;
+    return g_ads1220_ready;
+}
+#endif
+
+bool is_adc_driver_ready()
+{
+#if SPM_ADC_BACKEND == SPM_ADC_BACKEND_ADS1220
+    return g_ads1220_ready;
+#else
+    return false;
+#endif
+}
+
+void try_recover_adc(uint32_t now_ms)
+{
+#if SPM_ADC_BACKEND == SPM_ADC_BACKEND_ADS1220
+    if (!is_board_adc_configured() ||
+        g_runtime.consecutive_adc_failures < SPM_ADC_RECOVERY_FAILURE_THRESHOLD ||
+        (now_ms - g_last_adc_recovery_ms) < SPM_ADC_RECOVERY_INTERVAL_MS) {
+        return;
+    }
+
+    g_last_adc_recovery_ms = now_ms;
+    g_ads1220_ready = false;
+    set_bridge_excitation(false);
+    if (configure_ads1220()) {
+        g_runtime.consecutive_adc_failures = 0u;
+        g_runtime.history_count = 0u;
+        g_runtime.history_index = 0u;
+        spm_lowpass_filter_init(&g_runtime.torque_filter, SPM_TORQUE_FILTER_ALPHA);
+        Serial.println("[SPM] ADS1220 recovered after consecutive read failures.");
+    } else {
+        Serial.println("[SPM] ADS1220 recovery attempt failed.");
+    }
+    publish_spm_capabilities();
+#else
+    (void)now_ms;
+#endif
 }
 
 /*
  * ADC 是硬件相关层，不能把未知型号的 SPI 命令硬猜成可量产的读取逻辑。
- * 确认 ADS1220 / ADS1232 / NAU7802 及桥路拓扑后，在这里接入对应驱动，必须保证：
+ * 当前 Rev A 已为 ADS1220 双全桥实现寄存器驱动，但仍必须满足：
  * - DRDY 超时会返回 false；
  * - 24 位有符号数正确符号扩展；
  * - 配置寄存器读回校验失败时禁止功率输出。
  */
 bool read_strain_adc(uint8_t channel, int32_t *raw_counts)
 {
-    (void)channel;
-
     if (raw_counts == nullptr || !is_board_adc_configured()) {
         return false;
     }
 
 #if SPM_ADC_BACKEND == SPM_ADC_BACKEND_ADS1220
-    /* ADS1220 驱动待最终原理图确认后接入；当前故意拒绝读取，避免输出不可信功率。 */
-    return false;
+    return g_ads1220_ready &&
+           spm_ads1220_read_channel(&g_ads1220, channel, raw_counts) == SPM_ADS1220_OK;
 #else
+    (void)channel;
     return false;
 #endif
 }
 
 float read_temperature_c()
 {
-#if SPM_HAS_TEMPERATURE_SENSOR
-    /* 接入温度传感器后在此返回实测温度；温补基准见 calibration.temperature_ref_c。 */
-    return SPM_DEFAULT_TEMPERATURE_REF_C;
+#if SPM_HAS_TEMPERATURE_SENSOR && SPM_TEMPERATURE_SENSOR_DRIVER_READY
+    /* TMP117 真正驱动接入时替换这里；默认实现仍返回无效值，禁止伪造温度。 */
+    return NAN;
+#elif SPM_HAS_TEMPERATURE_SENSOR
+    /* 声明了器件但驱动未接入时，返回非有限值，让测量链明确失效。 */
+    return NAN;
 #else
     return SPM_DEFAULT_TEMPERATURE_REF_C;
 #endif
@@ -359,8 +521,26 @@ float read_battery_voltage_v()
 
     /* nRF52 Arduino 的 ADC 值与参考电压/增益有关，量产板应以实测两点标定替换此换算。 */
     const uint16_t raw = analogRead(SPM_PIN_BATTERY_ADC);
-    const float input_voltage_v = (3.6f * (float)raw) / 4095.0f;
+    const float input_voltage_v = (SPM_BATTERY_ADC_FULL_SCALE_V * (float)raw) /
+                                  SPM_BATTERY_ADC_MAX_COUNTS;
     return input_voltage_v * SPM_BATTERY_DIVIDER_RATIO;
+}
+
+void update_battery_voltage(uint32_t now_ms, bool force)
+{
+    if (SPM_PIN_BATTERY_ADC < 0) {
+        g_runtime.state.battery_v = 0.0f;
+        return;
+    }
+
+    if (!force && g_battery_sampled &&
+        (now_ms - g_last_battery_sample_ms) < SPM_BATTERY_SAMPLE_INTERVAL_MS) {
+        return;
+    }
+
+    g_runtime.state.battery_v = read_battery_voltage_v();
+    g_last_battery_sample_ms = now_ms;
+    g_battery_sampled = true;
 }
 
 bool record_is_valid(const CalibrationRecord &record)
@@ -398,7 +578,8 @@ bool load_calibration()
         return false;
     }
 
-    const CalibrationRecord &newest = (!b_valid || (a_valid && slot_a.sequence >= slot_b.sequence))
+    const CalibrationRecord &newest = (!b_valid || (a_valid && sequence_is_newer_or_equal(
+                                                           slot_a.sequence, slot_b.sequence)))
                                           ? slot_a
                                           : slot_b;
     g_runtime.calibration = newest.calibration;
@@ -428,6 +609,12 @@ bool save_calibration()
     memcpy(record.audits, g_runtime.audits, sizeof(record.audits));
     record.audit_crc = audit_crc32(record.audits, record.audit_count);
 
+    /* LittleFS 的 FILE_O_WRITE 从文件尾追加；覆盖旧槽前必须先删除，
+     * 否则轮换到同一槽时会形成两个记录拼接的坏文件。 */
+    if (InternalFS.exists(path) && !InternalFS.remove(path)) {
+        return false;
+    }
+
     File file(path, FILE_O_WRITE, InternalFS);
     if (!file) {
         return false;
@@ -442,37 +629,51 @@ bool save_calibration()
         return false;
     }
 
+    CalibrationRecord verified = {};
+    if (!read_calibration_record(path, &verified) || verified.sequence != record.sequence) {
+        return false;
+    }
+
     g_runtime.calibration_sequence = record.sequence;
     return true;
 }
 
 void queue_control_response(uint8_t request_opcode, uint8_t result)
 {
-    g_control_response_request_opcode = request_opcode;
-    g_control_response_result = result;
-    g_control_response_pending = true;
+    if (g_cps_response_count >= kCpsResponseQueueDepth) {
+        /* 控制响应不能覆盖尚未发送的旧响应；记录日志并保留 FIFO 顺序。 */
+        Serial.println("[SPM] CPS control response queue full; response dropped.");
+        return;
+    }
+
+    g_cps_response_queue[g_cps_response_tail] = {request_opcode, result};
+    g_cps_response_tail = (g_cps_response_tail + 1u) % kCpsResponseQueueDepth;
+    ++g_cps_response_count;
 }
 
 void send_pending_control_response()
 {
-    if (!g_control_response_pending || !g_cps_control_point.indicateEnabled()) {
+    if (g_cps_response_count == 0u || !g_cps_control_point.indicateEnabled()) {
         return;
     }
 
+    const CpsResponseEntry &entry = g_cps_response_queue[g_cps_response_head];
     const uint8_t response[] = {
         kCpsOpcodeResponseCode,
-        g_control_response_request_opcode,
-        g_control_response_result,
+        entry.request_opcode,
+        entry.result,
     };
 
     if (g_cps_control_point.indicate(response, sizeof(response))) {
-        g_control_response_pending = false;
+        g_cps_response_head = (g_cps_response_head + 1u) % kCpsResponseQueueDepth;
+        --g_cps_response_count;
     }
 }
 
 void start_zero_capture(bool for_candidate)
 {
     g_zero_capture_count = 0u;
+    g_zero_capture_started_ms = millis();
     g_zero_capture_for_candidate = for_candidate;
     g_zero_capture_active = true;
 }
@@ -484,6 +685,8 @@ uint8_t request_zero_capture(bool for_candidate)
                                                : g_runtime.calibration;
     if ((for_candidate && !g_runtime.calibration_session.active) ||
         !spm_calibration_is_sane(&calibration) || !g_runtime.adc_available ||
+        (!for_candidate && !calibration.valid) ||
+        (!for_candidate && g_runtime.calibration_session.active) ||
         g_zero_capture_active || g_runtime.cadence.cadence_rpm > 0.5f) {
         return kCpsResultOperationFailed;
     }
@@ -494,8 +697,9 @@ uint8_t request_zero_capture(bool for_candidate)
 
 void finish_zero_capture()
 {
+    const bool for_candidate = g_zero_capture_for_candidate;
     const spm_calibration_t previous_calibration = g_runtime.calibration;
-    spm_calibration_t candidate = g_zero_capture_for_candidate
+    spm_calibration_t candidate = for_candidate
                                       ? g_runtime.calibration_session.draft
                                       : g_runtime.calibration;
     const spm_calibration_status_t result = spm_calibration_update_zero_multi(
@@ -506,8 +710,10 @@ void finish_zero_capture()
         g_runtime.zero_quality);
 
     g_zero_capture_active = false;
+    g_zero_capture_for_candidate = false;
+    g_zero_capture_started_ms = 0u;
 
-    if (result == SPM_CALIBRATION_OK && g_zero_capture_for_candidate) {
+    if (result == SPM_CALIBRATION_OK && for_candidate) {
         g_runtime.calibration_session.draft = candidate;
         spm_calibration_session_mark_zero_quality(&g_runtime.calibration_session, true);
         resolve_pending_candidate_zero_response(SPM_PROTOCOL_RESULT_OK, 0u);
@@ -527,7 +733,7 @@ void finish_zero_capture()
 
     /* 只要质量判定或双槽写入失败，就恢复上一次可用参数，不能留下半完成标定。 */
     g_runtime.calibration = previous_calibration;
-    if (g_zero_capture_for_candidate) {
+    if (for_candidate) {
         spm_calibration_session_mark_zero_quality(&g_runtime.calibration_session, false);
         append_calibration_audit(SPM_PROTOCOL_RESULT_QUALITY_REJECTED,
                                  static_cast<uint8_t>(result),
@@ -535,11 +741,40 @@ void finish_zero_capture()
         resolve_pending_candidate_zero_response(
             SPM_PROTOCOL_RESULT_QUALITY_REJECTED,
             static_cast<uint8_t>(result));
+    } else {
+        queue_control_response(kCpsOpcodeStartOffsetCompensation, kCpsResultOperationFailed);
     }
 
     Serial.print("[SPM] Zero calibration rejected, status=");
     Serial.println(static_cast<int>(result));
-    queue_control_response(kCpsOpcodeStartOffsetCompensation, kCpsResultOperationFailed);
+}
+
+void check_zero_capture_timeout(uint32_t now_ms)
+{
+    if (!g_zero_capture_active ||
+        (now_ms - g_zero_capture_started_ms) <= SPM_ZERO_CAPTURE_TIMEOUT_MS) {
+        return;
+    }
+
+    const bool for_candidate = g_zero_capture_for_candidate;
+    g_zero_capture_active = false;
+    g_zero_capture_for_candidate = false;
+    g_zero_capture_count = 0u;
+    g_zero_capture_started_ms = 0u;
+
+    if (for_candidate) {
+        spm_calibration_session_mark_zero_quality(&g_runtime.calibration_session, false);
+        append_calibration_audit(
+            SPM_PROTOCOL_RESULT_PRECONDITION_FAILED,
+            0xFEu,
+            g_runtime.calibration_session.transaction_id);
+        resolve_pending_candidate_zero_response(
+            SPM_PROTOCOL_RESULT_PRECONDITION_FAILED,
+            0xFEu);
+    } else {
+        queue_control_response(kCpsOpcodeStartOffsetCompensation, kCpsResultOperationFailed);
+    }
+    Serial.println("[SPM] Zero calibration timed out before enough valid samples were collected.");
 }
 
 void append_zero_sample()
@@ -607,7 +842,10 @@ void cps_control_point_write_callback(
         return;
     }
 
-    queue_control_response(request_opcode, request_zero_capture(false));
+    const uint8_t result = request_zero_capture(false);
+    if (result != kCpsResultSuccess) {
+        queue_control_response(request_opcode, result);
+    }
 }
 
 void spm_command_write_callback(
@@ -624,18 +862,20 @@ void spm_command_write_callback(
     }
 
     if (data[0] == kSpmCommandStartZeroCalibration) {
-        queue_control_response(kCpsOpcodeStartOffsetCompensation, request_zero_capture(false));
+        const uint8_t result = request_zero_capture(false);
+        if (result != kCpsResultSuccess) {
+            queue_control_response(kCpsOpcodeStartOffsetCompensation, result);
+        }
     }
 }
 
 uint16_t current_spm_telemetry_flags()
 {
-    const spm_calibration_t &calibration = measurement_calibration();
     uint16_t flags = 0u;
     if (g_runtime.adc_available) {
         flags |= kSpmTelemetryFlagAdcOnline;
     }
-    if (calibration.valid) {
+    if (g_runtime.calibration.valid) {
         flags |= kSpmTelemetryFlagCalibrated;
     }
     if (g_runtime.state.is_moving) {
@@ -659,9 +899,12 @@ uint16_t current_spm_telemetry_flags()
     if (g_runtime.calibration_session.active) {
         flags |= kSpmTelemetryFlagCandidateActive;
     }
-#if SPM_HAS_TEMPERATURE_SENSOR
+#if SPM_HAS_TEMPERATURE_SENSOR && SPM_TEMPERATURE_SENSOR_DRIVER_READY
     flags |= kSpmTelemetryFlagTemperatureOnline;
 #endif
+    if (!g_runtime.measurement_valid) {
+        flags |= kSpmTelemetryFlagMeasurementInvalid;
+    }
     return flags;
 }
 
@@ -700,8 +943,67 @@ void send_spm_control_response(
         frame,
         sizeof(frame));
 
-    if (length > 0u && g_spm_control.indicateEnabled()) {
-        (void)g_spm_control.indicate(frame, static_cast<uint16_t>(length));
+    if (length == 0u) {
+        return;
+    }
+
+    if (g_spm_response_count >= kSpmResponseQueueDepth) {
+        Serial.println("[SPM] private control response queue full; response dropped.");
+        return;
+    }
+
+    SpmResponseEntry &entry = g_spm_response_queue[g_spm_response_tail];
+    memcpy(entry.frame, frame, length);
+    entry.length = static_cast<uint16_t>(length);
+    g_spm_response_tail = (g_spm_response_tail + 1u) % kSpmResponseQueueDepth;
+    ++g_spm_response_count;
+}
+
+void send_pending_spm_control_response()
+{
+    if (g_spm_response_count == 0u || !g_spm_control.indicateEnabled()) {
+        return;
+    }
+
+    const SpmResponseEntry &entry = g_spm_response_queue[g_spm_response_head];
+    if (g_spm_control.indicate(entry.frame, entry.length)) {
+        g_spm_response_head = (g_spm_response_head + 1u) % kSpmResponseQueueDepth;
+        --g_spm_response_count;
+    }
+}
+
+void clear_control_response_queues()
+{
+    g_cps_response_head = 0u;
+    g_cps_response_tail = 0u;
+    g_cps_response_count = 0u;
+    g_spm_response_head = 0u;
+    g_spm_response_tail = 0u;
+    g_spm_response_count = 0u;
+}
+
+void peripheral_connect_callback(uint16_t connection_handle)
+{
+    (void)connection_handle;
+    clear_control_response_queues();
+    publish_spm_capabilities();
+}
+
+void peripheral_disconnect_callback(uint16_t connection_handle, uint8_t reason)
+{
+    (void)connection_handle;
+    (void)reason;
+
+    /* 断线后禁止继续完成上一客户端发起的标定，避免零点或 ACK 串到下一条连接。 */
+    g_zero_capture_active = false;
+    g_zero_capture_for_candidate = false;
+    g_zero_capture_count = 0u;
+    g_zero_capture_started_ms = 0u;
+    g_pending_zero_response = false;
+    g_pending_zero_response_sequence = 0u;
+    clear_control_response_queues();
+    if (g_runtime.calibration_session.active) {
+        spm_calibration_session_rollback(&g_runtime.calibration_session);
     }
 }
 
@@ -716,6 +1018,7 @@ void resolve_pending_candidate_zero_response(spm_protocol_result_t result, uint8
         result,
         reason);
     g_pending_zero_response = false;
+    g_pending_zero_response_sequence = 0u;
 }
 
 void spm_control_write_callback(
@@ -737,6 +1040,13 @@ void spm_control_write_callback(
     const uint8_t opcode = request.payload[0];
     spm_protocol_result_t result = SPM_PROTOCOL_RESULT_OK;
     uint8_t reason = 0u;
+
+    /* 零点采集是一笔不可分割的事务；采样结束前只允许读取审计，禁止改写、提交或回滚草稿。 */
+    if (g_zero_capture_active && opcode != SPM_PROTOCOL_CONTROL_GET_AUDIT) {
+        send_spm_control_response(
+            request.sequence, opcode, SPM_PROTOCOL_RESULT_BUSY, 0u);
+        return;
+    }
 
     switch (opcode) {
     case SPM_PROTOCOL_CONTROL_BEGIN_CANDIDATE:
@@ -827,15 +1137,23 @@ void spm_control_write_callback(
             append_calibration_audit(result, reason, request.sequence);
             break;
         }
-        append_calibration_audit(SPM_PROTOCOL_RESULT_OK, 0u, request.sequence);
         const spm_calibration_t previous = g_runtime.calibration;
-        if (!spm_calibration_session_commit(&g_runtime.calibration_session, &committed)) {
+        const uint8_t previous_audit_count = g_runtime.audit_count;
+        CalibrationAuditEntry previous_audits[kCalibrationAuditDepth] = {};
+        memcpy(previous_audits, g_runtime.audits, sizeof(previous_audits));
+
+        if (!spm_calibration_session_prepare_commit(&g_runtime.calibration_session, &committed)) {
             result = SPM_PROTOCOL_RESULT_PRECONDITION_FAILED;
         } else {
             g_runtime.calibration = committed;
+            append_calibration_audit(SPM_PROTOCOL_RESULT_OK, 0u, request.sequence);
             if (!save_calibration()) {
                 g_runtime.calibration = previous;
+                g_runtime.audit_count = previous_audit_count;
+                memcpy(g_runtime.audits, previous_audits, sizeof(previous_audits));
                 result = SPM_PROTOCOL_RESULT_STORAGE_FAILED;
+            } else {
+                spm_calibration_session_rollback(&g_runtime.calibration_session);
             }
         }
         break;
@@ -908,10 +1226,10 @@ void publish_spm_capabilities()
     uint32_t features = SPM_PROTOCOL_FEATURE_DIAGNOSTICS |
                         SPM_PROTOCOL_FEATURE_CANDIDATE_SESSION |
                         SPM_PROTOCOL_FEATURE_REFERENCE_GATE;
-    if (is_board_adc_configured()) {
+    if (is_adc_driver_ready()) {
         features |= SPM_PROTOCOL_FEATURE_ADC_ONLINE;
     }
-#if SPM_HAS_TEMPERATURE_SENSOR
+#if SPM_HAS_TEMPERATURE_SENSOR && SPM_TEMPERATURE_SENSOR_DRIVER_READY
     features |= SPM_PROTOCOL_FEATURE_TEMPERATURE;
 #endif
 
@@ -983,7 +1301,8 @@ void publish_spm_v2_diagnostics()
     const uint8_t channel = g_diagnostic_channel_index++ % calibration.channel_count;
     uint8_t channel_payload[28] = {};
     channel_payload[0] = channel;
-    channel_payload[1] = channel < g_runtime.torque_result.used_channels ? 1u : 0u;
+    channel_payload[1] =
+        (g_runtime.torque_result.used_channel_mask & (uint8_t)(1u << channel)) != 0u ? 1u : 0u;
     put_i32_le(&channel_payload[2], g_runtime.unfiltered_raw_counts[channel]);
     put_i32_le(&channel_payload[6], g_runtime.raw_counts[channel]);
     put_i32_le(&channel_payload[10], calibration.zero_offset[channel]);
@@ -1013,6 +1332,10 @@ void setup_ble_cycling_power()
     Bluefruit.begin(1u, 0u);
     Bluefruit.setName(SPM_BLE_DEVICE_NAME);
     Bluefruit.setTxPower(4);
+    Bluefruit.Periph.setConnectCallback(peripheral_connect_callback);
+    Bluefruit.Periph.setDisconnectCallback(peripheral_disconnect_callback);
+    Bluefruit.Periph.setConnIntervalMS(15u, 30u);
+    Bluefruit.Periph.setConnSupervisionTimeoutMS(4000u);
 
     g_cps_service.begin();
 
@@ -1096,7 +1419,24 @@ void setup_ble_cycling_power()
 bool sample_and_update_power(uint32_t now_ms)
 {
     bool frame_valid = true;
-    const spm_calibration_t &calibration = measurement_calibration();
+    const spm_calibration_t &source_calibration = measurement_calibration();
+    spm_calibration_t candidate_preview = source_calibration;
+
+    /* 首次出厂会话的 baseline 可以尚未生效。只在本帧计算副本上放开 valid，
+     * 让私有 V2 遥测能够做 SRM 预览；草稿本身、Flash 和标准 CPS 均保持未生效。 */
+    if (g_runtime.calibration_session.active) {
+        candidate_preview.valid = true;
+    }
+    const spm_calibration_t &calibration = g_runtime.calibration_session.active
+                                               ? candidate_preview
+                                               : source_calibration;
+
+    if (is_adc_driver_ready()) {
+        /* Rev A 以 MOS 脉冲激励 1 kΩ 全桥，降低纽扣电池平均消耗；
+         * 该延时必须随首板 RC、桥路和 ADS1220 实测稳定时间重新标定。 */
+        set_bridge_excitation(true);
+        delayMicroseconds(SPM_BRIDGE_SETTLE_US);
+    }
 
     for (uint8_t channel = 0; channel < calibration.channel_count; ++channel) {
         int32_t raw = 0;
@@ -1107,18 +1447,32 @@ bool sample_and_update_power(uint32_t now_ms)
         g_runtime.unfiltered_raw_counts[channel] = raw;
         g_runtime.history[channel][g_runtime.history_index] = raw;
     }
+    set_bridge_excitation(false);
 
     if (!frame_valid) {
         g_runtime.adc_available = false;
+        g_runtime.measurement_valid = false;
+        if (g_runtime.consecutive_adc_failures < UINT16_MAX) {
+            ++g_runtime.consecutive_adc_failures;
+        }
+        ++g_runtime.total_adc_failures;
+        g_runtime.torque_result = {};
+        g_runtime.state.raw_adc = 0;
+        g_runtime.state.filtered_adc = 0.0f;
+        g_runtime.state.torque_nm = 0.0f;
         g_runtime.state.temperature_c = read_temperature_c();
-        g_runtime.state.battery_v = read_battery_voltage_v();
+        update_battery_voltage(now_ms, false);
         g_runtime.state.is_calibrated = calibration.valid;
-        g_runtime.state.is_moving = g_runtime.cadence.cadence_rpm > 0.0f;
+        spm_cadence_update_timeout(&g_runtime.cadence, now_ms, SPM_STATIC_POWER_ZERO_TIMEOUT_MS);
+        g_runtime.state.cadence_rpm = g_runtime.cadence.cadence_rpm;
+        g_runtime.state.is_moving = g_runtime.state.cadence_rpm > 0.0f;
         g_runtime.state.power_w = 0.0f;
+        try_recover_adc(now_ms);
         return false;
     }
 
     g_runtime.adc_available = true;
+    g_runtime.consecutive_adc_failures = 0u;
     if (g_runtime.history_count < kMedianHistoryLength) {
         ++g_runtime.history_count;
     }
@@ -1137,16 +1491,20 @@ bool sample_and_update_power(uint32_t now_ms)
 
     g_runtime.state.raw_adc = g_runtime.raw_counts[0];
     g_runtime.state.temperature_c = read_temperature_c();
-    g_runtime.state.battery_v = read_battery_voltage_v();
+    update_battery_voltage(now_ms, false);
     g_runtime.state.is_calibrated = calibration.valid;
     spm_cadence_update_timeout(&g_runtime.cadence, now_ms, SPM_STATIC_POWER_ZERO_TIMEOUT_MS);
 
-    if (spm_torque_from_channels(
-            g_runtime.raw_counts,
-            calibration.channel_count,
-            &calibration,
-            g_runtime.state.temperature_c,
-            &g_runtime.torque_result)) {
+    const bool torque_available = spm_torque_from_channels(
+        g_runtime.raw_counts,
+        calibration.channel_count,
+        &calibration,
+        g_runtime.state.temperature_c,
+        &g_runtime.torque_result);
+    g_runtime.measurement_valid = torque_available &&
+                                  (g_runtime.torque_result.flags & SPM_TORQUE_FLAG_OVERRANGE) == 0u;
+
+    if (g_runtime.measurement_valid) {
         g_runtime.state.filtered_adc = g_runtime.torque_result.fused_counts;
         g_runtime.state.torque_nm = spm_lowpass_filter_apply(
             &g_runtime.torque_filter, g_runtime.torque_result.torque_nm);
@@ -1159,10 +1517,15 @@ bool sample_and_update_power(uint32_t now_ms)
     g_runtime.state.angular_velocity_rad_s = spm_angular_velocity_from_cadence(
         g_runtime.state.cadence_rpm);
     g_runtime.state.is_moving = g_runtime.state.cadence_rpm > 0.0f;
-    g_runtime.state.torque_nm = spm_torque_clamp_static(
-        g_runtime.state.torque_nm, g_runtime.state.is_moving ? 1 : 0);
-    g_runtime.state.power_w = spm_power_from_torque_and_cadence(
-        g_runtime.state.torque_nm, g_runtime.state.cadence_rpm);
+    if (g_runtime.measurement_valid) {
+        g_runtime.state.torque_nm = spm_torque_clamp_static(
+            g_runtime.state.torque_nm, g_runtime.state.is_moving ? 1 : 0);
+        g_runtime.state.power_w = spm_power_from_torque_and_cadence(
+            g_runtime.state.torque_nm, g_runtime.state.cadence_rpm);
+    } else {
+        g_runtime.state.torque_nm = 0.0f;
+        g_runtime.state.power_w = 0.0f;
+    }
     g_runtime.state.cumulative_crank_revolutions = g_runtime.cadence.cumulative_revolutions;
     g_runtime.state.last_crank_event_time_1_1024s = g_runtime.cadence.last_event_time_1_1024s;
 
@@ -1172,19 +1535,17 @@ bool sample_and_update_power(uint32_t now_ms)
 
 void notify_cycling_power()
 {
-    if (!g_runtime.adc_available || !measurement_calibration().valid ||
+    if (!g_runtime.adc_available || !g_runtime.measurement_valid ||
+        !g_runtime.calibration.valid || g_runtime.calibration_session.active ||
         !g_cps_measurement.notifyEnabled()) {
         return;
     }
 
     spm_ble_cps_measurement_payload_t payload = {};
-    float power_w = g_runtime.state.power_w;
-    if (power_w > 32767.0f) {
-        power_w = 32767.0f;
-    }
+    const int16_t power_w = clamp_i16(round_float_to_i32(g_runtime.state.power_w));
 
     if (spm_ble_cps_build_measurement_payload(
-            static_cast<int16_t>(power_w),
+            power_w,
             g_runtime.state.cumulative_crank_revolutions,
             g_runtime.state.last_crank_event_time_1_1024s,
             &payload)) {
@@ -1244,7 +1605,14 @@ void setup()
 
     if (SPM_PIN_BATTERY_ADC >= 0) {
         analogReadResolution(12);
+        update_battery_voltage(millis(), true);
     }
+
+#if SPM_ADC_BACKEND == SPM_ADC_BACKEND_ADS1220
+    if (is_board_adc_configured() && !configure_ads1220()) {
+        Serial.println("[SPM] ADS1220 init/configuration readback failed; power output is locked.");
+    }
+#endif
 
     setup_ble_cycling_power();
     digitalWrite(SPM_PIN_STATUS_LED, HIGH);
@@ -1257,10 +1625,14 @@ void setup()
 void loop()
 {
     const uint32_t now_ms = millis();
+    const uint32_t now_us = micros();
     process_pending_cadence_event();
+    check_zero_capture_timeout(now_ms);
 
-    if ((now_ms - g_last_sample_ms) >= kSampleIntervalMs) {
-        /* 使用当前时刻重新计时，不补跑过期采样，避免一次阻塞后造成 BLE 与采样堆积。 */
+    if ((now_us - g_last_sample_us) >= kSampleIntervalUs) {
+        /* 保留 12.5 ms 相位并一次跳过全部过期时隙，避免 loop 抖动逐步拖低实际采样率。 */
+        const uint32_t elapsed_us = now_us - g_last_sample_us;
+        g_last_sample_us += (elapsed_us / kSampleIntervalUs) * kSampleIntervalUs;
         g_last_sample_ms = now_ms;
         sample_and_update_power(now_ms);
     }
@@ -1273,5 +1645,6 @@ void loop()
     }
 
     send_pending_control_response();
+    send_pending_spm_control_response();
     emit_periodic_status(now_ms);
 }

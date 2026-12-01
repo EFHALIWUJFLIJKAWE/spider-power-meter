@@ -28,6 +28,7 @@ bool spm_factory_fit_linear(
         fit->rms_error_nm = 0.0f;
         fit->max_abs_error_nm = 0.0f;
         fit->max_abs_error_percent_of_span = 0.0f;
+        fit->torque_span_nm = 0.0f;
         fit->valid = false;
     }
 
@@ -41,6 +42,10 @@ bool spm_factory_fit_linear(
     for (size_t i = 0; i < point_count; ++i) {
         const double x = (double)raw_counts[i];
         const double y = (double)known_torque_nm[i];
+
+        if (!isfinite(raw_counts[i]) || !isfinite(known_torque_nm[i])) {
+            return false;
+        }
 
         sum_x += x;
         sum_y += y;
@@ -66,11 +71,15 @@ bool spm_factory_fit_linear(
     fit->intercept_nm =
         (float)((sum_y - (double)fit->slope_nm_per_count * sum_x) / (double)point_count);
 
-    if (fit->slope_nm_per_count == 0.0f) {
+    if (!isfinite(fit->slope_nm_per_count) || !isfinite(fit->intercept_nm) ||
+        fit->slope_nm_per_count == 0.0f) {
         return false;
     }
 
     fit->equivalent_zero_counts = -fit->intercept_nm / fit->slope_nm_per_count;
+    if (!isfinite(fit->equivalent_zero_counts)) {
+        return false;
+    }
 
     for (size_t i = 0; i < point_count; ++i) {
         const float predicted =
@@ -87,6 +96,7 @@ bool spm_factory_fit_linear(
     fit->rms_error_nm = (float)sqrt(sum_error_sq / (double)point_count);
 
     const float torque_span = max_torque - min_torque;
+    fit->torque_span_nm = torque_span;
     if (torque_span > 0.0f) {
         fit->max_abs_error_percent_of_span = fit->max_abs_error_nm * 100.0f / torque_span;
     }
@@ -95,20 +105,74 @@ bool spm_factory_fit_linear(
     return true;
 }
 
+spm_factory_fit_requirements_t spm_factory_fit_requirements_default(void)
+{
+    const spm_factory_fit_requirements_t requirements = {
+        5u,
+        30.0f,
+        0.25f,
+        0.50f};
+    return requirements;
+}
+
+bool spm_factory_fit_meets_requirements(
+    const spm_linear_fit_t *fit,
+    size_t point_count,
+    const spm_factory_fit_requirements_t *requirements)
+{
+    if (fit == 0 || requirements == 0 || !fit->valid ||
+        point_count < requirements->min_point_count ||
+        !isfinite(fit->torque_span_nm) || !isfinite(fit->rms_error_nm) ||
+        !isfinite(fit->max_abs_error_percent_of_span) ||
+        fit->torque_span_nm < requirements->min_torque_span_nm ||
+        fit->torque_span_nm <= 0.0f ||
+        fit->rms_error_nm * 100.0f / fit->torque_span_nm >
+            requirements->max_rms_error_percent_of_span ||
+        fit->max_abs_error_percent_of_span > requirements->max_abs_error_percent_of_span) {
+        return false;
+    }
+
+    return true;
+}
+
 bool spm_factory_apply_linear_fit_to_channel(
     spm_calibration_t *calibration,
     uint8_t channel,
     const spm_linear_fit_t *fit)
 {
+    spm_calibration_t draft;
+
     if (calibration == 0 || fit == 0 || !fit->valid ||
         channel >= calibration->channel_count ||
-        channel >= SPM_STRAIN_ADC_MAX_CHANNELS) {
+        channel >= SPM_STRAIN_ADC_MAX_CHANNELS ||
+        !isfinite(fit->equivalent_zero_counts) ||
+        fit->equivalent_zero_counts < (float)SPM_ADC_RAW_MIN_COUNTS ||
+        fit->equivalent_zero_counts > (float)SPM_ADC_RAW_MAX_COUNTS ||
+        !isfinite(fit->slope_nm_per_count) ||
+        fabsf(fit->slope_nm_per_count) < 0.000000001f ||
+        fabsf(fit->slope_nm_per_count) > 1.0f) {
         return false;
     }
 
-    calibration->zero_offset[channel] = (int32_t)fit->equivalent_zero_counts;
-    calibration->torque_scale_nm_per_count[channel] = fit->slope_nm_per_count;
-    calibration->calibration_counter++;
-    calibration->valid = true;
+    draft = *calibration;
+    draft.zero_offset[channel] = (int32_t)lroundf(fit->equivalent_zero_counts);
+    draft.torque_scale_nm_per_count[channel] = fit->slope_nm_per_count;
+    draft.calibration_counter++;
+    if (!spm_calibration_is_sane(&draft)) {
+        return false;
+    }
+
+    *calibration = draft;
     return true;
+}
+
+bool spm_factory_apply_accepted_linear_fit_to_channel(
+    spm_calibration_t *calibration,
+    uint8_t channel,
+    const spm_linear_fit_t *fit,
+    size_t point_count,
+    const spm_factory_fit_requirements_t *requirements)
+{
+    return spm_factory_fit_meets_requirements(fit, point_count, requirements) &&
+           spm_factory_apply_linear_fit_to_channel(calibration, channel, fit);
 }

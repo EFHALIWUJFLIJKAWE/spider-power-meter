@@ -5,6 +5,8 @@ const MIN_CADENCE_RPM = 60;
 const MAX_CADENCE_RPM = 120;
 const MAX_POWER_CV = 0.03;
 const MAX_MAE_PERCENT = 1;
+const MAX_ABS_BIAS_PERCENT = 0.5;
+const MAX_RMSE_PERCENT = 1.25;
 const MIN_STABLE_SEGMENTS = 3;
 
 function finite(value) {
@@ -27,7 +29,7 @@ function normaliseSeries(samples) {
       power: Number(sample.power ?? sample.powerW),
       cadence: Number(sample.cadence ?? sample.cadenceRpm)
     }))
-    .filter((sample) => finite(sample.time) && finite(sample.power))
+    .filter((sample) => finite(sample.time) && finite(sample.power) && sample.power >= -32768 && sample.power <= 32767)
     .sort((left, right) => left.time - right.time);
 }
 
@@ -126,7 +128,19 @@ function compareSeries(spiderSamples, referenceSamples, manualOffsetMs = null) {
       : 0;
   }
 
-  const passed = stableSegments.length >= MIN_STABLE_SEGMENTS && maePercent <= MAX_MAE_PERCENT;
+  const passed = stableSegments.length >= MIN_STABLE_SEGMENTS &&
+    maePercent <= MAX_MAE_PERCENT &&
+    Math.abs(biasPercent) <= MAX_ABS_BIAS_PERCENT &&
+    rmsePercent <= MAX_RMSE_PERCENT;
+  const reason = stableSegments.length < MIN_STABLE_SEGMENTS
+    ? "有效稳定区间不足"
+    : maePercent > MAX_MAE_PERCENT
+      ? "平均绝对误差超过 1%"
+      : Math.abs(biasPercent) > MAX_ABS_BIAS_PERCENT
+        ? "平均偏差超过 0.5%"
+        : rmsePercent > MAX_RMSE_PERCENT
+          ? "均方根误差超过 1.25%"
+          : "通过";
   return {
     offsetMs,
     matchedSamples: matched.length,
@@ -137,9 +151,7 @@ function compareSeries(spiderSamples, referenceSamples, manualOffsetMs = null) {
     rmsePercent,
     driftPercentPerHour,
     passed,
-    reason: stableSegments.length < MIN_STABLE_SEGMENTS
-      ? "有效稳定区间不足"
-      : passed ? "通过" : "平均绝对误差超过 1%"
+    reason
   };
 }
 
@@ -170,6 +182,8 @@ module.exports = {
   MAX_CADENCE_RPM,
   MAX_POWER_CV,
   MAX_MAE_PERCENT,
+  MAX_ABS_BIAS_PERCENT,
+  MAX_RMSE_PERCENT,
   MIN_STABLE_SEGMENTS,
   estimateOffsetMs,
   compareSeries,

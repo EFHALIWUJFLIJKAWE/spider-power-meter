@@ -8,6 +8,8 @@
 
 #define SPM_REFERENCE_MIN_STABLE_SEGMENTS 3u
 #define SPM_REFERENCE_MAX_MAE_PERCENT 1.0f
+#define SPM_REFERENCE_MAX_ABS_BIAS_PERCENT 0.5f
+#define SPM_REFERENCE_MAX_RMSE_PERCENT 1.25f
 
 typedef struct {
     uint16_t stable_segments;
@@ -58,6 +60,10 @@ bool spm_calibration_session_submit_reference(
     spm_calibration_session_t *session,
     const spm_reference_validation_t *reference);
 bool spm_calibration_session_can_commit(const spm_calibration_session_t *session);
+/* 生成待持久化配置但不关闭会话；Flash 写入并读回成功后再 rollback/finalize。 */
+bool spm_calibration_session_prepare_commit(
+    const spm_calibration_session_t *session,
+    spm_calibration_t *prepared_calibration);
 bool spm_calibration_session_commit(
     spm_calibration_session_t *session,
     spm_calibration_t *committed_calibration);

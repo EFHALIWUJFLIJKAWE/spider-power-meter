@@ -6,6 +6,7 @@ function createInitialTelemetry() {
   return {
     tick: 0,
     power: 0,
+    powerDisplay: "--",
     powerAvg3s: 0,
     cadence: 0,
     cadenceEventMs: "--",
@@ -19,6 +20,7 @@ function createInitialTelemetry() {
     zeroSigma: "--",
     zeroSpan: "--",
     channelBalance: "--",
+    measurementState: "等待有效测量",
     adcSaturation: "未触发",
     tempDrift: "0.0 °C",
     history: Array.from({ length: HISTORY_SIZE }, () => 0)
@@ -41,11 +43,13 @@ function nextTelemetry(previous, connected, precisionMode) {
   if (!connected) {
     // 未连接时强制功率、踏频、扭矩归零，和固件侧“静止不出假功率”的策略保持一致。
     next.power = 0;
+    next.powerDisplay = "0";
     next.powerAvg3s = 0;
     next.cadence = 0;
     next.cadenceEventMs = "--";
     next.torque = 0;
     next.history = previous.history.slice(1).concat(0);
+    next.measurementState = "演示未连接";
     return next;
   }
 
@@ -56,6 +60,7 @@ function nextTelemetry(previous, connected, precisionMode) {
   const history = previous.history.slice(1).concat(power);
 
   next.power = power;
+  next.powerDisplay = power;
   next.powerAvg3s = average(history.slice(-18));
   next.cadence = cadence;
   next.cadenceEventMs = Math.round(60000 / cadence);
@@ -71,6 +76,7 @@ function nextTelemetry(previous, connected, precisionMode) {
   next.channelBalance = `${Math.round(95 + Math.sin(t / 16) * 2)}%`;
   next.tempDrift = `${Math.abs(next.temperature - 25.0).toFixed(1)} °C`;
   next.history = history;
+  next.measurementState = "演示数据（非真实测量）";
 
   return next;
 }
