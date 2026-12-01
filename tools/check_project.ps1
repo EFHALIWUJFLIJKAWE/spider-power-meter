@@ -21,6 +21,7 @@ $required = @(
     "firmware/platformio/src/main.cpp",
     "firmware/platformio/src/spm_board_profile.h",
     "firmware/tests/test_power_meter_core.c",
+    "tools/platformio_upload_checked.ps1",
     "frontend/index.html",
     "frontend/styles.css",
     "frontend/app.js",

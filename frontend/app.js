@@ -1,10 +1,44 @@
+const CPS_SERVICE = 0x1818;
+const CPS_MEASUREMENT = 0x2a63;
+const CPS_CONTROL_POINT = 0x2a66;
+const BATTERY_SERVICE = 0x180f;
+const BATTERY_LEVEL = 0x2a19;
+
+const SPM_SERVICE = "8f4d0001-0f2a-4a90-8d4a-8c7a6b4d1000";
+const SPM_TELEMETRY = "8f4d0002-0f2a-4a90-8d4a-8c7a6b4d1000";
+const SPM_COMMAND = "8f4d0003-0f2a-4a90-8d4a-8c7a6b4d1000";
+
+const SPM_COMMAND_ZERO = 0x01;
+const CPS_OPCODE_START_OFFSET_COMPENSATION = 0x0c;
+
+const FLAG_ADC_ONLINE = 1 << 0;
+const FLAG_CALIBRATED = 1 << 1;
+const FLAG_MOVING = 1 << 2;
+const FLAG_ZERO_CAPTURE = 1 << 3;
+const FLAG_STORAGE_ONLINE = 1 << 4;
+const FLAG_CHANNEL_SATURATED = 1 << 5;
+const FLAG_NO_VALID_CHANNEL = 1 << 6;
+const FLAG_OVERRANGE = 1 << 7;
+
 const state = {
   connected: false,
+  source: "idle",
   precision: false,
   engineeringMode: false,
   t: 0,
   powerHistory: Array.from({ length: 72 }, () => 0),
   peakTorque: 0,
+  lastCrank: null,
+  lastSpmSeq: null,
+  packetsSeen: 0,
+  packetsDropped: 0,
+  ble: {
+    device: null,
+    server: null,
+    cpsControl: null,
+    spmCommand: null,
+    spmTelemetry: false,
+  },
 };
 
 const $ = (selector) => document.querySelector(selector);
@@ -15,6 +49,8 @@ const nodes = {
   batteryDetail: $("#batteryDetail"),
   connectButton: $("#connectButton"),
   disconnectButton: $("#disconnectButton"),
+  demoButton: $("#demoButton"),
+  deviceSearch: $("#deviceSearch"),
   powerValue: $("#powerValue"),
   powerAvg: $("#powerAvg"),
   cadenceValue: $("#cadenceValue"),
@@ -43,11 +79,16 @@ const nodes = {
   modeBadge: $("#modeBadge"),
   sendSlope: $("#sendSlope"),
   applyTrim: $("#applyTrim"),
+  noiseState: $("#noiseState"),
   chart: $("#powerChart"),
 };
 
 function setText(node, value) {
   if (node) node.textContent = value;
+}
+
+function setClass(node, className) {
+  if (node) node.className = className;
 }
 
 function markEvent(text) {
@@ -62,6 +103,48 @@ function movingAverage(values, count) {
   return Math.round(sum / Math.max(slice.length, 1));
 }
 
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function batteryText(sample) {
+  if (Number.isFinite(sample.batteryPercent) && sample.batteryPercent > 0) {
+    return `${sample.batteryPercent}%`;
+  }
+  if (Number.isFinite(sample.batteryVoltage) && sample.batteryVoltage > 0) {
+    return `${sample.batteryVoltage.toFixed(2)} V`;
+  }
+  return "--";
+}
+
+function decodeFlags(flagsValue = 0) {
+  return {
+    adcOnline: Boolean(flagsValue & FLAG_ADC_ONLINE),
+    calibrated: Boolean(flagsValue & FLAG_CALIBRATED),
+    moving: Boolean(flagsValue & FLAG_MOVING),
+    zeroCapture: Boolean(flagsValue & FLAG_ZERO_CAPTURE),
+    storageOnline: Boolean(flagsValue & FLAG_STORAGE_ONLINE),
+    channelSaturated: Boolean(flagsValue & FLAG_CHANNEL_SATURATED),
+    noValidChannel: Boolean(flagsValue & FLAG_NO_VALID_CHANNEL),
+    overrange: Boolean(flagsValue & FLAG_OVERRANGE),
+  };
+}
+
+function noteSpmPacket(seq) {
+  if (!Number.isFinite(seq)) return;
+
+  if (state.lastSpmSeq !== null) {
+    const expected = (state.lastSpmSeq + 1) & 0xffff;
+    const gap = (seq - expected + 0x10000) & 0xffff;
+    if (gap > 0 && gap < 1024) {
+      state.packetsDropped += gap;
+    }
+  }
+
+  state.lastSpmSeq = seq;
+  state.packetsSeen += 1;
+}
+
 function drawChart() {
   const canvas = nodes.chart;
   const ctx = canvas.getContext("2d");
@@ -70,8 +153,6 @@ function drawChart() {
   const max = Math.max(320, ...values);
 
   ctx.clearRect(0, 0, width, height);
-
-  // 网格只做弱提示，避免像示波器一样喧宾夺主。
   ctx.strokeStyle = "rgba(104, 115, 134, 0.16)";
   ctx.lineWidth = 1;
   for (let i = 1; i < 4; i += 1) {
@@ -103,65 +184,373 @@ function drawChart() {
   ctx.fill();
 }
 
-function simulateTelemetry() {
-  state.t += 1;
+function applyTelemetry(sample) {
+  const flags = sample.flags ?? decodeFlags(sample.flagsValue);
+  const power = Number.isFinite(sample.power) ? Math.round(sample.power) : 0;
+  const cadence = Number.isFinite(sample.cadence) ? sample.cadence : 0;
+  const torque = Number.isFinite(sample.torque)
+    ? sample.torque
+    : cadence > 0
+      ? power / ((cadence * Math.PI * 2) / 60)
+      : 0;
 
-  if (!state.connected) {
-    state.powerHistory.push(0);
-    state.powerHistory.shift();
-    setText(nodes.powerValue, "0");
-    setText(nodes.powerAvg, "0");
-    setText(nodes.cadenceValue, "0");
-    setText(nodes.eventGap, "--");
-    setText(nodes.torqueValue, "0.0");
-    setText(nodes.signalState, "-- dBm");
-    setText(nodes.packetLoss, "--");
-    drawChart();
-    return;
-  }
-
-  // 模拟踩踏数据：使用平滑周期信号叠加轻微波动，方便前端验证布局和刷新。
-  const cadence = Math.round(88 + Math.sin(state.t / 13) * 7);
-  const torque = Math.max(0, 18 + Math.sin(state.t / 5) * 4 + Math.sin(state.t / 17) * 2);
-  const power = Math.round((torque * cadence * Math.PI * 2) / 60);
-
-  state.peakTorque = Math.max(state.peakTorque * 0.996, torque);
-  state.powerHistory.push(power);
+  state.powerHistory.push(Math.max(0, power));
   state.powerHistory.shift();
+  state.peakTorque = Math.max(state.peakTorque * 0.996, Math.max(0, torque));
 
   setText(nodes.powerValue, power);
   setText(nodes.powerAvg, movingAverage(state.powerHistory, 30));
-  setText(nodes.cadenceValue, cadence);
-  setText(nodes.eventGap, Math.round(60000 / cadence));
+  setText(nodes.cadenceValue, Math.round(cadence));
+  setText(nodes.eventGap, cadence > 0 ? Math.round(60000 / cadence) : "--");
   setText(nodes.torqueValue, torque.toFixed(1));
   setText(nodes.torquePeak, state.peakTorque.toFixed(1));
-  setText(nodes.zeroQuality, state.precision ? "优 / σ 18 count" : "良 / σ 42 count");
-  setText(nodes.tempDrift, `${(0.2 + Math.abs(Math.sin(state.t / 40)) * 0.5).toFixed(1)} °C`);
-  setText(nodes.channelBalance, `${Math.round(95 + Math.sin(state.t / 21) * 2)}%`);
-  setText(nodes.signalState, `${Math.round(-47 + Math.sin(state.t / 12) * 3)} dBm`);
-  setText(nodes.packetLoss, `${Math.max(0, Math.sin(state.t / 18) * 0.08).toFixed(2)}%`);
-  setText(nodes.batteryDetail, `${Math.max(82, 86 - Math.floor(state.t / 360))}%`);
-  setText(nodes.diagBadge, "正常");
-  nodes.diagBadge.className = "quality-chip good";
-  setText(nodes.linkBadge, "稳定");
-  nodes.linkBadge.className = "quality-chip good";
+  setText(nodes.batteryState, batteryText(sample));
+  setText(nodes.batteryDetail, batteryText(sample));
+  setText(nodes.tempDrift, Number.isFinite(sample.temperature) ? `${sample.temperature.toFixed(1)} °C` : "--");
+  setText(nodes.channelBalance, sample.usedChannels && sample.channelCount ? `${sample.usedChannels}/${sample.channelCount}` : "--");
+  setText(nodes.noiseState, Number.isFinite(sample.rawAdc) ? `原始 ADC ${sample.rawAdc}` : "等待诊断数据");
+
+  if (flags.zeroCapture) {
+    setText(nodes.zeroQuality, "采集中");
+  } else if (flags.calibrated) {
+    setText(nodes.zeroQuality, "有效");
+  } else {
+    setText(nodes.zeroQuality, "--");
+  }
+
+  const adcText = flags.channelSaturated
+    ? "通道饱和"
+    : flags.noValidChannel
+      ? "无有效通道"
+      : flags.adcOnline
+        ? "正常"
+        : "离线";
+  setText(nodes.adcSaturation, adcText);
+
+  const healthy = flags.adcOnline && flags.calibrated && !flags.channelSaturated && !flags.noValidChannel && !flags.overrange;
+  setText(nodes.diagBadge, healthy ? "正常" : "待处理");
+  setClass(nodes.diagBadge, healthy ? "quality-chip good" : "quality-chip warn");
+  setText(nodes.linkBadge, state.source === "ble" ? "实时 BLE" : state.source === "demo" ? "模拟" : "未连接");
+  setClass(nodes.linkBadge, state.connected ? "quality-chip good" : "quality-chip warn");
+  setText(nodes.ackState, state.source === "ble" ? "通知接收中" : state.source === "demo" ? "模拟 ACK" : "等待连接");
+
+  if (state.source === "ble" && state.packetsSeen > 1) {
+    const total = state.packetsSeen + state.packetsDropped;
+    setText(nodes.packetLoss, `${((state.packetsDropped / total) * 100).toFixed(2)}%`);
+  }
 
   drawChart();
 }
 
-function setConnected(connected) {
+function applyIdle() {
+  applyTelemetry({
+    power: 0,
+    cadence: 0,
+    torque: 0,
+    flags: decodeFlags(0),
+  });
+  setText(nodes.signalState, "-- dBm");
+  setText(nodes.packetLoss, "--");
+}
+
+function simulateTelemetry() {
+  if (state.source !== "demo") return;
+
+  state.t += 1;
+  const cadence = Math.round(88 + Math.sin(state.t / 13) * 7);
+  const torque = Math.max(0, 18 + Math.sin(state.t / 5) * 4 + Math.sin(state.t / 17) * 2);
+  const power = Math.round((torque * cadence * Math.PI * 2) / 60);
+  const batteryPercent = Math.max(82, 86 - Math.floor(state.t / 360));
+
+  applyTelemetry({
+    power,
+    cadence,
+    torque,
+    temperature: 25.2 + Math.sin(state.t / 40) * 0.4,
+    batteryPercent,
+    rawAdc: Math.round(100000 + torque * 520),
+    channelCount: 2,
+    usedChannels: 2,
+    flags: decodeFlags(FLAG_ADC_ONLINE | FLAG_CALIBRATED | FLAG_MOVING | FLAG_STORAGE_ONLINE),
+  });
+
+  setText(nodes.signalState, `${Math.round(-47 + Math.sin(state.t / 12) * 3)} dBm`);
+  setText(nodes.packetLoss, `${Math.max(0, Math.sin(state.t / 18) * 0.08).toFixed(2)}%`);
+}
+
+function setConnected(connected, source = connected ? "ble" : "idle") {
   state.connected = connected;
-  setText(nodes.linkState, connected ? "已连接" : "未连接");
-  nodes.linkState.className = connected ? "pill quality-chip good" : "pill pill-warn";
-  setText(nodes.diagBadge, connected ? "正常" : "等待连接");
-  nodes.diagBadge.className = connected ? "quality-chip good" : "quality-chip warn";
-  setText(nodes.linkBadge, connected ? "稳定" : "未连接");
-  nodes.linkBadge.className = connected ? "quality-chip good" : "quality-chip warn";
-  setText(nodes.zeroQuality, connected ? "良 / σ 42 count" : "--");
-  setText(nodes.signalState, connected ? "-48 dBm" : "-- dBm");
-  setText(nodes.packetLoss, connected ? "0.00%" : "--");
-  setText(nodes.ackState, connected ? "命令 ACK 正常" : "等待连接");
-  markEvent(connected ? "设备已连接，开始接收模拟遥测" : "设备已断开，输出归零");
+  state.source = source;
+
+  setText(nodes.linkState, connected ? (source === "demo" ? "模拟中" : "已连接") : "未连接");
+  setClass(nodes.linkState, connected ? "pill quality-chip good" : "pill pill-warn");
+  setText(nodes.diagBadge, connected ? "等待数据" : "等待连接");
+  setClass(nodes.diagBadge, connected ? "quality-chip warn" : "quality-chip warn");
+  setText(nodes.linkBadge, connected ? (source === "demo" ? "模拟" : "BLE") : "未连接");
+  setClass(nodes.linkBadge, connected ? "quality-chip good" : "quality-chip warn");
+  setText(nodes.ackState, connected ? "链路建立" : "等待连接");
+
+  if (!connected) {
+    state.lastCrank = null;
+    state.lastSpmSeq = null;
+    state.packetsSeen = 0;
+    state.packetsDropped = 0;
+    applyIdle();
+  }
+}
+
+function parseCpsMeasurement(value) {
+  const flags = value.getUint16(0, true);
+  const power = value.getInt16(2, true);
+  let offset = 4;
+
+  if (flags & (1 << 0)) offset += 1;
+  if (flags & (1 << 2)) offset += 2;
+  if (flags & (1 << 4)) offset += 6;
+
+  let cadence = null;
+  if ((flags & (1 << 5)) && offset + 4 <= value.byteLength) {
+    const revolutions = value.getUint16(offset, true);
+    const eventTime = value.getUint16(offset + 2, true);
+
+    if (state.lastCrank) {
+      const deltaRev = (revolutions - state.lastCrank.revolutions + 0x10000) & 0xffff;
+      const deltaTime = (eventTime - state.lastCrank.eventTime + 0x10000) & 0xffff;
+      if (deltaRev > 0 && deltaTime > 0) {
+        cadence = (deltaRev * 60 * 1024) / deltaTime;
+      }
+    }
+
+    state.lastCrank = { revolutions, eventTime };
+  }
+
+  const previousCadence = Number(nodes.cadenceValue?.textContent) || 0;
+  const resolvedCadence = cadence ?? previousCadence;
+
+  return {
+    power,
+    cadence: resolvedCadence,
+    torque: resolvedCadence > 0 ? power / ((resolvedCadence * Math.PI * 2) / 60) : 0,
+    flags: decodeFlags(FLAG_ADC_ONLINE | FLAG_CALIBRATED | (resolvedCadence > 0 ? FLAG_MOVING : 0)),
+  };
+}
+
+function parseSpmTelemetry(value) {
+  const seq = value.getUint16(0, true);
+  const flagsValue = value.getUint16(2, true);
+  noteSpmPacket(seq);
+
+  return {
+    seq,
+    flagsValue,
+    flags: decodeFlags(flagsValue),
+    power: value.getInt16(4, true),
+    cadence: value.getUint16(6, true) / 10,
+    torque: value.getInt16(8, true) / 100,
+    temperature: value.getInt16(10, true) / 10,
+    batteryVoltage: value.getUint16(12, true) / 1000,
+    rawAdc: value.getInt32(14, true),
+    channelCount: value.getUint8(18),
+    usedChannels: value.getUint8(19),
+  };
+}
+
+function handleCpsMeasurement(event) {
+  if (state.source !== "ble") return;
+  if (state.ble.spmTelemetry) return;
+  applyTelemetry(parseCpsMeasurement(event.target.value));
+}
+
+function handleSpmTelemetry(event) {
+  if (state.source !== "ble") return;
+  applyTelemetry(parseSpmTelemetry(event.target.value));
+}
+
+function handleBatteryLevel(event) {
+  const percent = event.target.value.getUint8(0);
+  setText(nodes.batteryState, `${percent}%`);
+  setText(nodes.batteryDetail, `${percent}%`);
+}
+
+function handleControlPoint(event) {
+  const value = event.target.value;
+  if (value.byteLength >= 3 && value.getUint8(0) === 0x20) {
+    const request = value.getUint8(1);
+    const result = value.getUint8(2);
+    const ok = result === 0x01;
+    setText(nodes.ackState, ok ? "命令 ACK" : "命令拒绝");
+    markEvent(request === CPS_OPCODE_START_OFFSET_COMPENSATION
+      ? ok ? "零点校准已确认" : "零点校准被固件拒绝"
+      : ok ? "命令已确认" : "命令被固件拒绝");
+  }
+}
+
+async function setupCps(server) {
+  const service = await server.getPrimaryService(CPS_SERVICE);
+  const measurement = await service.getCharacteristic(CPS_MEASUREMENT);
+  measurement.addEventListener("characteristicvaluechanged", handleCpsMeasurement);
+  await measurement.startNotifications();
+
+  try {
+    state.ble.cpsControl = await service.getCharacteristic(CPS_CONTROL_POINT);
+    state.ble.cpsControl.addEventListener("characteristicvaluechanged", handleControlPoint);
+    await state.ble.cpsControl.startNotifications();
+  } catch (error) {
+    state.ble.cpsControl = null;
+  }
+}
+
+async function setupSpmTelemetry(server) {
+  const service = await server.getPrimaryService(SPM_SERVICE);
+  const telemetry = await service.getCharacteristic(SPM_TELEMETRY);
+  const initialValue = await telemetry.readValue();
+  applyTelemetry(parseSpmTelemetry(initialValue));
+  telemetry.addEventListener("characteristicvaluechanged", handleSpmTelemetry);
+  await telemetry.startNotifications();
+  state.ble.spmTelemetry = true;
+
+  try {
+    state.ble.spmCommand = await service.getCharacteristic(SPM_COMMAND);
+  } catch (error) {
+    state.ble.spmCommand = null;
+  }
+}
+
+async function setupBattery(server) {
+  const service = await server.getPrimaryService(BATTERY_SERVICE);
+  const level = await service.getCharacteristic(BATTERY_LEVEL);
+  const initialValue = await level.readValue();
+  handleBatteryLevel({ target: { value: initialValue } });
+  level.addEventListener("characteristicvaluechanged", handleBatteryLevel);
+  await level.startNotifications();
+}
+
+function deviceFilters() {
+  const query = nodes.deviceSearch?.value.trim();
+  const filters = [];
+
+  if (query) {
+    filters.push({ namePrefix: query.slice(0, 12) });
+  }
+
+  filters.push({ namePrefix: "Spider" });
+  filters.push({ namePrefix: "SPM" });
+  filters.push({ services: [CPS_SERVICE] });
+  return filters;
+}
+
+async function connectBle() {
+  if (!navigator.bluetooth) {
+    markEvent("当前浏览器不支持 Web Bluetooth");
+    setText(nodes.ackState, "浏览器不支持");
+    return;
+  }
+
+  await disconnectBle(false);
+  markEvent("正在扫描 BLE 设备");
+
+  const device = await navigator.bluetooth.requestDevice({
+    filters: deviceFilters(),
+    optionalServices: [CPS_SERVICE, SPM_SERVICE, BATTERY_SERVICE],
+  });
+
+  state.ble.device = device;
+  device.addEventListener("gattserverdisconnected", onBleDisconnected);
+
+  const server = await device.gatt.connect();
+  state.ble.server = server;
+  setConnected(true, "ble");
+  setText(nodes.signalState, "BLE");
+  markEvent(`已连接 ${device.name || "Spider Power Meter"}`);
+
+  let linked = false;
+  try {
+    await setupCps(server);
+    linked = true;
+    markEvent("标准功率服务已订阅");
+  } catch (error) {
+    markEvent("未发现标准功率服务");
+  }
+
+  try {
+    await setupSpmTelemetry(server);
+    linked = true;
+    markEvent("SPM 诊断服务已订阅");
+  } catch (error) {
+    markEvent("未发现 SPM 诊断服务，使用标准 CPS 数据");
+  }
+
+  try {
+    await setupBattery(server);
+  } catch (error) {
+    setText(nodes.batteryState, "--");
+  }
+
+  if (!linked) {
+    throw new Error("未找到可订阅的功率或诊断服务");
+  }
+}
+
+async function disconnectBle(updateUi = true) {
+  if (state.ble.device?.gatt?.connected) {
+    state.ble.device.gatt.disconnect();
+  }
+
+  state.ble = {
+    device: null,
+    server: null,
+    cpsControl: null,
+    spmCommand: null,
+    spmTelemetry: false,
+  };
+
+  if (updateUi) {
+    setConnected(false);
+    markEvent("设备已断开");
+  }
+}
+
+function onBleDisconnected() {
+  if (state.source === "ble") {
+    setConnected(false);
+    markEvent("BLE 链路已断开");
+  }
+}
+
+async function sendZeroCalibration() {
+  if (state.source === "demo") {
+    state.peakTorque = 0;
+    setText(nodes.zeroQuality, "校准完成 / σ 16 count");
+    setText(nodes.ackState, "零点 ACK");
+    markEvent("模拟零点校准完成");
+    return;
+  }
+
+  if (state.source !== "ble") {
+    markEvent("请先连接设备");
+    return;
+  }
+
+  if (state.ble.spmCommand) {
+    await state.ble.spmCommand.writeValue(Uint8Array.from([SPM_COMMAND_ZERO]));
+  } else if (state.ble.cpsControl) {
+    await state.ble.cpsControl.writeValue(Uint8Array.from([CPS_OPCODE_START_OFFSET_COMPENSATION]));
+  } else {
+    throw new Error("设备未暴露零点校准命令");
+  }
+
+  setText(nodes.ackState, "零点命令已发送");
+  markEvent("零点校准命令已发送");
+}
+
+function startDemo() {
+  if (state.ble.device?.gatt?.connected) {
+    state.ble.device.gatt.disconnect();
+  }
+  state.t = 0;
+  state.peakTorque = 0;
+  setConnected(true, "demo");
+  markEvent("已进入模拟数据模式");
 }
 
 function togglePrecision() {
@@ -169,8 +558,8 @@ function togglePrecision() {
   setText(nodes.precisionMode, state.precision ? "开启" : "关闭");
   setText(nodes.samplingBadge, state.precision ? "160 Hz 高精度采样" : "80 Hz 标准采样");
   setText(nodes.togglePrecision.querySelector("span"), state.precision ? "关闭高精度" : "开启高精度");
-  setText(nodes.ackState, state.precision ? "高精度 ACK" : "标准采样 ACK");
-  markEvent(state.precision ? "已切换到 160 Hz 高精度采样" : "已切换到 80 Hz 标准采样");
+  setText(nodes.ackState, state.precision ? "前端高精度显示" : "标准显示");
+  markEvent(state.precision ? "已切换到高精度显示" : "已切换到标准显示");
 }
 
 function toggleMode() {
@@ -183,30 +572,45 @@ function toggleMode() {
 }
 
 function bindEvents() {
-  nodes.connectButton.addEventListener("click", () => setConnected(true));
-  nodes.disconnectButton.addEventListener("click", () => setConnected(false));
+  nodes.connectButton.addEventListener("click", async () => {
+    try {
+      await connectBle();
+    } catch (error) {
+      setConnected(false);
+      setText(nodes.ackState, "连接失败");
+      markEvent(error.message || "连接失败");
+    }
+  });
+
+  nodes.disconnectButton.addEventListener("click", () => disconnectBle());
+  nodes.demoButton.addEventListener("click", startDemo);
   nodes.togglePrecision.addEventListener("click", togglePrecision);
   nodes.modeButton.addEventListener("click", toggleMode);
-  nodes.zeroButton.addEventListener("click", () => {
-    state.peakTorque = 0;
-    setText(nodes.zeroQuality, "校准完成 / σ 16 count");
-    setText(nodes.ackState, "零点 ACK");
-    markEvent("零点校准完成，峰峰值满足门槛");
+  nodes.zeroButton.addEventListener("click", async () => {
+    try {
+      await sendZeroCalibration();
+    } catch (error) {
+      setText(nodes.ackState, "命令失败");
+      markEvent(error.message || "零点命令失败");
+    }
   });
+
   nodes.sendSlope.addEventListener("click", () => {
     nodes.sendSlope.blur();
-    setText(nodes.diagBadge, "斜率已发送");
-    nodes.diagBadge.className = "quality-chip good";
-    setText(nodes.ackState, "斜率 ACK");
-    markEvent("斜率参数已发送，等待固件持久化");
+    setText(nodes.diagBadge, "未写入");
+    setClass(nodes.diagBadge, "quality-chip warn");
+    setText(nodes.ackState, "固件未开放");
+    markEvent("斜率写入暂未开放，请使用出厂标定流程");
   });
+
   nodes.applyTrim.addEventListener("click", () => {
-    setText(nodes.ackState, "微调 ACK");
-    markEvent("功率微调已应用到当前会话");
+    setText(nodes.ackState, "本地微调");
+    markEvent("功率微调已应用到当前前端会话");
   });
+
   nodes.accelButton.addEventListener("click", () => {
-    setText(nodes.ackState, "加速度计 ACK");
-    markEvent("加速度计姿态校准完成");
+    setText(nodes.ackState, "固件未开放");
+    markEvent("加速度计校准命令暂未开放");
   });
 
   document.querySelectorAll(".tab").forEach((tab) => {
@@ -224,7 +628,6 @@ function boot() {
   drawChart();
   window.setInterval(simulateTelemetry, 600);
 
-  // lucide 通过 CDN 加载；离线打开时没有图标也不影响布局和功能。
   if (window.lucide) {
     window.lucide.createIcons();
   }

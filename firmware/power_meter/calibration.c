@@ -73,6 +73,35 @@ static bool zero_quality_is_stable(const spm_zero_quality_t *quality)
            quality->stddev <= SPM_ZERO_STABILITY_MAX_STDDEV_COUNTS;
 }
 
+bool spm_calibration_is_sane(const spm_calibration_t *calibration)
+{
+    float weight_sum = 0.0f;
+
+    if (calibration == 0 || calibration->magic != SPM_CALIBRATION_MAGIC ||
+        calibration->version != SPM_CALIBRATION_VERSION || calibration->channel_count == 0u ||
+        calibration->channel_count > SPM_STRAIN_ADC_MAX_CHANNELS ||
+        !isfinite(calibration->temperature_ref_c) || calibration->temperature_ref_c < -40.0f ||
+        calibration->temperature_ref_c > 100.0f) {
+        return false;
+    }
+
+    for (uint8_t channel = 0; channel < calibration->channel_count; ++channel) {
+        const float scale = calibration->torque_scale_nm_per_count[channel];
+        const float weight = calibration->channel_weight[channel];
+
+        if (!isfinite(scale) || fabsf(scale) < 0.000000001f || fabsf(scale) > 1.0f ||
+            !isfinite(weight) || weight < 0.0f || weight > 100.0f ||
+            !isfinite(calibration->zero_temp_coeff_count_per_c[channel]) ||
+            !isfinite(calibration->gain_temp_coeff_per_c[channel]) ||
+            fabsf(calibration->gain_temp_coeff_per_c[channel]) > 0.1f) {
+            return false;
+        }
+        weight_sum += weight;
+    }
+
+    return weight_sum > 0.0f;
+}
+
 spm_calibration_t spm_calibration_default(void)
 {
     spm_calibration_t calibration;

@@ -10,6 +10,7 @@ add_library(spm_core
     drivers/battery.c
     drivers/strain_adc.c
     power_meter/calibration.c
+    power_meter/calibration_session.c
     power_meter/cadence_calc.c
     power_meter/filters.c
     power_meter/factory_calibration.c
@@ -18,6 +19,7 @@ add_library(spm_core
     storage/settings_storage.c
     wireless/ant_bpwr.c
     wireless/ble_cps.c
+    wireless/spm_protocol.c
 )
 
 target_include_directories(spm_core PUBLIC

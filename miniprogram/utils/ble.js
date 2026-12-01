@@ -1,83 +1,292 @@
+const {
+  decodeLegacyTelemetry,
+  decodeV2Frame,
+  decodeCpsMeasurement,
+  buildControlFrame
+} = require("./protocol");
+
 const DEFAULT_DEVICE_NAME = "SPM-BCD110-042";
+const CPS_SERVICE = "00001818-0000-1000-8000-00805f9b34fb";
+const CPS_MEASUREMENT = "00002a63-0000-1000-8000-00805f9b34fb";
+const SPM_SERVICE = "8f4d0001-0f2a-4a90-8d4a-8c7a6b4d1000";
+const SPM_TELEMETRY = "8f4d0002-0f2a-4a90-8d4a-8c7a6b4d1000";
+const SPM_CAPABILITIES = "8f4d0004-0f2a-4a90-8d4a-8c7a6b4d1000";
+const SPM_DIAGNOSTICS = "8f4d0005-0f2a-4a90-8d4a-8c7a6b4d1000";
+const SPM_CONTROL = "8f4d0006-0f2a-4a90-8d4a-8c7a6b4d1000";
 
-// 微信开发者工具和部分桌面环境没有完整 BLE 能力；这里先做能力探测，
-// 页面层只关心结果，不需要知道当前是真机蓝牙还是模拟回退。
 function isBluetoothAvailable() {
-  return typeof wx !== "undefined" &&
-    typeof wx.openBluetoothAdapter === "function" &&
-    typeof wx.startBluetoothDevicesDiscovery === "function";
+  return typeof wx !== "undefined" && typeof wx.openBluetoothAdapter === "function";
 }
 
-function openBluetoothAdapter() {
-  return new Promise((resolve) => {
-    if (!isBluetoothAvailable()) {
-      resolve({
-        ok: false,
-        reason: "当前环境不支持微信 BLE API，已进入模拟模式"
-      });
+function normalizeUuid(value) {
+  return String(value || "").toLowerCase().replace(/-/g, "");
+}
+
+function sameUuid(left, right) {
+  const a = normalizeUuid(left);
+  const b = normalizeUuid(right);
+  if (a === b) return true;
+  if (a.length <= 8) return b.startsWith(a.padStart(8, "0"));
+  if (b.length <= 8) return a.startsWith(b.padStart(8, "0"));
+  return false;
+}
+
+function callWx(method, options = {}) {
+  return new Promise((resolve, reject) => {
+    if (!isBluetoothAvailable() || typeof wx[method] !== "function") {
+      reject(new Error(`当前环境不支持 wx.${method}`));
       return;
     }
-
-    wx.openBluetoothAdapter({
-      mode: "central",
-      success: () => resolve({ ok: true }),
-      fail: (error) => resolve({
-        ok: false,
-        reason: error && error.errMsg ? error.errMsg : "蓝牙初始化失败"
-      })
-    });
+    wx[method]({ ...options, success: resolve, fail: (error) => reject(new Error(error?.errMsg || `${method} 失败`)) });
   });
 }
 
-function startDiscovery() {
-  return new Promise((resolve) => {
-    if (!isBluetoothAvailable()) {
-      // 没有 BLE API 时返回一台模拟功率计，让 UI、交互和后续演示都能继续走完。
-      resolve({
-        ok: false,
-        devices: [{
-          name: DEFAULT_DEVICE_NAME,
-          deviceId: "SIMULATED-SPM-042",
-          RSSI: -48
-        }],
-        reason: "模拟设备"
+async function openBluetoothAdapter() {
+  if (!isBluetoothAvailable()) return { ok: false, reason: "当前环境不支持微信 BLE API" };
+  try {
+    await callWx("openBluetoothAdapter", { mode: "central" });
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, reason: error.message };
+  }
+}
+
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function startDiscovery(nameHint = "") {
+  const adapter = await openBluetoothAdapter();
+  if (!adapter.ok) return { ok: false, devices: [], reason: adapter.reason };
+
+  const found = new Map();
+  const accept = (device) => {
+    const name = device.name || device.localName || "";
+    const hint = String(nameHint || "").trim().toLowerCase();
+    return !hint || name.toLowerCase().includes(hint) || device.deviceId === nameHint;
+  };
+  const onFound = (event) => (event.devices || []).forEach((device) => {
+    if (device.deviceId && accept(device)) found.set(device.deviceId, device);
+  });
+  wx.onBluetoothDeviceFound(onFound);
+
+  try {
+    await callWx("startBluetoothDevicesDiscovery", { allowDuplicatesKey: false, powerLevel: "medium" });
+    await wait(1200);
+    const result = await callWx("getBluetoothDevices");
+    (result.devices || []).forEach((device) => {
+      if (device.deviceId && accept(device)) found.set(device.deviceId, device);
+    });
+    return { ok: true, devices: Array.from(found.values()) };
+  } catch (error) {
+    return { ok: false, devices: [], reason: error.message };
+  } finally {
+    try { await callWx("stopBluetoothDevicesDiscovery"); } catch (_) { /* already stopped */ }
+    if (typeof wx.offBluetoothDeviceFound === "function") wx.offBluetoothDeviceFound(onFound);
+  }
+}
+
+function findByUuid(items, uuid, key) {
+  return (items || []).find((item) => sameUuid(item[key], uuid));
+}
+
+function createBleManager(handlers = {}) {
+  const state = {
+    spider: null,
+    reference: null,
+    lastSpider: null,
+    subscriptions: new Map(),
+    controlSequence: 1,
+    cpsHistory: new Map()
+  };
+
+  const emitState = (kind, status, detail = "") => {
+    if (typeof handlers.onState === "function") handlers.onState({ kind, status, detail });
+  };
+
+  const subscribe = async (deviceId, serviceId, characteristicId, callback) => {
+    const key = `${deviceId}|${normalizeUuid(serviceId)}|${normalizeUuid(characteristicId)}`;
+    state.subscriptions.set(key, callback);
+    await callWx("notifyBLECharacteristicValueChange", {
+      deviceId,
+      serviceId,
+      characteristicId,
+      state: true
+    });
+  };
+
+  const onCharacteristic = (event) => {
+    const key = `${event.deviceId}|${normalizeUuid(event.serviceId)}|${normalizeUuid(event.characteristicId)}`;
+    const callback = state.subscriptions.get(key);
+    if (callback) callback(event.value, event);
+  };
+  if (typeof wx !== "undefined" && typeof wx.onBLECharacteristicValueChange === "function") wx.onBLECharacteristicValueChange(onCharacteristic);
+
+  const onConnectionStateChange = (event) => {
+    if (event.connected) return;
+    if (state.spider?.deviceId === event.deviceId) {
+      state.lastSpider = { deviceId: state.spider.deviceId, name: state.spider.name };
+      Array.from(state.subscriptions.keys()).filter((key) => key.startsWith(`${event.deviceId}|`))
+        .forEach((key) => state.subscriptions.delete(key));
+      state.spider = null;
+      emitState("spider", "lost", "Spider 链路意外断开，正在准备重连");
+    }
+    if (state.reference?.deviceId === event.deviceId) {
+      Array.from(state.subscriptions.keys()).filter((key) => key.startsWith(`${event.deviceId}|`))
+        .forEach((key) => state.subscriptions.delete(key));
+      state.reference = null;
+      emitState("reference", "lost", "参考功率计链路已断开");
+    }
+  };
+  if (typeof wx !== "undefined" && typeof wx.onBLEConnectionStateChange === "function") wx.onBLEConnectionStateChange(onConnectionStateChange);
+
+  async function discoverCharacteristics(deviceId, serviceId) {
+    const result = await callWx("getBLEDeviceCharacteristics", { deviceId, serviceId });
+    return result.characteristics || [];
+  }
+
+  async function connectDevice(deviceId) {
+    await callWx("createBLEConnection", { deviceId, timeout: 10000 });
+    const services = await callWx("getBLEDeviceServices", { deviceId });
+    return services.services || [];
+  }
+
+  async function connectSpider(device) {
+    const deviceId = device?.deviceId || device?.id;
+    if (!deviceId) throw new Error("没有可连接的 Spider 设备");
+    emitState("spider", "connecting");
+    const services = await connectDevice(deviceId);
+    const spm = findByUuid(services, SPM_SERVICE, "uuid");
+    const cps = findByUuid(services, CPS_SERVICE, "uuid");
+    if (!spm && !cps) throw new Error("未发现 Spider 私有服务或标准 Cycling Power 服务");
+
+    const link = { deviceId, name: device.name || device.localName || DEFAULT_DEVICE_NAME, services, spm, cps };
+    state.spider = link;
+    state.lastSpider = { deviceId: link.deviceId, name: link.name };
+    if (spm) {
+      const characteristics = await discoverCharacteristics(deviceId, spm.uuid);
+      link.telemetry = findByUuid(characteristics, SPM_TELEMETRY, "uuid");
+      link.capabilities = findByUuid(characteristics, SPM_CAPABILITIES, "uuid");
+      link.diagnostics = findByUuid(characteristics, SPM_DIAGNOSTICS, "uuid");
+      link.control = findByUuid(characteristics, SPM_CONTROL, "uuid");
+
+      if (link.telemetry) await subscribe(deviceId, spm.uuid, link.telemetry.uuid, (value) => {
+        const message = decodeLegacyTelemetry(value);
+        if (message && typeof handlers.onSpiderMessage === "function") handlers.onSpiderMessage(message);
       });
-      return;
+      await Promise.all([link.capabilities, link.diagnostics, link.control].filter(Boolean).map(async (characteristic) => {
+        await subscribe(deviceId, spm.uuid, characteristic.uuid, (value) => {
+          const message = decodeV2Frame(value);
+          if (message && typeof handlers.onSpiderMessage === "function") handlers.onSpiderMessage(message);
+        });
+      }));
     }
 
-    wx.startBluetoothDevicesDiscovery({
-      allowDuplicatesKey: false,
-      powerLevel: "medium",
-      success: () => {
-        setTimeout(() => {
-          wx.getBluetoothDevices({
-            success: (res) => resolve({
-              ok: true,
-              devices: (res.devices || []).filter((device) => {
-                const name = device.name || device.localName || "";
-                // 量产固件建议统一广播名前缀，例如 SPM-型号-序列号，方便售后和工厂测试筛选。
-                return name.includes("SPM") || name.includes("Power");
-              })
-            }),
-            fail: (error) => resolve({
-              ok: false,
-              devices: [],
-              reason: error && error.errMsg ? error.errMsg : "读取蓝牙设备失败"
-            })
-          });
-        }, 900);
-      },
-      fail: (error) => resolve({
-        ok: false,
-        devices: [],
-        reason: error && error.errMsg ? error.errMsg : "搜索蓝牙设备失败"
-      })
+    if (cps) {
+      const characteristics = await discoverCharacteristics(deviceId, cps.uuid);
+      link.cpsMeasurement = findByUuid(characteristics, CPS_MEASUREMENT, "uuid");
+      if (link.cpsMeasurement) await subscribe(deviceId, cps.uuid, link.cpsMeasurement.uuid, (value) => {
+        const previous = state.cpsHistory.get(`spider:${deviceId}`) || {};
+        const sample = decodeCpsMeasurement(value, previous);
+        if (sample) {
+          state.cpsHistory.set(`spider:${deviceId}`, sample);
+          if (typeof handlers.onSpiderCps === "function") handlers.onSpiderCps(sample);
+        }
+      });
+    }
+
+    if (link.capabilities) {
+      try { await callWx("readBLECharacteristicValue", { deviceId, serviceId: spm.uuid, characteristicId: link.capabilities.uuid }); } catch (_) { /* notify is sufficient */ }
+    }
+    emitState("spider", "connected", link.name);
+    return link;
+  }
+
+  async function connectReference(device) {
+    const deviceId = device?.deviceId || device?.id;
+    if (!deviceId) throw new Error("没有可连接的参考功率计");
+    emitState("reference", "connecting");
+    const services = await connectDevice(deviceId);
+    const cps = findByUuid(services, CPS_SERVICE, "uuid");
+    if (!cps) throw new Error("参考设备未提供标准 Cycling Power 服务");
+    const characteristics = await discoverCharacteristics(deviceId, cps.uuid);
+    const measurement = findByUuid(characteristics, CPS_MEASUREMENT, "uuid");
+    if (!measurement) throw new Error("参考设备未提供 Cycling Power Measurement 特征");
+
+    const link = { deviceId, name: device.name || device.localName || "SRM / 参考功率计", cps, measurement };
+    state.reference = link;
+    await subscribe(deviceId, cps.uuid, measurement.uuid, (value) => {
+      const previous = state.cpsHistory.get(`reference:${deviceId}`) || {};
+      const sample = decodeCpsMeasurement(value, previous);
+      if (sample) {
+        state.cpsHistory.set(`reference:${deviceId}`, sample);
+        if (typeof handlers.onReferenceSample === "function") handlers.onReferenceSample(sample);
+      }
     });
-  });
+    emitState("reference", "connected", link.name);
+    return link;
+  }
+
+  async function sendControl(opcode, args = [], onSequence = null) {
+    const link = state.spider;
+    if (!link?.spm || !link?.control) throw new Error("当前 Spider 固件未提供 V2 标定控制点");
+    const sequence = state.controlSequence++ & 0xffff;
+    if (typeof onSequence === "function") onSequence(sequence);
+    await callWx("writeBLECharacteristicValue", {
+      deviceId: link.deviceId,
+      serviceId: link.spm.uuid,
+      characteristicId: link.control.uuid,
+      value: buildControlFrame(sequence, opcode, args),
+      writeType: "write"
+    });
+    return sequence;
+  }
+
+  async function reconnectSpider() {
+    if (!state.lastSpider) throw new Error("没有可重连的 Spider 设备");
+    return connectSpider(state.lastSpider);
+  }
+
+  async function disconnect(kind = "all") {
+    const targets = kind === "all"
+      ? [state.spider, state.reference]
+      : [kind === "spider" ? state.spider : state.reference];
+    await Promise.all(targets.filter(Boolean).map(async (link) => {
+      Array.from(state.subscriptions.keys()).filter((key) => key.startsWith(`${link.deviceId}|`))
+        .forEach((key) => state.subscriptions.delete(key));
+      try { await callWx("closeBLEConnection", { deviceId: link.deviceId }); } catch (_) { /* already closed */ }
+    }));
+    if (kind === "all" || kind === "spider") state.spider = null;
+    if (kind === "all" || kind === "reference") state.reference = null;
+    emitState(kind, "disconnected");
+  }
+
+  return {
+    scan: startDiscovery,
+    connectSpider,
+    connectReference,
+    reconnectSpider,
+    sendControl,
+    disconnect,
+    state,
+    destroy() {
+      if (typeof wx !== "undefined" && typeof wx.offBLECharacteristicValueChange === "function") wx.offBLECharacteristicValueChange(onCharacteristic);
+      if (typeof wx !== "undefined" && typeof wx.offBLEConnectionStateChange === "function") wx.offBLEConnectionStateChange(onConnectionStateChange);
+    }
+  };
 }
 
 module.exports = {
   DEFAULT_DEVICE_NAME,
+  CPS_SERVICE,
+  CPS_MEASUREMENT,
+  SPM_SERVICE,
+  SPM_TELEMETRY,
+  SPM_CAPABILITIES,
+  SPM_DIAGNOSTICS,
+  SPM_CONTROL,
+  isBluetoothAvailable,
   openBluetoothAdapter,
-  startDiscovery
+  startDiscovery,
+  createBleManager
 };

@@ -4,6 +4,7 @@
 #include <stdio.h>
 
 #include "calibration.h"
+#include "calibration_session.h"
 #include "cadence_calc.h"
 #include "factory_calibration.h"
 #include "filters.h"
@@ -11,6 +12,7 @@
 #include "ble_cps.h"
 #include "power_calc.h"
 #include "settings_storage.h"
+#include "spm_protocol.h"
 #include "torque_calc.h"
 
 static void assert_near(float actual, float expected, float tolerance)
@@ -260,6 +262,61 @@ static void test_lowpass(void)
     assert_near(spm_slew_limit(10.0f, 20.0f, 3.0f), 13.0f, 0.001f);
 }
 
+static void test_protocol_frame(void)
+{
+    const uint8_t payload[] = {0x17u, 0x03u, 0x00u};
+    uint8_t frame[SPM_PROTOCOL_MAX_FRAME_SIZE];
+    spm_protocol_frame_t parsed;
+    const size_t length = spm_protocol_build_frame(
+        SPM_PROTOCOL_MESSAGE_CONTROL_REQUEST,
+        42u,
+        123456u,
+        payload,
+        sizeof(payload),
+        frame,
+        sizeof(frame));
+
+    assert(length == SPM_PROTOCOL_HEADER_SIZE + sizeof(payload) + SPM_PROTOCOL_CRC_SIZE);
+    assert(spm_protocol_parse_frame(frame, length, &parsed));
+    assert(parsed.version == SPM_PROTOCOL_VERSION);
+    assert(parsed.type == SPM_PROTOCOL_MESSAGE_CONTROL_REQUEST);
+    assert(parsed.sequence == 42u);
+    assert(parsed.timestamp_ms == 123456u);
+    assert(parsed.payload_length == sizeof(payload));
+    assert(parsed.payload[0] == payload[0]);
+
+    frame[5] ^= 0x80u;
+    assert(!spm_protocol_parse_frame(frame, length, &parsed));
+}
+
+static void test_candidate_calibration_commit_gate(void)
+{
+    spm_calibration_t active = spm_calibration_default();
+    spm_calibration_t committed;
+    spm_calibration_session_t session;
+    const spm_reference_validation_t pass = {3u, 0.72f, -0.08f, 0.90f};
+    const spm_reference_validation_t fail = {3u, 1.01f, 0.11f, 1.20f};
+
+    active.valid = true;
+    spm_calibration_session_init(&session);
+    assert(spm_calibration_session_begin(&session, &active, 7u));
+    assert(spm_calibration_session_set_scale(&session, 0u, 0.012f));
+    spm_calibration_session_mark_zero_quality(&session, true);
+    assert(!spm_calibration_session_submit_reference(&session, &fail));
+    assert(!spm_calibration_session_can_commit(&session));
+    spm_calibration_session_rollback(&session);
+
+    assert(spm_calibration_session_begin(&session, &active, 8u));
+    assert(spm_calibration_session_set_scale(&session, 0u, 0.012f));
+    spm_calibration_session_mark_zero_quality(&session, true);
+    assert(spm_calibration_session_submit_reference(&session, &pass));
+    assert(spm_calibration_session_can_commit(&session));
+    assert(spm_calibration_session_commit(&session, &committed));
+    assert(committed.valid);
+    assert(committed.calibration_counter == active.calibration_counter + 1u);
+    assert_near(committed.torque_scale_nm_per_count[0], 0.012f, 0.000001f);
+}
+
 int main(void)
 {
     test_zero_calibration();
@@ -275,6 +332,8 @@ int main(void)
     test_ant_bpwr_payload();
     test_cadence();
     test_lowpass();
+    test_protocol_frame();
+    test_candidate_calibration_commit_gate();
 
     puts("spm_core_tests passed");
     return 0;

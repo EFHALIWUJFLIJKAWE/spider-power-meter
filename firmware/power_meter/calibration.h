@@ -81,6 +81,8 @@ typedef struct {
 } spm_calibration_t;
 
 spm_calibration_t spm_calibration_default(void);
+/* Reject malformed or unsafe calibration values before they can affect power output. */
+bool spm_calibration_is_sane(const spm_calibration_t *calibration);
 bool spm_calibration_update_zero(spm_calibration_t *calibration, const int32_t *samples, size_t count);
 
 /*
